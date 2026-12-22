@@ -2,6 +2,8 @@
 
 **Pelos termos de desenvolvedor, sim, nas três.** Todos permitem publicar com o consentimento do criador e usar interfaces que a documentação não descreve. Como já sabemos quais campos de som cada app envia, a falta de documentação não impede o projeto. **O que falta é provar que essas rotas funcionam fora do app.** No TikTok, cobrar também exige autorização escrita.
 
+**Decisão de 22/12/2026: o Pulso fica sem cobrança até o TikTok autorizar por escrito.** Thomas vai fazer o pedido em paralelo. Não cobrar reduz o problema, mas a III.3(c) fala em finalidade comercial, não só em preço. Vale descrever no pedido também o uso gratuito e o uso para promover um negócio.
+
 Leitura de 22/12/2026. É interpretação nossa, não parecer jurídico. Notas por rede: [YouTube](termos-youtube.md) · [Instagram](termos-instagram.md) · [TikTok](termos-tiktok.md).
 
 ## Termos
@@ -20,7 +22,7 @@ Leitura de 22/12/2026. É interpretação nossa, não parecer jurídico. Notas p
 | API documentada | Sem campo de som | ID do som e volumes, sem início do trecho, com catálogo reduzido | Só trechos da biblioteca comercial |
 | Rota do app | [`upload/createvideo`](apps/youtube.md) | [`configure_to_clips`](apps/instagram.md) | [`create/aweme`](apps/tiktok.md) |
 | O que a rota leva | ID do som, início, duração e volume | IDs do som, início, posição, duração e volumes | ID do som, início, fim e volumes |
-| O que pode barrar | Provável atestado de integridade. Versão analisada é antiga | Atestado de integridade | Assinatura de requisições e módulo de segurança |
+| O que pode barrar | Atestado do aparelho, com padrão desligado no app e controle remoto | Atestado de integridade | Assinatura de requisições e módulo de segurança |
 
 As rotas vêm de análise estática. **Nenhuma chamada foi feita.** Dados sobre as APIs documentadas e auditorias vêm da pesquisa de 21/12: [YouTube](youtube.md), [Instagram](instagram.md) e [paridade](paridade/paridade.md).
 
@@ -35,8 +37,8 @@ As rotas vêm de análise estática. **Nenhuma chamada foi feita.** Dados sobre 
 
 1. **Provar uma rota por rede**, em conta própria de teste e com post privado: a chamada é aceita sem burlar proteção, o som certo fica vinculado e o trecho é respeitado.
 2. **Começar pelo Instagram.** A Audio API documentada já vincula o som por ID e serve de plano B se a rota do app falhar.
-3. **YouTube em seguida.** Os termos são os mais favoráveis para vender. Refazer antes a análise com a versão atual do app.
-4. **Pedir já a autorização comercial do TikTok.** Sem ela não há produto pago nessa rede.
+3. **YouTube em seguida.** Os termos são os mais favoráveis, e a [versão atual do app](apps/youtube.md) mantém os mesmos campos de som. Falta saber se o servidor aceita a criação sem atestado.
+4. **Pedir em paralelo a autorização comercial do TikTok.** Até ela chegar, o Pulso não cobra.
 
 ## O que o Pulso precisa respeitar nas três
 

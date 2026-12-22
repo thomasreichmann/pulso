@@ -49,4 +49,4 @@ Conferir esses itens no Pulso antes de uma integração real.
 
 - Se `upload/createvideo`, a rota do app que recebe ID do som, início, duração e volume ([detalhes](apps/youtube.md)), aceita chamadas de fora do app. A leitura literal da III.D.7 é favorável: a definição de serviços da API não se limita aos do site de desenvolvedores. O YouTube não confirmou.
 - Se os Termos gerais do YouTube, que também integram o contrato, limitam essa permissão. Eles vedam acesso automatizado sem autorização escrita prévia.
-- Se a rota exige o atestado de integridade do app.
+- Se o servidor exige o atestado do aparelho. A versão 21.49.127 pode anexá-lo, com padrão desligado.

@@ -22,6 +22,7 @@ Test setup is in the [README](README.md#testes).
 - The default skate example publishes in five actions: **Escolher música → Última Luz (Slowed) → Usar e revisar → Público → Publicar em 3 redes**.
 - Auditioning a song keeps the video position and leaves the draft untouched. Each version remembers its excerpt while the picker is open. Returning to the review keeps its timing and visibility.
 - Success means the exact platform sound ID for each approved version. Matching audio alone does not prove the native link. A missing or divergent receipt must never cause a duplicate post.
+- No paid plan or billing until TikTok authorizes commercial use in writing ([terms](research/termos.md)).
 - Scheduling uses Brasília time and a simulated clock.
 - Imported files stay in the tab and must be picked again after reload.
 
