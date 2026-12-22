@@ -108,6 +108,7 @@ function cutDialog(s){
  <label class="framing-field" hidden>Enquadramento <input id="cut-position" class="range" type="range" min="0" max="100"></label>
  <p class="small-note">Arraste as extremidades para cortar. Toque em um quadro para escolher a capa.</p><p id="modal-error" class="error" role="status"></p>`,button('close','Cancelar','','secondary')+button('apply-cut','Aplicar corte','check'),'wide cut-sheet');
  const v=s.v=$('#cut-video'),bar=$('.crop-scrub'),line=$('#crop-line');
+ previewPoster(v);
  fillStrip($('.film-art',bar),c,true);
  const loaded=()=>{
   if(modalData!==s)return;

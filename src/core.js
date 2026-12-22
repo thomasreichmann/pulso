@@ -52,7 +52,7 @@ const blobURL=k=>{
  const content=FILES[k];if(!content)return '';
  const bin=atob(content),bytes=new Uint8Array(bin.length);
  for(let j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
- const type={jpg:'image/jpeg',mp3:'audio/mpeg',mp4:'video/mp4'}[k.split('.').pop()];
+ const type={webp:'image/webp',jpg:'image/jpeg',mp3:'audio/mpeg',mp4:'video/mp4'}[k.split('.').pop()];
  return urls[k]=URL.createObjectURL(new Blob([bytes],{type}));
 };
 const cover=t=>blobURL('p'+t.art+'.jpg');

@@ -25,8 +25,10 @@ function calendarWeek(){
  <div class="calendar-grid">${Array.from({length:7},(_,i)=>{
    const day=plusDate(base+i),selected=filterDate===day;
    const inDay=db.jobs.filter(j=>j.status!=='cancelled'&&datesFor(j)===day);
+   const thumbnail=inDay.length?poster(inDay[0].data.clip):'';
    const dateLabel=dateObject(day).toLocaleDateString('pt-BR',{dateStyle:'full',timeZone:'America/Sao_Paulo'});
    return `<button class="cal-day ${day===today?'today':''}" data-action="filter-day" data-id="${day}" ${attr(dateLabel+' · '+inDay.length+' '+(inDay.length===1?'item':'itens'))} aria-pressed="${selected}">
+   ${thumbnail?`<img class="day-art" src="${esc(thumbnail)}" alt="">`:''}
    <span class="week-label">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]}</span><b>${Number(day.slice(8))}</b>
    <span class="day-dots">${inDay.slice(0,4).map(j=>`<i class="${jobStage(j)[1]}"></i>`).join('')}${inDay.length>4?'<small>+'+(inDay.length-4)+'</small>':''}</span>
    </button>`
@@ -57,7 +59,7 @@ function agendaList(){
  const out=$('#job-list'),empty=!db.jobs.length;
  if(!list.length){
   out.innerHTML=`<section class="panel empty zero-jobs">
-   ${empty?`<div class="deck-clips" aria-hidden="true">${[CLIPS[1],CLIPS[0],CLIPS[2]].map(c=>`<img alt="" src="${poster(c)}">`).join('')}<i>${icon('calendar-clock',19)}</i></div>`:`<div class="empty-icon">${icon('calendar-search',28)}</div>`}
+   ${empty?`<div class="deck-back" style="${printStyle(draft.track)}">${audioRibbon()}</div><div class="deck-clips" aria-hidden="true">${[CLIPS[1],CLIPS[0],CLIPS[2]].map(c=>`<img alt="" src="${poster(c)}">`).join('')}<i>${icon('calendar-clock',19)}</i></div>`:`<div class="empty-icon">${icon('calendar-search',28)}</div>`}
    <h2>${empty?'Sua primeira semana no Pulso':'Nenhum item encontrado'}</h2>
    <p>${empty?'Agende um vídeo no estúdio ou explore uma semana de exemplo com rascunhos, agendamentos e resultados.':'Tente outra data, um novo termo ou limpe os filtros.'}</p>
    <div class="row">${empty?button('examples','Ver exemplos','calendar-days','secondary')+primaryEnd('go-studio','Abrir estúdio'):button('all-jobs','Limpar filtros','rotate-ccw','secondary')}</div>
@@ -73,7 +75,7 @@ function agendaList(){
   return `<div class="queue-item">
    <button class="queue-main" data-action="details" data-id="${j.id}">
    <span class="queue-image">${image?`<img alt="" src="${image}">`:icon('film',21)}<small>${stamp(d.clip.duration)}</small></span>
-   <span class="job-name"><b>${esc(name)}</b><small>${icon('music-2',13)} ${esc(d.track.title)} <i>·</i> ${esc(d.profile.handle)}</small>${netList(d)}</span></button>
+   <span class="job-name"><b>${esc(name)}</b><small>${edition(d.track,'job-art')} ${esc(d.track.title)} <i>·</i> ${esc(d.profile.handle)}</small>${netList(d)}</span></button>
    <div class="job-when"><strong>${clock}</strong><small>${j.example?'Exemplo':d.usage==='promo'?'Promocional':'Uso pessoal'}</small></div>
    <div class="job-status">${badge(status,tone)}${j.status==='processed'?`<small>${remaining}/${d.nets.length} vínculos confirmados</small>`:''}</div>
    <div class="job-buttons">${button(btnId,btnLabel,scheduled?'fast-forward':'',scheduled?'soft compact':'secondary compact',j.id)}

@@ -11,7 +11,6 @@ const chartSamples={
  vinil:[[36500,14],[13700,9],[19200,7]],
  tarde:[[156400,40],[72800,31],[248100,68]]
 };
-const toneFor=t=>({luz:'#a17bff',noite:'#d75490',lenta:'#7065ff',neon:'#ea64f4',orla:'#ffa06f',nuvem:'#60cce5',sinal:'#ff795a',vento:'#72dfad',vinil:'#e8b065',tarde:'#ff6092'})[t.id]||'#a68bfa';
 const chartEntry=(t,n)=>chartSamples[t.id]?.[ALL.indexOf(n)]||[0,0];
 const shortViews=v=>v>=1000000?num(v/1000000)+' mi':v>=1000?num(v/1000)+' mil':num(v);
 const getSong=id=>allSongs().find(t=>id===t.id);
@@ -28,19 +27,19 @@ function soundTrend(t,n){
 }
 function soundHero(t,n){
  const [uses,delta]=chartEntry(t,n);
- return `<article class="sound-hero" style="--tone:${toneFor(t)}">
- <img src="${cover(t)}" class="hero-scenery" alt="">
+ return `<article class="sound-hero${isPlayingSong(t)?' is-listening':''}" style="--tone:${toneFor(t)}">
+ ${scene(t,'hero-scene')}
  <div class="hero-inside"><span class="eyebrow">${icon('trending-up',17)} Em destaque no ${NETWORKS[n].format}</span>
  <button class="hero-title" data-action="song-detail" data-id="${t.id}">${esc(t.title)}</button>
  <div class="hero-artist">${esc(t.artist)} <i>·</i> ${esc(t.style)} <i>·</i> ${t.bpm} BPM</div>
+ <div class="hero-stats"><span class="green-trend">${icon('arrow-up-right',16)}${delta}%</span>${soundTrend(t,n)}<b>${shortViews(uses)} vídeos</b><span>em 7 dias</span></div>
  <div class="hero-controls"><button class="white-action" data-action="discover-play" data-id="${t.id}">${playGlyph(t)} <span>${isPlayingSong(t)?'Pausar':'Ouvir'}</span></button>
  ${button('set-song','Usar no vídeo','plus','secondary compact hero-use',t.id)}</div></div>
- <button class="album-deck" data-action="song-detail" data-id="${t.id}" ${attr('Ver detalhes de '+t.title)}><span class="disc-grooves"><img alt="" src="${cover(t)}"></span><img class="album-deck-cover" alt="" src="${cover(t)}"></button>
- <div class="hero-stats"><span class="green-trend">${icon('arrow-up-right',16)}${delta}%</span>${soundTrend(t,n)}<b>${shortViews(uses)} vídeos</b><span>nos últimos 7 dias</span></div>
+ <button class="album-deck" data-action="song-detail" data-id="${t.id}" ${attr('Ver detalhes de '+t.title)}><span class="disc-grooves">${edition(t)}</span>${edition(t,'album-deck-cover')}${sleeveType(t)}</button>
  </article>`;
 }
 let discover={},listening=null;
-function resetDiscover(){discover={net:'tk',filter:'all',query:'',sort:'growth',style:'all'}}
+function resetDiscover(){discover={net:'tk',filter:'all',query:'',sort:'growth',style:'all',gallery:true}}
 resetDiscover();
 function visibleSongs(){
  const {query,filter,net,sort,style}=discover;
@@ -49,15 +48,17 @@ function visibleSongs(){
  normalize(t.title+' '+t.artist+' '+t.style+' '+t.tag+' '+(t.bpm||'')+' '+apiID({track:t},net)).includes(normalize(query)))
  .sort((t,b)=>sort==='tempo'?b.bpm-t.bpm:sort==='name'?t.title.localeCompare(b.title,'pt-BR'):chartEntry(b,net)[+(sort==='growth')]-chartEntry(t,net)[+(sort==='growth')]);
 }
+const artworkView=()=>discover.gallery?icon('track-list',17)+' Lista':icon('cover-grid',16)+' Capas';
 function soundsPage(){
  const {net,filter,query,sort,style}=discover;
  const opt=([k,v],s)=>`<option value="${esc(k)}" ${s===k?'selected':''}>${esc(v)}</option>`;
  const feature=[...TRACKS].sort((a,b)=>chartEntry(b,net)[1]-chartEntry(a,net)[1])[0];
  main.innerHTML=`<div class="title-row"><h1>Biblioteca de sons</h1><div class="chart-actions">${button('reference','<span>Pelo link</span>','link-2','secondary compact').replace('<button','<button aria-label="Encontrar som pelo link" title="Encontrar som pelo link"')}${button('upload-song','Importar áudio','upload','secondary compact')}</div></div>
- <div class="chart-top">${songTabs('chart-net',net)}<small>${icon('flask-conical',14)} Tendências simuladas <span>· Brasil</span></small></div>
+ <div class="chart-top">${songTabs('chart-net',net)}<small>${icon('flask-conical',14)} Tendências simuladas <span>· 7 dias · Brasil</span></small></div>
  ${soundHero(feature,net)}
  <div class="sound-choices"><div class="filters">${[['all','Todas'],['hot','Em alta'],['starred','Favoritas'],['cml','Comerciais']].map(([k,label])=>`<button data-action="chart-filter" data-id="${k}" aria-pressed="${k===filter}">${k==='starred'?icon('heart',14):k==='hot'?icon('flame',15):''}${label}</button>`).join('')}</div>
  <div class="sound-controls"><label class="search-field">${icon('search',17)}<input type="search" id="chart-query" placeholder="Música, artista ou BPM" aria-label="Buscar músicas" maxlength="110" value="${esc(query)}"></label>
+ <button class="secondary art-view" data-action="art-view" ${attr(discover.gallery?'Mostrar em lista':'Mostrar capas')}>${artworkView()}</button>
  <label class="soft-select"><select id="chart-style" aria-label="Gênero musical">${[['all','Gênero'],...[...new Set(allSongs().map(t=>t.style))].sort().map(x=>[x,x])].map(o=>opt(o,style)).join('')}</select>${icon('chevron-down',15)}</label>
  <label class="soft-select">${icon('arrow-up-down',15)}<select id="chart-sort" aria-label="Ordenar por">${[['growth','Em ascensão'],['uses','Mais usadas'],['tempo','BPM'],['name','Nome']].map(o=>opt(o,sort)).join('')}</select>${icon('chevron-down',15)}</label>
  </div></div>
@@ -74,6 +75,7 @@ const playGlyph=(t,px=15)=>icon(isPlayingSong(t)?'pause':'play',px,'solid');
 function chartList(){
  const n=discover.net,list=visibleSongs();
  $$('.sound-choices .filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===discover.filter)));
+ $('#chart-results').classList.toggle('gallery',!!discover.gallery&&!!list.length);
  $('#chart-results').innerHTML=!list.length?`<div class="empty"><div class="empty-icon">${icon('audio-lines',28)}</div><h2>${discover.filter==='starred'?'Nenhuma favorita por aqui':'Nenhum som encontrado'}</h2><p>${discover.filter==='starred'?'Toque no coração de uma música para guardar aqui.':'Tente outro nome ou remova os filtros.'}</p>${button('clear-chart','Mostrar todas','rotate-ccw','soft')}</div>`:
  `<div class="chart-row chart-head"><span>#</span><span>Música e artista</span><span>Gênero</span><span>BPM</span><span>Vídeos</span><span>Últimos 7 dias</span><span></span></div>`+
  list.map((t,i)=>{
@@ -81,12 +83,12 @@ function chartList(){
   return `<div class="chart-row chart-item ${current?'audible':''}" data-song="${t.id}">
   <span class="track-index">${pad(i+1)}</span>
   <div class="song-pair">
-   <button class="art-play" data-action="discover-play" data-id="${t.id}" ${attr((current?'Pausar ':'Ouvir ')+t.title)}><img alt="" src="${cover(t)}"><i>${playGlyph(t)}</i></button>
+   <button class="art-play" data-action="discover-play" data-id="${t.id}" ${attr((current?'Pausar ':'Ouvir ')+t.title)}>${edition(t)}<i>${playGlyph(t)}</i></button>
    <button data-action="song-detail" data-id="${t.id}" class="track-name"><b>${esc(t.title)}</b><span>${esc(t.artist)} <small>${t.bpm?'· '+t.bpm+' BPM':''}</small></span></button>
   </div>
   <span class="table-genre">${esc(t.style)}</span><span class="table-bpm">${t.bpm||'—'}</span>
   <span class="table-uses">${t.local?'Local':shortViews(uses)}</span>
-  <span class="green-trend">${t.local?'—':soundTrend(t,n)+'<span>'+icon('arrow-up-right',15)+delta+'%</span>'}</span>
+  <span class="green-trend" role="img" ${attr(t.local?'Áudio importado':'Crescimento de '+delta+'% em 7 dias')}>${t.local?(discover.gallery?'Local':'—'):soundTrend(t,n)+'<span>'+icon('arrow-up-right',15)+delta+'%</span>'}</span>
   <div class="chart-buttons">${favButton(t)}
   <button class="compact ${on?'soft':'secondary'}" data-action="set-song" data-id="${t.id}" ${attr((on?'Abrir no estúdio · ':'Usar no vídeo · ')+t.title)}>${icon(on?'check':'plus',16)}<span>${on?'Em uso':'Usar'}</span></button></div>
   </div>`
@@ -98,6 +100,7 @@ function syncDiscoveryUI(){
   const t=getSong(b.dataset.id);if(!t)return;const current=isPlayingSong(t);
   labelButton(b,(current?'Pausar ':'Ouvir ')+t.title);
   if(b.closest('.music-dock')){b.innerHTML=playGlyph(t);return}
+  b.closest('.sound-hero')?.classList.toggle('is-listening',current);
   if(b.matches('.art-play')){
    b.closest('.chart-item').classList.toggle('audible',current);
    $('i',b).innerHTML=playGlyph(t);
@@ -124,7 +127,7 @@ function drawDock(){
  main.classList.toggle('dock-on',!!listening);
  if(!listening){box.innerHTML='';return}
  const t=listening.track;
- box.innerHTML=`<div class="music-dock"><div class="shell">
+ box.innerHTML=`<div class="music-dock" style="${printStyle(t)}"><div class="shell">
  <button class="dock-track" data-action="song-detail" data-id="${t.id}">${trackInfo(t)}</button>
  <div class="mini-controls">${iconButton('skip-song','skip-back','Anterior','-1')}
  <button class="white-action" data-action="discover-play" data-id="${t.id}" ${attr(isPlayingSong(t)?'Pausar':'Reproduzir')}>${playGlyph(t)}</button>
@@ -177,8 +180,8 @@ function soundPage(data){
  const foot=job?back+(data.viewer?button('view-post','Ver post','play','primary',n):''):back+(ok?button('set-song',d.track.id===t.id?'Abrir estúdio':'Usar no vídeo','arrow-right','primary',t.id):'');
  dialogUI(title,`<div class="detail-head spread">${modes}<div class="row">${ok?favButton(t):''}${share}</div></div>
  <div class="sonic-identity" style="--tone:${toneFor(t)}">
- <img class="blur-cover" src="${cover(t)}" alt="">
- <div class="sonic-info"><img src="${cover(t)}" alt=""><div><h2>${esc(t.title)}</h2>
+ ${scene(t,'sonic-scene')}
+ <div class="sonic-info">${edition(t)}<div><h2>${esc(t.title)}</h2>
  <p>${esc(t.artist)}</p><div class="sonic-label">${esc(t.style)} ${t.bpm?'· '+t.bpm+' BPM ':''}· ${stamp(t.duration)}</div></div></div>
  ${ok?`<div class="sound-listen"><button class="white-action" data-action="detail-play" aria-label="Ouvir trecho">${icon('play',16,'solid')}</button><div class="listen-line"><div id="sound-wave" aria-hidden="true">${miniBars(t)}</div><input type="range" min="0" max="${t.duration}" step=".01" value="${s.start}" id="sound-position" aria-label="Posição do áudio"></div><span id="sound-time">${stamp(s.start)}</span></div>`:''}
  </div>
@@ -214,9 +217,14 @@ async function copySong(id){
  }
 }
 Object.assign(proActions,{
+ 'art-view':(_,btn)=>{
+  discover.gallery=!discover.gallery;
+  labelButton(btn,discover.gallery?'Mostrar em lista':'Mostrar capas');
+  btn.innerHTML=artworkView();chartList();
+ },
  'chart-net':id=>{discover.net=id;soundsPage()},
  'chart-filter':id=>{discover.filter=id;chartList()},
- 'clear-chart':()=>{const n=discover.net;resetDiscover();discover.net=n;soundsPage()},
+ 'clear-chart':()=>{const {net,gallery}=discover;resetDiscover();Object.assign(discover,{net,gallery});soundsPage()},
  'save-song':id=>{
    db.stars=db.stars.includes(id)?db.stars.filter(v=>v!==id):db.stars.concat([id]);save(false);
    if(tab==='sounds')chartList();

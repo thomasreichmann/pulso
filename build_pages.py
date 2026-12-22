@@ -18,16 +18,16 @@ site.mkdir(exist_ok=True,parents=True)
 
 files={}
 for f in media():
-    if f.suffix in {'.mp3','.mp4'}:
+    if f.suffix in {'.mp3','.mp4','.webp'}:
         filename=f'{f.stem}-{sha256(f.read_bytes()).hexdigest()[:10]}{f.suffix}'
         files[f.name]='media/'+filename
         (site/files[f.name]).write_bytes(f.read_bytes())
     else:
         files[f.name]='data:image/jpeg;base64,'+pack(f)
 
-css='\n'.join(read(f) for f in sorted(src.glob('*.css'),key=lambda p:({'responsive.css':1,'experience.css':2,'tools.css':3,'library.css':4,'planner.css':5,'delivery.css':6}.get(p.name,0),p.name)))
+css='\n'.join(read(f) for f in sorted(src.glob('*.css'),key=lambda p:({'responsive.css':1,'experience.css':2,'tools.css':3,'library.css':4,'planner.css':5,'delivery.css':6,'artwork.css':7,'finish.css':8}.get(p.name,0),p.name)))
 css=css.replace('@@INTER',pack(assets/'inter.woff2')).replace('@@MANROPE',pack(assets/'manrope.woff2'))
-js='\n'.join(read(src/(n+'.js')) for n in 'core studio player sheets pages compose timeline sounds planner delivery sync reference actions'.split())
+js='\n'.join(read(src/(n+'.js')) for n in 'core artwork studio player sheets pages compose timeline sounds planner delivery sync reference actions'.split())
 start=js.index('const blobURL=k=>{')
 stop=js.index('const cover=t=>',start)
 js=js[:start]+"""const blobURL=k=>{
@@ -44,7 +44,7 @@ html=read(src/'index.html').replace('<meta charset="UTF-8">','''<meta charset="U
 <meta name="description" content="Experimente a escolha de música, a prévia e o agendamento simulado de um vídeo para TikTok, Reels e Shorts.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">''')
-html=html.replace(' A demonstração funciona sem internet.', '').replace("media-src blob: data:", "media-src 'self' blob: data:")
+html=html.replace(' A demonstração funciona sem internet.', '').replace("img-src blob: data:", "img-src 'self' blob: data:").replace("media-src blob: data:", "media-src 'self' blob: data:")
 licenses='\n\n'.join(read(f) for f in sorted(assets.glob('*.txt')))
 html=html.replace('/*STYLES*/',css).replace('/*MEDIA*/',json.dumps(files,separators=(',',':'))).replace('/*PROGRAM*/',js).replace('/*ICONS*/',read(src/'icons.json')).replace('/*WAVES*/',read(src/'waves.json')).replace('<!--LICENSES-->','<!--\n'+licenses.replace('--','—')+'\n-->')
 inline=re.findall(r'<script>(.*?)</script>',html,flags=re.S)

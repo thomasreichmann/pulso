@@ -42,6 +42,8 @@ def run():
   screen('ajuda',"showDialog('help')")
   screen('revisão',"showDialog('review')")
   screen('música',"showTab('sounds')",sizes)
+  screen('lista de músicas','document.querySelector("[data-action=art-view]").click()',sizes)
+  p.evaluate('document.querySelector("[data-action=art-view]").click()')
   p.evaluate("discoverPlay(getSong('lenta'))")
   screen('dock',"0",sizes)
   screen('detalhe',"showDialog('sound-page',{track:getSong('lenta'),net:'ig',fromList:true})")

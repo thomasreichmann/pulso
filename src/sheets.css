@@ -94,8 +94,6 @@ body:has(dialog[open]){overflow:hidden}
 .song-select .library-meta{gap:13px}
 .song-select .track-name b{font-size:14px}
 .song-style{color:#a4a2b2;font-size:11px;font-weight:450}
-.dotwrap{display:inline-flex;position:relative;align-self:center}
-.dotwrap i{position:absolute;bottom:-4px;right:-3px;width:8px;height:8px;border-radius:8px;background:currentColor;border:1px solid #262537}
 .current-song{color:#9894a8;width:19px}
 .selected .current-song{color:var(--lilac)}
 .legend{font-size:11px;color:#b8b6c3;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}

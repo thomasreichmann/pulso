@@ -38,10 +38,10 @@ button.darkglass:hover{background:#15131ebb}
 .mock-avatar .avatar{width:36px;height:36px;border:1.5px solid white}
 .mock-avatar span{display:grid;place-items:center;background:#ff2f59;line-height:1;font-size:15px;font-weight:550;position:absolute;width:16px;height:16px;bottom:-7px;left:10px;border-radius:30px;text-shadow:none}
 .record{pointer-events:auto;width:30px;height:30px;border-radius:8px;border:1px solid #fffa;overflow:hidden;margin-top:3px}
-.record img{width:100%;height:100%;object-fit:cover}
+.record .edition{width:100%;height:100%;object-fit:cover}
 .disc{border:0;background:repeating-radial-gradient(#17151a 1px,#28262c 3px,#121215 4px);padding:7px;height:38px;width:38px;border-radius:50%}
-.disc img{border-radius:50%}
-.playing .record.disc img{animation:spin 5s linear infinite}
+.disc .edition{border-radius:50%}
+.playing .record.disc .edition{animation:spin 5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .no-file{position:absolute;inset:0;background:#19191ff7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;gap:14px;z-index:3}
 .player-controls{width:100%;font-size:11.5px;line-height:1.2;gap:9px;height:51px;padding-inline:10px 9px;font-variant-numeric:tabular-nums;background:#1a1a21;flex:none;color:#e7e5f2}

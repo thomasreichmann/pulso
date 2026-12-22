@@ -72,7 +72,7 @@ body{background:radial-gradient(ellipse at 35% -30%,#8963ff09,transparent 57%),v
 .preview-shell .player-controls{height:46px}
 .preview-shell:is(:fullscreen,.big) .film-band{display:none}
 .mock-song:hover{color:white}
-.avatar,.art,.queue-image img,.song-pair img,.hero-scenery,.album-deck img,.sonic-identity img{user-select:none;-webkit-user-drag:none}
+.avatar,.art,.queue-image img,.song-pair .edition,.hero-scene,.album-deck .edition,.sonic-identity .edition{user-select:none;-webkit-user-drag:none}
 .eyebrow{font-size:12px;font-weight:620;gap:8px;letter-spacing:.06em;text-transform:uppercase;color:#c7b0ff}
 .eyebrow .icon{stroke-width:2.3}
 .white-action{background:white;color:#15141a;border:1px solid white;border-radius:10px;min-height:36px;padding:0 14px;font-size:13px;font-weight:630;gap:8px;flex:none}

@@ -8,9 +8,9 @@ A reprodução, a edição, a comparação de versões, os arquivos locais e os 
 
 ## Como experimentar
 
-Acesse o link do Estúdio ou extraia o ZIP e abra **dist/Pulso.html** no Chrome ou no Edge. O HTML é independente e funciona offline. **dist/Pulso-demo.mp4** apresenta o fluxo com som e legendas em português.
+Acesse o link do Estúdio ou extraia o ZIP e abra **dist/Pulso.html** no Chrome ou no Edge. O HTML é independente e funciona offline. **dist/Pulso-demo.mp4** apresenta o fluxo com som e legendas em português. Abra **dist/Pulso-comparativo.html** para comparar as capturas do Estúdio, da biblioteca e da versão para celular. Arraste a divisória ou use as setas do teclado.
 
-1. Em **Sons**, escolha a rede. Toque no nome de **Última Luz** e em **Testar no vídeo**. Alterne entre **Original** e **Slowed** no mesmo ponto do vídeo. Escolha **Usar no vídeo** para aplicar a gravação ao corte.
+1. Em **Sons**, escolha a rede. Use **Lista** para comparar os dados das faixas e **Capas** para voltar à galeria. A busca e a reprodução continuam ao trocar a visualização. Toque no nome de **Última Luz** e em **Testar no vídeo**. Alterne entre **Original** e **Slowed** no mesmo ponto do vídeo. Escolha **Usar no vídeo** para aplicar a gravação ao corte.
 2. Em **Trocar música → Pelo link**, experimente a referência do Instagram. Confira como os três IDs passam a identificar a versão lenta. O próprio botão de link nos detalhes de um som permite compartilhar uma referência da demo hospedada.
 3. No **Estúdio**, abra **Editar vídeo** pela tesoura. Ajuste as extremidades, selecione um quadro e use **Usar quadro → Aplicar corte**. Vídeos horizontais oferecem um controle de enquadramento vertical.
 4. Em **Sincronizar**, alinhe uma batida da faixa a um instante do vídeo. Em **Última Luz**, experimente a virada de 16 s no salto de 4,3 s. Ouça o ajuste e aplique. A marca verde indica o encontro. Um novo ajuste manual do início desativa a marca.
@@ -35,9 +35,15 @@ No produto real, a verificação precisaria usar a conta, a finalidade, o territ
 
 ### Como ler a projeção
 
-O volume mensal é a frequência semanal multiplicada por 52 e dividida por 12. O modelo atribui a cada destino uma etapa que o criador deixaria de executar, como finalizar o vídeo no aplicativo ou conferir a gravação. A tabela explicita essa premissa por rede. O acesso simulado permanece o mesmo em todas as telas.
+O volume mensal é a frequência semanal multiplicada por 52 e dividida por 12. O modelo atribui a cada destino uma etapa que o criador deixaria de executar, como finalizar o vídeo no aplicativo ou conferir a gravação. As barras comparam o tempo poupado por rede. A maior barra corresponde ao maior total de horas no mês entre as redes ativas. O acesso simulado permanece o mesmo em todas as telas.
 
 O saldo mensal corresponde ao valor das horas poupadas menos o custo mensal extra. A projeção acumulada também desconta o investimento inicial. Por exemplo, com os valores iniciais, o corte de skate e as três redes, a economia é de 5,56 horas ou R$ 333,67 por mês antes dos custos. A interface arredonda os valores para exibição. Alcance, receita e aprovação das plataformas ficam fora do cálculo.
+
+## Identidade visual
+
+O Estúdio usa as cores da capa para marcar o trecho de áudio escolhido. Em **Última Luz**, o sol identifica a gravação original a 120 BPM e a lua identifica a versão Slowed a 100 BPM. A mesma ilustração aparece no seletor, no estúdio, na página do áudio, na agenda e no recibo. Em **Trocar música**, a marca de verificação indica associação automática na simulação e o cadeado indica uma restrição. Os movimentos de reprodução respeitam a preferência de movimento reduzido do dispositivo.
+
+As dez capas foram criadas com ChatGPT Images para a demo. O arquivo **src/artwork.js** relaciona as faixas, as ilustrações e as cores. A apresentação usa recortes de fundo em CSS e três ilustrações WebP. Os originais em PNG ficam em **design/originais**. A marca em SVG fica em **design/pulso.svg**. A compilação usa os arquivos WebP de **assets**.
 
 ## Mídia e privacidade
 
@@ -70,7 +76,7 @@ python3 build.py
 python3 build_pages.py
 ```
 
-O primeiro comando produz **dist/Pulso.html**. O segundo cria o site estático em **dist/site**, com **index.html**, **.nojekyll** e os 13 arquivos da pasta **media**. O site usa uma política de segurança com hash do script embutido e arquivos de mídia com nomes derivados do conteúdo. Para um diretório de destino alternativo, use `python3 build_pages.py --dest caminho`.
+O primeiro comando produz **dist/Pulso.html**. O segundo cria o site estático em **dist/site**, com **index.html**, **.nojekyll** e os 16 arquivos da pasta **media**. O site usa uma política de segurança com hash do script embutido e arquivos de mídia com nomes derivados do conteúdo. Para um diretório de destino alternativo, use `python3 build_pages.py --dest caminho`.
 
 As regras da simulação estão em **src/core.js**. **compose.js**, **timeline.js**, **sync.js** e **player.js** controlam a edição e a mídia. **sounds.js** e **reference.js** implementam o catálogo e as referências. **planner.js**, **pages.js** e **delivery.js** cuidam da agenda, projeção e conferência. Os componentes visuais e as ações ficam em **studio.js**, **sheets.js**, **actions.js** e nos arquivos CSS.
 
@@ -84,6 +90,7 @@ python3 tests/matrix.py
 python3 tests/flows.py
 python3 tests/high_fidelity.py
 python3 tests/sync_links.py
+python3 tests/artwork.py
 python3 tests/mobile.py
 python3 tests/layout.py
 python3 tests/responsive.py

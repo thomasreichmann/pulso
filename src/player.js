@@ -1,5 +1,14 @@
 /* Leitura e sincronia local. Nenhum arquivo sai do navegador. */
 let player=null, libraryAudio=null, mixer=null, muted=false;
+/* O navegador pode esconder o pôster ao buscar o primeiro quadro de um corte. */
+function previewPoster(video){
+ if(!video.poster||video.readyState>=2)return;
+ video.style.backgroundImage=`url("${video.poster}")`;
+ video.style.backgroundSize='cover';
+ video.style.backgroundPosition=video.style.objectPosition||'center';
+ const ready=()=>{video.style.backgroundImage=''};
+ video.addEventListener('loadeddata',ready,{once:true});
+}
 function destroyPlayer(){
  if(!player)return;
  const p=player;player=null;
@@ -102,13 +111,16 @@ function paintWave(){
    ctx.fillStyle=k%4?'#c8acff17':'#c8acff4a';ctx.fillRect(k*gap,0,1,H);
   }
  }
- const sy=H/2;ctx.lineWidth=Math.min(2.75,stride-.95);ctx.lineCap='round';
+ const gradient=ctx.createLinearGradient(W*from,0,W*to,0);
+ const [,,,,left,mid,right]=seriesFor(draft.track);
+ gradient.addColorStop(0,left);gradient.addColorStop(.52,mid);gradient.addColorStop(1,right);
+ const sy=H/2;ctx.lineWidth=Math.min(2.68,stride-1.18);ctx.lineCap='round';
  for(let i=0;i<count;i++){
   const f=(i+.5)/count,x=W*f;const idx=Math.floor(samples.length*f);
   const a=samples[idx]/100,b=samples[Math.max(0,idx-1)]/100;
   const h=clamp((a*.84+b*.16)**.82*(.95+.12*Math.sin(i*.47))*.89,.065,.9)*sy;
   ctx.beginPath();ctx.moveTo(x,sy-h);ctx.lineTo(x,sy+h);
-  ctx.strokeStyle=f>=from&&f<=to?'#b79aff':'#565664';ctx.stroke();
+  ctx.strokeStyle=f>=from&&f<=to?gradient:'#626277';ctx.stroke();
  }
 }
 function updateWave(){
@@ -130,6 +142,7 @@ function setStart(val,precision=1){
 }
 function initPlayer(){
  const v=$('#clip'),a=new Audio(),wave=$('#wave');
+ previewPoster(v);
  const p=player={v,a,running:false,finished:false,epoch:0};
  const src=trackURL(draft.track);
  if(src){a.preload='auto';a.src=src}

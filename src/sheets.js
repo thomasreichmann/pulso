@@ -15,6 +15,7 @@ function dismiss(){
 }
 function dialogUI(title,html,foot='',size=''){
  const msg=$('#message');if(msg){document.body.appendChild(msg);msg.classList.remove('show')}
+ sheet.dataset.view=modal;
  sheet.className='sheet '+size;
  sheet.innerHTML=`<div class="sheet-layout">
   <div class="sheet-head"><h2 id="sheetTitle">${title}</h2><button class="square closer" data-action="close" ${attr('Fechar janela')}>${icon('x',20)}</button></div>
@@ -39,7 +40,7 @@ function showDialog(kind,data={}){
    <p class="lead">Este protótipo simula acesso completo às músicas de TikTok, Reels e Shorts. Todas as ações acontecem neste navegador.</p>
    <div class="steps">
     <div>${icon('disc-3')}<div><b>Compare as versões</b><p>Em Sons, toque em “Última Luz” e em “Testar no vídeo”. Alterne entre a gravação original e a versão lenta antes de escolher.</p></div></div>
-    <div>${icon('audio-lines')}<div><b>Encontre o trecho</b><p>Arraste a seleção roxa ou abra Sincronizar para alinhar uma batida a um quadro do vídeo. Use a barra de espaço para ouvir a prévia.</p></div></div>
+    <div>${icon('audio-lines')}<div><b>Encontre o trecho</b><p>Arraste o trecho colorido na onda de áudio ou abra Sincronizar para alinhar uma batida a um quadro do vídeo. Use a barra de espaço para ouvir a prévia.</p></div></div>
     <div>${icon('link-2')}<div><b>Confira os vínculos</b><p>Abra o indicador ao lado da música para ver a gravação vinculada em cada rede. Toque no identificador para abrir a página do som.</p></div></div>
     <div>${icon('calendar-clock')}<div><b>Avance o tempo</b><p>Confirme um agendamento e escolha “Simular horário” na Agenda. Nada será publicado em uma conta real.</p></div></div>
     <div>${icon('chart-no-axes-combined')}<div><b>Avalie o investimento</b><p>Ajuste a frequência e os custos na aba Potencial para estimar o tempo poupado nas redes selecionadas.</p></div></div>
@@ -54,7 +55,7 @@ function showDialog(kind,data={}){
    <li><a href="https://developers.tiktok.com/docs/en/content-posting-api-add-music" rel="noopener noreferrer" target="_blank">TikTok · música em Direct Post</a></li>
    <li><a href="https://business-api.tiktok.com/portal/docs/publish-a-public-video-post-to-an-owned-account/v1.3" target="_blank" rel="noopener noreferrer">TikTok Business · trecho e volume</a></li>
    <li><a href="https://developers.facebook.com/documentation/instagram-platform/content-publishing/audio-api" rel="noopener noreferrer" target="_blank">Instagram · Audio API</a></li></ul>
-   <h3>Mídia de demonstração</h3><p>Vídeos de Themba Mtegha, Rcastro creative e Hasan basri Yentekün. Vídeos e fotos sob <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">licença Pexels</a>. As pessoas retratadas não endossam o produto. As trilhas e os sons de ambiente foram sintetizados para a demonstração.</p>
+   <h3>Mídia de demonstração</h3><p>Vídeos de Themba Mtegha, Rcastro creative e Hasan basri Yentekün. Vídeos e fotos sob <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">licença Pexels</a>. As pessoas retratadas não endossam o produto. As trilhas e os sons de ambiente foram sintetizados para a demonstração. As dez capas foram ilustradas com ChatGPT Images.</p>
    <h3>Interface</h3><p>Fontes Inter e Manrope, sob SIL OFL. Ícones Lucide, sob ISC e MIT. As marcas das redes pertencem aos respectivos titulares. Os links desta página abrem a documentação externa.</p></div>`,button('help','Voltar','arrow-left','secondary')+closeButton('Fechar'));
    break;
   case 'profile':
@@ -107,7 +108,7 @@ function confirmDialog(title,txt,action,label){dialogUI(title,`<p class="lead">$
 function choice(action,id,ic,title,sub,on){return `<button class="choice" data-action="${action}" data-id="${id}" aria-pressed="${on}">${icon(ic,20)}<span><b>${title}</b><small>${sub}</small></span><span class="checkmark">${icon('check',13)}</span></button>`}
 function linksDialog(){
  const d=draft;
- dialogUI('Vínculo nativo',`<div class="now-playing">${trackInfo(d.track)}<b class="period">${rangeLabel(d)}</b></div>
+ dialogUI('Vínculo nativo',`<div class="now-playing print-band" style="${printStyle(d.track)}">${scene(d.track,'strip-scene')}${trackInfo(d.track)}<b class="period">${rangeLabel(d)}</b></div>
  <p class="lead">O público pode tocar no nome da música para ver a gravação vinculada. Experimente pelos identificadores abaixo.</p>
  <div class="link-list">${sortedNets(d).map(n=>{
   const v=verdict(d,n);
@@ -125,7 +126,8 @@ function libraryDialog(){
  dialogUI('Escolher música',`<div class="compact-search"><label class="search-field">${icon('search',18)}<input type="search" placeholder="Buscar música ou artista" id="song-q" maxlength="90" aria-label="Buscar música ou artista"></label>${button('reference','Pelo link','link-2','secondary compact')}</div>
  <div class="filters" id="library-tabs">${[['all','Todas'],['hot','Em alta'],['starred','Favoritas'],['cml','Comerciais']].map(([k,label])=>`<button data-action="filter-library" data-id="${k}" aria-pressed="${k==='all'}">${label}</button>`).join('')}</div>
  <div class="songs" id="song-list"></div>
- <p class="small-note">Toque na capa para ouvir. Use “Pelo link” para encontrar uma gravação a partir de uma referência da demo.</p>`,
+ <div class="legend">${icon('check',14,'good')} Automático ${icon('lock-keyhole',13,'bad')} Restrito</div>
+ `,
  button('upload-song','Usar meu áudio','upload','secondary')+button('nav','Explorar sons','audio-lines','soft','sounds'),'wide');
  $('#song-q').oninput=renderSongs;renderSongs();
 }
@@ -135,19 +137,21 @@ function renderSongs(){
  const out=allSongs().filter(t=>
   normalize(t.title+' '+t.artist+' '+t.style+' '+t.tag).includes(input)&&
   (filter==='all'||(filter==='hot'&&t.tag==='Em alta')||(filter==='starred'&&db.stars.includes(t.id))||(filter==='cml'&&t.commercial)));
- $('#song-list').innerHTML=out.map(t=>{
+ const headings=`<div class="record-head"><span>Música e artista</span><span class="spacer"></span><span class="song-style">Gênero</span><span class="channel-matrix">${sortedNets(draft).map(n=>`<span role="img" ${attr(NETWORKS[n].name)}>${social(n,18)}</span>`).join('')}</span><span class="current-song"></span><span class="fav-cell"></span></div>`;
+ const rows=out.map(t=>{
   const d={...draft,track:t,start:Math.min(t.start,Math.max(0,t.duration-draft.clip.duration))};
   const on=t.id===draft.track.id,heart=db.stars.includes(t.id),playing=libraryAudio?.src===trackURL(t);
-  return `<div class="song-row ${on?'selected':''}">
-   <button class="song-audition ${playing?'active':''}" style="background-image:url('${cover(t)}')" data-action="listen" data-id="${t.id}" ${attr((playing?'Pausar ':'Ouvir ')+t.title)}>${icon(playing?'pause':'play',14,'solid')}</button>
-   <button class="song-select" data-action="set-song" data-id="${t.id}"><span class="track-name">
+  return `<div class="song-row ${on?'selected':''}" style="--tint:${toneFor(t)}">
+   <button class="song-audition ${playing?'active':''}" data-print="${seriesFor(t)[0]}" style="${printStyle(t)}" data-action="listen" data-id="${t.id}" ${attr((playing?'Pausar ':'Ouvir ')+t.title)}>${icon(playing?'pause':'play',14,'solid')}</button>
+   <button class="song-select" data-action="set-song" data-id="${t.id}" aria-pressed="${on}"><span class="track-name">
    <b>${esc(t.title)}</b><span>${esc(t.artist)} · ${t.bpm? t.bpm+' BPM':esc(t.style)}</span></span>
    <span class="library-meta"><span class="song-style">${esc(t.style)}</span>
-   <span class="mini-nets">${sortedNets(d).map(n=>{const v=verdict(d,n);return `<span class="dotwrap ${stateTone(v.kind)}" aria-label="${NETWORKS[n].name+' '+v.title}">${social(n,16)}<i></i></span>`}).join('')}</span>
-   <span class="current-song">${on?icon('check',17):icon('chevron-right',15)}</span></span></button>
+   <span class="channel-matrix">${sortedNets(d).map(n=>{const v=verdict(d,n);return `<span class="${stateTone(v.kind)}" role="img" ${attr(NETWORKS[n].name+' · '+v.title)}>${icon(v.kind==='blocked'?'lock-keyhole':'check',15)}</span>`}).join('')}</span>
+   <span class="current-song">${on?icon('audio-lines',17):icon('chevron-right',15)}</span></span></button>
    <button class="square ${heart?'purple':''}" aria-pressed="${heart}" data-action="star" data-id="${t.id}" ${attr((heart?'Remover dos favoritos · ':'Favoritar · ')+t.title)}>${icon('heart',16,heart?'solid':'')}</button></div>`
  }).join('')||`<div class="empty small-empty">${icon('music-2',25)}<b>Nenhuma faixa encontrada</b><p>Experimente outra busca ou ouça um arquivo seu.</p></div>`;
- $('#song-list').insertAdjacentHTML('beforeend',`<div class="legend"><span class="good">●</span> Automático <span class="bad">●</span> Restrito</div>`);
+ $('#song-list').innerHTML=(out.length?headings:'')+rows;
+ $('.sheet .legend').hidden=!out.length||!draft.nets.length;
 }
 function customSongDialog(file){
  dialogUI('Seu áudio no teste',`<p class="lead">O arquivo serve de referência local. Informe o título e o artista para simular o vínculo nas redes selecionadas. Não validamos direitos ou correspondências reais.</p>
@@ -181,12 +185,12 @@ function reviewDialog(){
   <p>${esc(d.profile.handle)} · ${num(d.clip.duration)} s · ${d.usage==='promo'?'Promocional':'Uso pessoal'}</p>
   <div class="review-caption">${d.nets.some(n=>d.captions?.[n]!=null)?'Padrão · ':''}${esc(d.caption||'Sem legenda')}</div></div></div>
   ${detail('Quando',timeLabel(d)+(d.now?'':' · Brasília'))}
-  ${detail('Música',esc(d.track.title)+' · '+rangeLabel(d))}
+  ${detail('Música',edition(d.track,'review-cover')+esc(d.track.title)+' · '+rangeLabel(d))}
   ${detail('Volumes','Original '+d.org+'% · Música '+d.music+'%')}
   <div class="subhead">Destinos · ${d.nets.length===1?'1 rede':d.nets.length+' redes'}</div>
   <div class="review-destinations">${sortedNets(d).map(n=>{
     const v=verdict(d,n),has=d.captions?.[n]!=null;
-    return `<div class="review-block"><div class="row net-review">${social(n,18)}${NETWORKS[n].name}<small>${apiID(d,n)}</small><span class="spacer"></span>${badge(v.title,stateTone(v.kind))}</div>
+    return `<div class="review-block"><div class="row net-review">${social(n,18)}<span class="review-net">${NETWORKS[n].name}</span><small>${apiID(d,n)}</small><span class="spacer"></span>${badge(v.title,stateTone(v.kind))}</div>
     ${has?`<p class="review-override">${esc(captionFor(d,n)||'Sem legenda')}</p>`:''}</div>`
   }).join('')}</div>
   <div class="title-small audience-title"><b>Visibilidade</b><small>Escolha para este corte</small></div>
@@ -202,9 +206,9 @@ function reviewDialog(){
 }
 function scheduledDialog(job){
  const d=job.data;
- dialogUI('Agendamento simulado',`<div class="success-stamp">${icon('calendar-check',35)}</div>
+ dialogUI('Agendamento simulado',`<div class="mark-success" style="${printStyle(d.track)}">${audioRibbon()}<div class="success-stamp">${icon('calendar-check',35)}</div></div>
   <center><h2>${pretty(d.date,true)}, às ${esc(d.time)}</h2><p class="lead">Horário de Brasília · ${d.nets.length===1?'1 rede':d.nets.length+' redes'}</p></center>
-  <div class="now-playing">${trackInfo(d.track)}${netList(d)}</div>
+  <div class="now-playing print-band" style="${printStyle(d.track)}">${scene(d.track,'strip-scene')}${trackInfo(d.track)}${netList(d)}</div>
   ${hint('fast-forward','Use “Simular horário” para ver o que aconteceria na publicação. O relógio não dispara envios.') }`,
   button('nav','Ver agenda','','secondary','agenda')+button('simulate','Simular horário','fast-forward','primary',job.id),'small');
 }

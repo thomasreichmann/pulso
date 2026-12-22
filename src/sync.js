@@ -40,7 +40,7 @@ function alignDialog(s){
  const {c,t,frame}=s;
  const right=iconButton('beat-step','chevron-right',s.beat?'Próxima batida':'Avançar 0,1 s','1');
  const left=iconButton('beat-step','chevron-left',s.beat?'Batida anterior':'Voltar 0,1 s','-1');
- dialogUI('Sincronizar música',`<div class="sync-wrap">
+ dialogUI('Sincronizar música',`<div class="sync-wrap" style="${printStyle(t)}">
   <div class="sync-scene"><video id="sync-video" preload="auto" playsinline poster="${poster(c)}" src="${clipURL(c)}" style="object-position:${framing(c)}"></video><i></i>
   <button data-action="hear-sync" class="darkglass">${icon('play',14,'solid')} Ouvir ajuste</button></div>
   <div class="sync-fields">
@@ -57,6 +57,7 @@ function alignDialog(s){
  ${hint('crosshair','Marque o instante do vídeo e o ponto da música que deve tocar ali. '+(s.beat?'A virada sugerida está no início do nono compasso.':'O áudio local permite ajuste manual.'))}
  <div id="modal-error" role="status" class="error"></div>`,closeButton()+button('apply-align','Aplicar sincronia','check'),'wide sync-sheet');
  const v=s.v=$('#sync-video'),a=s.a=new Audio(trackURL(t)),pick=$('#align-frame'),hit=$('#align-hit');
+ previewPoster(v);
  s.epoch=0;fillStrip($('#sync-strip .film-art'),c);
  s.stop=(reset=true)=>{
   s.epoch++;s.running=false;v.pause();a.pause();cancelAnimationFrame(s.raf);

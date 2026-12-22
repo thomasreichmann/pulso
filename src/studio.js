@@ -1,6 +1,4 @@
-const BRAND=`<svg width="37" height="37" viewBox="0 0 39 39" aria-hidden="true" fill="none">
-<defs><linearGradient x1="1" y1="31" x2="34" y2="3" gradientUnits="userSpaceOnUse" id="pulse-gradient"><stop stop-color="#7946ff"/><stop offset=".68" stop-color="#a887ff"/><stop offset="1" stop-color="#c2a5ff"/></linearGradient></defs>
-<path d="M4 20.4 6 15M9 29l7.7-21.1M17.1 33.2 27.2 5.8M27.2 26.6l7.2-18.4" stroke="url(#pulse-gradient)" stroke-width="5.2" stroke-linecap="round"/></svg>`;
+const BRAND=`<svg width="39" height="39" viewBox="0 0 39 39" aria-hidden="true"><defs><linearGradient x1="18" x2="30" y1="34" y2="7" gradientUnits="userSpaceOnUse" id="pulse-gradient"><stop stop-color="#ae86ff"/><stop offset=".57" stop-color="#ef90cc"/><stop offset="1" stop-color="#ffb18c"/></linearGradient></defs><g fill="none" stroke-linecap="round" stroke-width="5.45"><path d="M3.9 23.2 7 14.2" stroke="#a08aff"/><path d="m9.9 30.6 8-23.1" stroke="#bb96ff"/><path d="M19 33.6 29.1 4.5" stroke="url(#pulse-gradient)"/><path d="m30.6 25.6 3.9-11.1" stroke="#ff9cae"/></g></svg>`;
 const tickNote='M13 2h3.45c.16 2.96 1.81 4.76 4.77 5.03v3.38a9.02 9.02 0 0 1-4.77-1.57v6.82a6.57 6.57 0 1 1-6.56-6.58c.36 0 .69.03 1 .09v3.6a3.1 3.1 0 1 0 2.11 2.94Z';
 const SOCIAL={
  tk:`<g transform="translate(-.45 -.34)"><path fill="#25f4ee" transform="translate(-.8 -.6)" d="${tickNote}"/><path fill="#fe2c55" transform="translate(1.1 .96)" d="${tickNote}"/><path fill="white" d="${tickNote}"/></g>`,
@@ -23,7 +21,7 @@ function header(){
 }
 const portrait=p=>`<img class="avatar" src="${avatar(p)}" alt="">`;
 function trackInfo(t,size=''){
- return `<span class="track-identity ${size}"><img class="art" src="${cover(t)}" alt=""><span class="track-name"><b>${esc(t.title)}</b><span>${esc(t.artist)}${t.bpm?` <i>·</i> ${t.bpm} BPM`:''}</span></span></span>`;
+ return `<span class="track-identity ${size}${t.id==='lenta'?' variant':''}">${size==='featured'?jacket(t):edition(t,'art')}<span class="track-name"><b>${esc(t.title)}</b><span>${esc(t.artist)}${size==='featured'&&t.style?`<i class="style-name">·</i><span class="style-name">${esc(t.style)}</span>`:''}${t.bpm?` <i>·</i> ${t.bpm} BPM`:''}</span></span></span>`;
 }
 const netList=s=>`<span class="mini-nets">${sortedNets(s).map(n=>social(n,17)).join('')}</span>`;
 function showTab(id,reset=true){
@@ -38,7 +36,7 @@ function networkButtons(){
 function linkBadge(d){
  const c=counts(d);
  const [tone,txt]=!d.nets.length?['dim','Sem destinos']:c.blocked?['bad','Uso restrito']:['good',c.auto===1?'1 vínculo nativo':c.auto+' vínculos nativos'];
- return `<button data-action="links" class="link-badge ${tone}" title="Ver vínculo por plataforma">${icon(c.blocked?'lock-keyhole':'link-2',16)}<span>${txt}</span>${icon('chevron-right',14)}</button>`;
+ return `<button data-action="links" class="link-badge ${tone}" aria-label="${txt} · Ver vínculo por plataforma" title="Ver vínculo por plataforma">${icon(c.blocked?'lock-keyhole':'link-2',16)}<span>${txt.replace(/ (nativos?)$/, ' <span class="badge-long">$1</span>')}</span>${icon('chevron-right',14)}</button>`;
 }
 function volControl(id,title,ico,value){
  return `<div class="vol-ctrl">
@@ -62,10 +60,11 @@ function studio(){
    <div id="net-select" class="net-select">${networkButtons()}</div>
    <button class="secondary mobile-video" data-action="choose-video">${icon('replace',16)} Trocar vídeo</button>
   </section>
-  <section class="panel sound" aria-labelledby="sound-title">
+  <section class="panel sound" aria-labelledby="sound-title" style="${printStyle(d.track)}">
+    ${scene(d.track,'studio-scene')}
     <div class="section-header">
      <h2 id="sound-title">${icon('audio-lines',21,'purple')} Música nativa</h2>
-     <button class="secondary compact" data-action="choose-song">${icon('search',16)} Trocar música</button>
+     <button class="secondary compact" data-action="choose-song" aria-label="Trocar música">${icon('search',16)} <span>Trocar<span class="swap-long"> música</span></span></button>
     </div>
     <div class="identity-row"><button data-action="choose-song" class="track-home">${trackInfo(d.track,'featured')}</button>
       <div id="link-badge">${linkBadge(d)}</div>
@@ -133,12 +132,12 @@ function studio(){
  initPlayer();refreshStudio();initComposer();
 }
 function viewNets(){
- return ALL.map(n=>`<button data-action="preview" data-id="${n}" aria-pressed="${n===draft.active}" ${attr('Prévia em '+NETWORKS[n].format)}>${social(n,17)}</button>`).join('');
+ return ALL.map(n=>`<button data-action="preview" data-id="${n}" aria-pressed="${n===draft.active}" ${attr('Prévia em '+NETWORKS[n].format)}>${social(n,17)}<span>${networkLabel(n)}</span></button>`).join('');
 }
 function socialPreview(d){
  const n=d.active,t=d.track;
  const rail=(id,title,fill=false)=>`<div class="mock-counter">${icon(id,24,fill?'solid':'')}<span>${title}</span></div>`;
- const record=`<button class="record ${n==='tk'?'disc':''}" data-action="sound-page" ${attr('Abrir página simulada do som')}> <img src="${cover(t)}" alt=""></button>`;
+ const record=`<button class="record ${n==='tk'?'disc':''}" data-action="sound-page" ${attr('Abrir página simulada do som')}> ${edition(t)}</button>`;
  const user=`<strong>${esc(n==='ig'?d.profile.artist:d.profile.handle)}</strong>`;
  const c=`<div class="mock-caption">${esc(captionFor(d,n))}</div>`;
  const music=`<button class="mock-song" data-action="sound-page" title="Ver som nativo simulado">${icon('music-2',14,'solid')} <span>${esc(t.title)} · ${esc(t.artist)}</span></button>`;

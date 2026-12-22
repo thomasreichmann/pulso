@@ -7,7 +7,7 @@ function proofCard(job,n,i){
  const needsQuery=['manual','check','missing'].includes(r?.kind);
  const preview=r?.actual&&!receivedSong(job,n).unknown&&!missingFile(d);
  const native=!!r?.actual;
- return `<section class="proof-step" style="--idx:${i}">
+ return `<section class="proof-step" data-state="${tone}" style="--idx:${i}">
  <div class="spread"><div class="row"><strong>${social(n,19)}${NETWORKS[n].name}</strong></div>${badge(title,tone)}</div>
  ${!matches?`<p>${txt}</p>`:''}
  <div class="proof-bottom">
@@ -28,7 +28,7 @@ function receiptDialog(job){
  const subtitle=job.status==='draft'?'Rascunho':pretty(datesFor(job),true)+' · '+esc(timeFor(job));
  const info=`<div class="receipt-title"><div class="receipt-token ${tone}">${icon(processed?(tone==='good'?'check-check':'circle-alert'):scheduled?'calendar-check':'file-video',24)}</div><div><b>${summary}</b><small>${esc(d.profile.handle)} · ${subtitle}${job.audience?' · '+(job.audience==='public'?'Público':'Somente eu'):''}</small></div>${badge(label,tone)}</div>`;
  dialogUI(processed?'Resultado da simulação':'Detalhes da publicação',`${info}
- <div class="receipt-song">${trackInfo(d.track)}<span class="receipt-duration">${rangeLabel(d)}</span></div>
+ <div class="receipt-song print-band" style="${printStyle(d.track)}">${scene(d.track,'strip-scene')}${trackInfo(d.track)}<span class="receipt-duration">${rangeLabel(d)}</span></div>
  ${scheduled?`<div class="reschedule"><span>${icon('clock-3',15)}${timeLabel(d)} · Brasília</span>${button('reschedule','Reagendar','calendar-clock','text-action',job.id)}</div>`:''}
  ${missingFile(d)?hint('hard-drive','A prévia usava um arquivo local desta sessão. Importe o arquivo novamente no estúdio para usá-lo em outro corte.') :''}
  <div class="proof-list">${sortedNets(d).map((n,i)=>proofCard(job,n,i)).join('')||'<p>Escolha os destinos no estúdio.</p>'}</div>
@@ -77,7 +77,7 @@ function viewer(data){
  <div class="viewer-info">
   ${songTabs('post-net',n,available)}
   ${!trial?`<div class="post-info">${portrait(d.profile)}<div><b>${esc(d.profile.handle)}</b><small>${pretty(datesFor(job),true)} · ${timeFor(job)}</small></div></div><div class="post-caption">${esc(captionFor(d,n)||'Sem legenda')}</div>`:''}
-  <button class="viewer-track" data-action="sound-page">${trackInfo(t)}${icon('arrow-up-right',17)}</button>
+  <button class="viewer-track print-band" style="${printStyle(t)}" data-action="sound-page">${scene(t,'strip-scene')}${trackInfo(t)}${icon('arrow-up-right',17)}</button>
   ${switchSong}
   <div class="viewer-facts">${detail('Trecho',rangeLabel(d))}${detail('ID do som',esc(apiID(d,n)))}${detail('Volume','Vídeo '+d.org+'% · Música '+d.music+'%')}</div>
   ${hint(mismatch?'triangle-alert':'mouse-pointer-click',mismatch?'A publicação simulada está com outra versão. Compare o som com o pedido no resultado.':trial?'A prévia usa seu corte atual. A escolha só muda ao tocar em “Usar no vídeo”.':'Toque no nome da música ou no disco do vídeo para ver a gravação vinculada.',mismatch?'bad':'')}
@@ -85,6 +85,7 @@ function viewer(data){
  attachViewerPlayer(d,data);
 }
 function attachViewerPlayer(d,data){
+ previewPoster($('#post-video'));
  const v=$('#post-video'),a=new Audio(trackURL(d.track)),slider=$('#post-slider'),el=$('.viewer-phone .phone'),btn=$('.viewer-transport [data-action=post-play]');
  const p=postPlayer={v,a,running:false,muted:!!data.muted,epoch:0};
  function volume(){

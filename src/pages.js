@@ -1,5 +1,5 @@
 function impact(){
- const p=db.plan;const d=draft;
+ const d=draft;
  main.innerHTML=`<div class="title-row"><h1>Potencial de automação</h1>${button('nav','Voltar ao estúdio','arrow-left','secondary','studio')}</div>
  <div class="impact-intro"><div class="row">${trackInfo(d.track)}<div class="impact-example"><b>${num(d.clip.duration)} s de vídeo</b><small>${rangeLabel(d)}</small></div></div>
  <span class="spacer"></span>${netList(d)}${badge(d.usage==='promo'?'Promoção':'Uso pessoal','dim')}</div>
@@ -40,7 +40,7 @@ function impact(){
 function planField(name,title,min,max,unit){return `<label class="param"><span>${title}</span><span class="number-field"><input type="number" aria-label="${title}" min="${min}" max="${max}" name="${name}" value="${db.plan[name]}" step="${name==='perWeek'?'1':'any'}" inputmode="${name==='perWeek'?'numeric':'decimal'}"><small>${unit}</small></span></label>`}
 function paintImpact(){
  const d=draft,p=db.plan;
- const m=planMath(d,p);
+ const m=planMath(d,p),maxHours=Math.max(0,...m.rows.map(r=>r.hours));
  drawProjection(p,m);
  $('#metrics').innerHTML=`
  ${metric('clock-3','Tempo poupado',num(m.hours)+' h','Estimativa mensal','violet')}
@@ -48,7 +48,8 @@ function paintImpact(){
  ${metric('trending-up','Saldo mensal',money(m.monthly),money(m.moneySaved)+' em tempo, antes dos custos',m.monthly<0?'warn':'good')}`;
  $('#by-network').innerHTML=m.rows.length?`<div class="plan-labels savings-row"><span>Rede</span><span>Etapa poupada</span><span>Horas / mês</span></div>
   ${m.rows.map(r=>`<div class="savings-row"><span>${social(r.net,18)} ${NETWORKS[r.net].name}</span>
-   ${badge(r.step,m.after.blocked?'bad':'dim')}<small class="hours">${num(r.hours)} h</small></div>`).join('')}`:
+   ${badge(r.step,m.after.blocked?'bad':'dim')}<small class="hours">${num(r.hours)} h</small>
+   <span class="hours-bar ${r.net}" aria-hidden="true"><i style="width:${maxHours?100*r.hours/maxHours:0}%"></i></span></div>`).join('')}`:
    `<div class="empty small-empty"><p>Selecione uma rede no estúdio para calcular a economia.</p>${button('go-studio','Abrir estúdio','','secondary') }</div>`;
  const txt=m.after.blocked?'A música não está liberada para esta finalidade. Selecione outra faixa no estúdio.':
  `<b>${m.after.auto===1?'1 vínculo automático por corte':m.after.auto+' vínculos automáticos por corte'}.</b> Após a aprovação, o Pulso simula a publicação e a conferência da gravação em cada rede.`;
@@ -56,4 +57,4 @@ function paintImpact(){
  const payback=p.setup===0?'Informe o investimento inicial':m.payback===Infinity?'Sem retorno estimado':m.payback<.1?'Menos de 0,1 mês':num(m.payback)+' '+(num(m.payback)==='1'?'mês':'meses');
  $('#limit').innerHTML=`<div class="budget"><span>Custo mensal de equilíbrio</span><strong>${money(m.moneySaved)}</strong></div><div class="budget payback"><span>Retorno estimado</span><strong>${payback}</strong></div><p class="small-note">O prazo considera só o valor do tempo poupado.</p>`;
 }
-const metric=(ic,label,value,sub,tone)=>`<div class="panel metric"><span class="row">${icon(ic,17)}${label}</span><h2 class="${tone}">${value}</h2><small>${sub}</small></div>`;
+const metric=(ic,label,value,sub,tone)=>`<div class="panel metric">${motif(ic)}<span class="row">${icon(ic,17)}${label}</span><h2 class="${tone}">${value}</h2><small>${sub}</small></div>`;

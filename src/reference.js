@@ -42,7 +42,7 @@ function showMatches(value,choice=null){
  const target=$('#reference-hits'),ok=$('[data-action=match-track]');
  const exampleRows=`<div class="subhead">Testar com um exemplo</div><div class="ref-list">${sampleLinks.map(([n,id])=>{
   const t=getSong(id);
-  return `<button data-action="sample-link" data-id="${n}" class="ref-example">${social(n,22)}<span><b>${esc(t.title)}</b><small>${NETWORKS[n].format} · ${apiID({track:t},n)}</small></span>${icon('arrow-up-right',17)}</button>`
+  return `<button data-action="sample-link" data-id="${n}" class="ref-example">${edition(t,'ref-record')}<span><b>${esc(t.title)}</b><small>${NETWORKS[n].format} · ${apiID({track:t},n)}</small></span>${social(n,20)}${icon('arrow-up-right',17)}</button>`
  }).join('')}</div>`;
  const t=modalData.track=choice||r?.track;
  modalData.net=r?.net;ok.disabled=!t;
@@ -56,7 +56,7 @@ function showMatches(value,choice=null){
  }
  const n=modalData.net;
  target.innerHTML=`<div class="match-heading">${social(n,18)} ${NETWORKS[n].format} ${icon('arrow-right',15)} ${badge(choice?'Escolha manual':'Exemplo reconhecido',choice?'dim':'good')}</div>
- <div class="matched"><button data-action="listen" data-id="${t.id}" class="song-audition" style="background-image:url('${cover(t)}')" ${attr('Ouvir '+t.title)}>${icon('play',14,'solid')}</button>
+ <div class="matched"><button data-action="listen" data-id="${t.id}" class="song-audition" data-print="${seriesFor(t)[0]}" style="${printStyle(t)}" ${attr('Ouvir '+t.title)}>${icon('play',14,'solid')}</button>
  <div class="track-name"><b>${esc(t.title)}</b><span>${esc(t.artist)} · ${t.bpm} BPM</span></div>
  ${button('ref-detail','Detalhes','arrow-up-right','text-action',t.id)}</div>
  <div class="subhead">Vínculos simulados</div>
