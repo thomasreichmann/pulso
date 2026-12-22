@@ -4,7 +4,7 @@ The working app includes all its media in [assets](../assets). Original art is i
 
 ## Verification
 
-- `python3 tools/verify_release.py` builds both versions and checks the original offline file and Pages tree. The expected hashes are for the imported snapshot. Use `python3 tests/run.py` to check behavior after making changes.
+- `python3 tools/verify_release.py` builds both versions and compares a fresh static build with the Pages files committed at the repository root. Add `--baseline` to compare both versions against the imported 57ac549 snapshot. Use `python3 tests/run.py` to check behavior after making changes.
 - `python3 tools/compare.py` rebuilds the interactive comparison from the saved captures in `docs/` and checks touch input, keyboard input and layout with Playwright.
 - For the optional accessibility check install the [browser test dependencies](../docs/MAC.md#testing), build the app, and run the following with npm available.
 

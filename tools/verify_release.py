@@ -1,20 +1,53 @@
-"""Compare a local build with the 2026-12-21 Pages and standalone release."""
+"""Compare the committed GitHub Pages files with a clean build."""
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
-root = Path(__file__).resolve().parents[1]
-subprocess.run([sys.executable, 'build_pages.py'], cwd=root, check=True)
-expected = json.loads((root / 'docs/baseline.json').read_text(encoding='utf-8'))
-paths = [root / 'dist/Pulso.html', *(root / 'dist/site').rglob('*')]
-actual = {p.relative_to(root).as_posix(): sha256(p.read_bytes()).hexdigest()
-          for p in paths if p.is_file()}
-changes = [key for key in sorted(set(actual) | set(expected)) if actual.get(key) != expected.get(key)]
-if changes:
-    print('Differences from the imported Pages snapshot 57ac549 (expected after editing the app)')
-    for key in changes:
-        print('missing' if key not in actual else 'added' if key not in expected else 'changed', key)
-    raise SystemExit(1)
-print('Matched all 18 Pages files and the standalone HTML from snapshot 57ac549.')
+
+def file_hash(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def site_hashes(base):
+    files = [base / 'index.html', base / '.nojekyll', *(base / 'media').rglob('*')]
+    return {p.relative_to(base).as_posix(): file_hash(p) for p in files if p.is_file()}
+
+
+def check(expected, actual, label):
+    mismatches = [name for name in sorted(expected.keys() | actual.keys())
+                  if expected.get(name) != actual.get(name)]
+    if mismatches:
+        print(label)
+        for name in mismatches:
+            state = 'missing' if name not in actual else 'extra' if name not in expected else 'changed'
+            print(state, name)
+        raise SystemExit(1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--baseline', action='store_true',
+                        help='Also compare against the archived 57ac549 release')
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    (root / 'work').mkdir(exist_ok=True)
+    with TemporaryDirectory(dir=root / 'work') as tmp:
+        subprocess.run([sys.executable, 'build_pages.py', '--dest', tmp], cwd=root, check=True)
+        clean = site_hashes(Path(tmp))
+        check(clean, site_hashes(root),
+              'Pages differs from the source. Rebuild with python3 build_pages.py --dest . and check media/.')
+        print(f'All {len(clean)} published files match the clean build.')
+    if args.baseline:
+        archived = json.loads((root / 'docs/baseline.json').read_text(encoding='utf-8'))
+        current = {'dist/site/' + path: digest for path, digest in clean.items()}
+        current['dist/Pulso.html'] = file_hash(root / 'dist/Pulso.html')
+        check(archived, current, 'Differences from the original 57ac549 release')
+        print('Both the Pages build and the standalone HTML match the 57ac549 snapshot.')
+
+
+if __name__ == '__main__':
+    main()

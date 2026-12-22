@@ -27,7 +27,7 @@ with sync_playwright() as w:
  def see(name):
   p.evaluate("async()=>await Promise.all(Array.from(document.images,im=>im.decode()))")
   assert all(d==([390,844] if name=='phone' else [1440,900]) for d in p.evaluate("Array.from(document.images,im=>[im.naturalWidth,im.naturalHeight])"))
-  assert p.locator('a').get_attribute('href').endswith('/pulso-demo/')
+  assert p.locator('a').get_attribute('href').endswith('/pulso/')
   assert p.locator('nav button[aria-pressed=true]').get_attribute('data-view')==name
   assert p.evaluate("document.body.scrollWidth<=innerWidth")
  for name in ('studio','sons','phone'):

@@ -1,27 +1,38 @@
 # Pulso
 
-[Estúdio](https://thomasreichmann.github.io/pulso-demo/) · [Sons](https://thomasreichmann.github.io/pulso-demo/#sons) · [Agenda](https://thomasreichmann.github.io/pulso-demo/#agenda) · [Potencial](https://thomasreichmann.github.io/pulso-demo/#potencial)
+[Estúdio](https://thomasreichmann.github.io/pulso/) · [Sons](https://thomasreichmann.github.io/pulso/#sons) · [Agenda](https://thomasreichmann.github.io/pulso/#agenda) · [Potencial](https://thomasreichmann.github.io/pulso/#potencial)
 
 Um protótipo interativo para avaliar quanto trabalho seria possível poupar se uma única aprovação vinculasse uma música nativa a vídeos no TikTok, no Instagram Reels e no YouTube Shorts. O Pulso simula o acesso completo às faixas elegíveis, inclusive a escolha da gravação, do trecho e dos volumes.
 
 A reprodução, a edição, a comparação de versões, os arquivos locais e os cálculos funcionam no navegador. Os catálogos, as permissões, as tendências, os perfis, as publicações e os recibos são fictícios. Nenhuma conta real é conectada. A experiência não comprova que uma plataforma ofereça uma API com essas permissões.
 
+[![Escolha de música com prévia e trecho ajustável no Pulso](docs/Pulso-escolha.png)](https://thomasreichmann.github.io/pulso/)
+
 ## Desenvolvimento no Mac
 
-Este repositório guarda o código editável do Pulso. Para começar a partir de um clone, use Python 3.10 ou mais recente na raiz.
+Use Git e Python 3.10 ou mais recente. Os comandos abaixo geram as versões offline e estática sem instalar dependências.
 
 ```sh
+git clone https://github.com/thomasreichmann/pulso.git pulso
+cd pulso
 python3 build_pages.py
 open dist/Pulso.html
 ```
 
-O comando de compilação gera as versões offline e estática, sem instalar dependências. Abra `claude` a partir desta pasta para usar o contexto de [CLAUDE.md](CLAUDE.md). Consulte o [guia para Mac](docs/MAC.md), o [índice das pesquisas](research/README.md) e as [ferramentas de mídia](tools/README.md).
+Para continuar no Claude Code, rode `claude` na raiz do projeto. O arquivo [CLAUDE.md](CLAUDE.md) explica o fluxo, as decisões de produto e a estrutura do código.
 
-O repositório público [pulso-demo](https://github.com/thomasreichmann/pulso-demo) hospeda somente a versão compilada do site. Mantenha o código de desenvolvimento e o histórico de pesquisas em um espaço privado.
+| Recurso | Onde encontrar |
+| --- | --- |
+| Instalação, testes e histórico | [Guia para Mac](docs/MAC.md) |
+| Estudos de viabilidade, catálogos, direitos e parcerias | [Índice de pesquisa](research/README.md) |
+| Criação das músicas e gravação da demonstração | [Ferramentas de mídia](tools/README.md) |
+| Código, arte original e testes | [src](src) · [design](design) · [tests](tests) |
+
+A branch `main` reúne o código-fonte e o site do GitHub Pages. Após editar, rode `python3 build_pages.py --dest .` para atualizar o `index.html` e a pasta `media/` da raiz. Confira o resultado com `python3 tools/verify_release.py` antes de publicar. As versões de teste em `dist/` e `work/` ficam fora do Git.
 
 ## Como experimentar
 
-Abra o [Estúdio](https://thomasreichmann.github.io/pulso-demo/) ou, após a compilação, abra **dist/Pulso.html** no Chrome ou no Edge. O HTML funciona offline. O vídeo [Pulso-demo.mp4](docs/Pulso-demo.mp4) mostra o percurso em 30 segundos, com áudio e legendas em português. Em [Pulso-comparativo.html](docs/Pulso-comparativo.html), arraste a divisória ou use as setas para comparar a escolha da música, a revisão e a experiência no celular.
+Abra o [Estúdio](https://thomasreichmann.github.io/pulso/) ou, após a compilação, abra **dist/Pulso.html** no Chrome ou no Edge. O HTML funciona offline. O vídeo [Pulso-demo.mp4](docs/Pulso-demo.mp4) mostra o percurso em 30 segundos, com áudio e legendas em português. Em [Pulso-comparativo.html](docs/Pulso-comparativo.html), arraste a divisória ou use as setas para comparar a escolha da música, a revisão e a experiência no celular.
 
 ### Troque a música e publique em cinco toques
 

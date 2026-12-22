@@ -1,19 +1,14 @@
 # Continue Pulso on a Mac
 
-The app runs entirely in a browser. You need Git and Python 3.10 or newer for development. The core build has no package installs, account requirements or environment variables. Use the Terminal from the root of your development clone. The separate [public demo](https://github.com/thomasreichmann/pulso-demo) contains compiled files only.
+The application runs in a browser. Git and Python 3.10 or newer are enough to build both versions. The full project and the [live demo](https://thomasreichmann.github.io/pulso/) share one public GitHub repository.
 
 ## First run
 
-If you received a Git bundle, download `Pulso.bundle` to Downloads, then run the following from the directory where you keep projects. If you already cloned the source repository, skip this block.
+Run these commands from the directory where you keep your projects. If you already cloned the repository, start in that checkout at `python3 --version`.
 
 ```sh
-git clone -b main "$HOME/Downloads/Pulso.bundle" pulso
+git clone https://github.com/thomasreichmann/pulso.git pulso
 cd pulso
-```
-
-The bundle is a complete, local Git backup. The initial `origin` will be the bundle path. It cannot accept pushes. Connect the clone to your private Git hosting before pushing. Keep the bundle private as it includes internal research and the imported Git history.
-
-```sh
 python3 --version
 python3 build_pages.py
 open dist/Pulso.html
@@ -22,10 +17,10 @@ open dist/Pulso.html
 For the site as served by Pages, start a local HTTP server in a separate terminal. The command only serves the compiled directory, so the source and research stay out of the web root.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/site
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/site
 ```
 
-Visit [localhost](http://127.0.0.1:8000/) and use Ctrl+C in that terminal when done. Rebuild after editing the source. The app keeps draft metadata and simulated jobs in browser storage. The hosted site, offline file and localhost have separate storage. Imported media needs to be selected again after reload. This handoff contains no personal browser state, account sessions or API keys.
+Visit [localhost](http://127.0.0.1:4173/) and use Ctrl+C in that terminal when done. Rebuild after editing the source. The app keeps draft metadata and simulated jobs in browser storage. The hosted site, offline file and localhost have separate storage. Imported media needs to be selected again after reload. This handoff contains no personal browser state, account sessions or API keys.
 
 ## Start Claude Code
 
@@ -53,21 +48,27 @@ python3 -m unittest discover -s research/musica -p 'test_*.py'
 
 The second command runs offline research checks with synthetic responses. The [research index](../research/README.md) describes the optional historical experiments and the scope of the reports.
 
-## Check the imported release
+## Building and publishing
 
-On a fresh clone, `python3 tools/verify_release.py` rebuilds both targets and compares their SHA-256 digests with [the baseline](baseline.json). This is a migration check. After an intentional change to the app the digests will differ. The command does not contact GitHub or deploy anything.
+Local development uses `dist/Pulso.html` for offline playback and `dist/site/` for a static server. The version served on GitHub Pages is the generated `index.html`, `.nojekyll` and `media/` at the root of `main`. Keep edits in the source files. The following commands update the release files locally and compare them with a fresh build.
 
-The [public history](https://github.com/thomasreichmann/pulso-demo/commits/main/) records the actual deployments. The first four development commits were imported at migration time from saved source snapshots. Each reproduced its corresponding Pages tree exactly. These are checkpoints, with no intermediate edit history between them.
+```sh
+python3 build_pages.py --dest .
+python3 tools/verify_release.py
+git status --short
+```
 
-| Local Git tag | Pages version | What changed |
+Review new or retired hashed files under `media/` before committing. GitHub Pages publishes the root when changes land on `main`. All tracked files in this repository are public. Keep account credentials, browser data and local experiments outside Git.
+
+## Source history
+
+The [Git history](https://github.com/thomasreichmann/pulso/commits/main/) combines the original deployments and four editable snapshots imported during migration. Each checkpoint reproduced its corresponding Pages files byte for byte. `python3 tools/verify_release.py --baseline` additionally checks both builds against [the original 57ac549 hashes](baseline.json). Run that check only when comparing with the imported version. It will report differences after intentional edits.
+
+| Git tag | Pages version | What changed |
 | --- | --- | --- |
-| `snapshot/81ac5a5` | [81ac5a5](https://github.com/thomasreichmann/pulso-demo/commit/81ac5a5) | Single hypothetical access model |
-| `snapshot/c40a797` | [c40a797](https://github.com/thomasreichmann/pulso-demo/commit/c40a797) | Editing, catalog and simulated posts |
-| `snapshot/81a2a96` | [81a2a96](https://github.com/thomasreichmann/pulso-demo/commit/81a2a96) | Artwork and gallery |
-| `snapshot/57ac549` | [57ac549](https://github.com/thomasreichmann/pulso-demo/commit/57ac549) | Five-action publishing flow |
+| `snapshot/81ac5a5` | [81ac5a5](https://github.com/thomasreichmann/pulso/commit/81ac5a5) | Single hypothetical access model |
+| `snapshot/c40a797` | [c40a797](https://github.com/thomasreichmann/pulso/commit/c40a797) | Editing, catalog and simulated posts |
+| `snapshot/81a2a96` | [81a2a96](https://github.com/thomasreichmann/pulso/commit/81a2a96) | Artwork and gallery |
+| `snapshot/57ac549` | [57ac549](https://github.com/thomasreichmann/pulso/commit/57ac549) | Five-action publishing flow |
 
 The very first public build, `9ac7cb1`, survives in the public deployment history. No separate editable snapshot was available for that build. Use `main` for development. In particular, the oldest checkpoint's legacy builder targets a sibling `pulso-demo` directory. To inspect an old revision use `git show snapshot/81ac5a5:src/core.js` or an isolated clone.
-
-## Publication boundary
-
-Only `dist/site/index.html`, `dist/site/.nojekyll` and files under `dist/site/media/` are deployment artifacts. Build into a fresh directory with `python3 build_pages.py --dest dist/release` before a release so retired media files do not carry over. Review the compiled output and the diff in a separate checkout of the public demo. The development repository, its history and the research directory contain internal material. There is no automatic publication step.

@@ -1,6 +1,6 @@
 # Pulso research archive
 
-These are the original research deliverables from 21 December 2026. The reports are in Portuguese. Keep this directory private. The partner notes include internal examples and draft correspondence. Nothing here connects the Pulso app to a live service.
+These public materials document the feasibility study of 21 December 2026. The reports are in Portuguese. The partner notes include examples and draft correspondence. They record research and proposed tests. They do not establish partnerships or platform approval.
 
 The central product question is whether a creator can select the exact recording offered to that account in the native editor and have the integration reproduce that choice, with an identifiable sound link after publication. The prototype assumes that capability. The research did not establish universal API parity. Recheck current official documentation, access grants, account type, territory, rights and the exact version of the track before making product claims.
 

@@ -30,4 +30,6 @@ JavaScript files share one script scope. Both Python builders specify load order
 
 ## Project boundaries
 
-This is independent of the Minecraft project. The live [GitHub Pages demo](https://thomasreichmann.github.io/pulso-demo/) is served by the public [pulso-demo](https://github.com/thomasreichmann/pulso-demo) repository. Only the contents of a clean `dist/site/` belong there. A commit here does not deploy the website. Keep the internal research, Git history and any credentials private. See [the migration notes](docs/MAC.md) for the release baseline and research index.
+This is a standalone public repository. The [GitHub Pages demo](https://thomasreichmann.github.io/pulso/) is served from the root of `main` in the same repository. The checked-in `index.html`, `media/` and `.nojekyll` are the release artifacts. Work in `src/` and `assets/`, build locally with `python3 build_pages.py` and run tests. For a release, regenerate the root with `python3 build_pages.py --dest .` and compare it with a clean build using `python3 tools/verify_release.py`. Review the diff before pushing. Never commit credentials, real account data or personal media.
+
+The [research](research/README.md) documents the feasibility study and partnership drafts. It includes historical examples from a separate Minecraft project. The app and browser tests have no dependency on that project. See [Mac setup](docs/MAC.md) for details.
