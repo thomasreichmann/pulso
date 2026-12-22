@@ -11,7 +11,11 @@ const TRACKS=[
  {id:'lenta',code:'149',title:'Última Luz (Slowed)',artist:'Luma & Cael',style:'House',art:250,bpm:100,cml:'app',ig:true,commercial:false,start:10,tag:'Versão lenta'},
  {id:'neon',code:'372',title:'Neon Drive',artist:'Ayan',style:'Eletrônica',art:238,bpm:132,cml:'outside',ig:true,commercial:true,start:14,tag:'Fora do ranking'},
  {id:'orla',code:'720',title:'Orla',artist:'Bia Sol',style:'Tropical',art:231,bpm:108,cml:'chart',ig:true,commercial:true,start:0,tag:'Comercial'},
- {id:'nuvem',code:'812',title:'A essa hora',artist:'Nilo',style:'Lo-fi',art:219,bpm:94,cml:'outside',ig:false,commercial:true,start:6,tag:'Fora do ranking'}
+ {id:'nuvem',code:'812',title:'A essa hora',artist:'Nilo',style:'Lo-fi',art:219,bpm:94,cml:'outside',ig:false,commercial:true,start:6,tag:'Fora do ranking'},
+ {id:'sinal',code:'268',title:'Sinal Aberto',artist:'Cora Luz',style:'Dance',art:254,bpm:126,cml:'chart',ig:true,commercial:true,start:7.6,tag:'Em alta'},
+ {id:'vento',code:'635',title:'Vento Sul',artist:'Leo Paz',style:'Tropical',art:253,bpm:114,cml:'outside',ig:true,commercial:true,start:8.4,tag:'Em alta'},
+ {id:'vinil',code:'913',title:'Lado B',artist:'Duo Sete',style:'Lo-fi',art:269,bpm:86,cml:'app',ig:true,commercial:false,start:11.2,tag:'Indie'},
+ {id:'tarde',code:'401',title:'Tarde Demais',artist:'Zaya',style:'Phonk',art:200,bpm:150,cml:'app',ig:true,commercial:false,start:6.4,tag:'Em alta'}
 ].map(t=>({...t,duration:36}));
 const CLIPS=[
  {id:'skate',file:'skate-golden-hour.mp4',title:'Na pista',duration:12,caption:'Só mais uma antes do sol se pôr. 🛹\n#skate #goldenhour #street'},
@@ -55,7 +59,7 @@ const cover=t=>blobURL('p'+t.art+'.jpg');
 const avatar=p=>blobURL('p'+p.avatar+'.jpg');
 function clipURL(c){return c.local?tempData.get(c.id)||'':blobURL(c.id+'.mp4')}
 function trackURL(t){return t.local?tempData.get(t.id)||'':blobURL(t.id+'.mp3')}
-function poster(c){return c.local?tempData.get(c.id+'-poster')||'':blobURL(c.id+'.jpg')}
+function poster(c){return (c.coverKey&&(tempData.get(c.coverKey)||db.covers?.[c.coverKey]))||(c.local?tempData.get(c.id+'-poster')||'':blobURL(c.id+'.jpg'))}
 function zoned(d=new Date()){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(p=>[p.type,p.value]));
  return {date:parts.year+'-'+parts.month+'-'+parts.day,time:parts.hour+':'+parts.minute};
@@ -86,7 +90,7 @@ const elig=s=>s.usage!=='promo'||s.track.commercial;
 function verdict(s,n){
  if(!elig(s))return {kind:'blocked',title:'Sem permissão',reason:'Esta música só está liberada para uso pessoal. Escolha uma faixa comercial para promover uma marca ou um serviço.'};
  const reason={
-  tk:'O vídeo abre a página do som escolhido no TikTok.',
+  tk:'Ao tocar no nome da música no TikTok publicado, o público abre a página desta gravação.',
   ig:'O Reel usa a versão e o trecho selecionados no estúdio.',
   yt:'O Short aponta para a página da gravação selecionada.'
  };
@@ -96,12 +100,12 @@ function counts(s){
  const blocked=elig(s)?0:s.nets.length;
  return {blocked,auto:s.nets.length-blocked};
 }
-const stateTone=kind=>({auto:'good',check:'warn',manual:'warn',blocked:'bad',ok:'good',wrong:'bad',expired:'bad',missing:'warn',queued:'violet',done:'good'}[kind]||'');
+const stateTone=kind=>({auto:'good',check:'warn',manual:'warn',blocked:'bad',ok:'good',wrong:'bad',expired:'bad',missing:'warn',disconnected:'bad',queued:'violet',done:'good'}[kind]||'');
 function getModel(){
  try{
   const data=JSON.parse(localStorage.getItem(KEY));
   if(data?.v===1&&data.draft?.track?.id&&data.draft?.clip?.id&&Array.isArray(data.jobs)&&Array.isArray(data.draft.nets)&&data.draft.nets.every(n=>ALL.includes(n))){
-   data.plan={...defaults,...data.plan};delete data.plan.extra;
+   data.plan={...defaults,...data.plan};data.stars??=[];delete data.plan.extra;
    // Mantém edições e recibos antigos. Permissões técnicas não são mais uma preferência.
    for(const edit of [data.draft,...data.jobs.map(j=>j.data)]){
     if(edit){delete edit.tier;delete edit.partners}
@@ -115,13 +119,16 @@ let db=getModel(),draft=db.draft,tab=DEFAULT,modal='',dirty=false,modeFilter='al
 const customSongs=[];
 function save(updateDraft=true){
  db.draft=draft;
+ if(updateDraft)rememberEdit();
  if(updateDraft)db.lastSave=Date.now();
- try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{return false}
+ try{localStorage.setItem(KEY,JSON.stringify(db));if(updateDraft)savedStatus(true);return true}
+ catch{if(updateDraft)savedStatus(false);return false}
 }
 const sortedNets=s=>ALL.filter(n=>s.nets.includes(n));
 function missingFile(s){return !!((s.clip.local&&!tempData.has(s.clip.id))||(s.track.local&&!tempData.has(s.track.id)))}
 function valid(d){
  if(!d.nets.length)return 'Escolha pelo menos uma rede.';
+ if(d.nets.some(n=>!connected(d,n)))return 'Reconecte a conta ou desmarque a rede.';
  if(!elig(d))return 'Escolha uma música liberada para este uso.';
  if(missingFile(d))return 'Volte a escolher os arquivos locais para continuar.';
  if(!d.now&&(!d.time||!d.date||!Number.isFinite(when(d.date,d.time))||when(d.date,d.time)<=Date.now()))return 'Escolha um horário futuro em Brasília.';
@@ -132,6 +139,7 @@ function jobStage(job){
  if(job.status==='scheduled')return ['Agendada','violet'];
  if(job.status==='cancelled')return ['Cancelada','dim'];
  let kinds=Object.values(job.results||{}).map(r=>r.kind);
+ if(kinds.includes('disconnected'))return ['Sem conexão','bad'];
  if(kinds.includes('wrong'))return ['Divergência','bad'];
  if(kinds.includes('expired'))return ['Interrompida','bad'];
  if(kinds.some(k=>['manual','check','missing'].includes(k)))return ['Pendente','warn'];
@@ -146,12 +154,13 @@ function simulateJob(job){
   let kind=verdict(d,n).kind;
   if(selected)kind=job.event;
   if(kind==='blocked')kind='expired';
+  if(!connected(d,n))kind='disconnected';
   if(kind==='auto')kind='ok';
-  const posted=!['manual','expired'].includes(kind);
+  const posted=!['manual','expired','disconnected'].includes(kind);
   job.results[n]={kind,expected:expect,receipt:posted?'POST-'+NETWORKS[n].id+'-'+job.id.slice(0,5).toUpperCase():null,
    actual:kind==='ok'?expect:kind==='wrong'?NETWORKS[n].id+'-DEMO-'+(d.track.id==='luz'?'149':d.track.id==='lenta'?'144':'ALT'):null};
  }
- job.status='processed';
+ job.status='processed';job.finished=Date.now();
 }
 function planMath(s,plan){
  const volume=plan.perWeek*52/12;

@@ -1,0 +1,131 @@
+/* Agenda e estimativa */
+.calendar-week{padding:18px 22px 21px;margin-bottom:22px;background:linear-gradient(112deg,#1e1c28,#191920 53%)}
+.calendar-bar{margin-bottom:18px}
+.calendar-bar h2{display:block;font-size:17px;text-transform:capitalize;min-width:136px}
+.calendar-bar .row{gap:4px}
+.calendar-bar .square{background:#282732;border:1px solid #393742;width:29px;height:29px;border-radius:8px}
+.calendar-bar .square:hover{background:#363544}
+.calendar-bar .tz{display:flex;align-items:center;gap:6px;margin-right:12px;font-size:12px;color:var(--muted)}
+.calendar-bar .compact{min-height:30px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.cal-day{position:relative;display:grid;grid-template-columns:auto auto 1fr;justify-content:center;min-width:0;background:#212129;border:1px solid #32323c;border-radius:11px;min-height:66px;text-align:left;padding:0 14px;gap:7px}
+.cal-day .week-label{color:#aeacbe;font-size:12px;font-weight:460}
+.cal-day b{font-size:19px;font-weight:650;font-family:Manrope,Inter,sans-serif;letter-spacing:-.45px}
+.day-dots{display:flex;align-items:center;gap:3px;justify-self:flex-end}
+.day-dots i{width:6px;height:6px;display:block;background:currentColor;border-radius:50%}
+.day-dots small{font-size:9px;color:#a9a6be}
+.cal-day.today{background:linear-gradient(128deg,#352849,#282139);border-color:#7354ba}
+.today .week-label,.today b{color:#d6c4ff}
+.cal-day:hover{border-color:#ad88ff}
+.cal-day[aria-pressed=true]{border-color:#c1a2ff;background:#6443ba;box-shadow:0 0 20px #9353ff20}
+.cal-day[aria-pressed=true] .week-label,.cal-day[aria-pressed=true] b{color:white}
+.cal-day[aria-pressed=true] .day-dots i{border:1px solid #ffffff4d}
+.agenda-line{margin-bottom:15px}
+.agenda-line .filters button{font-size:12.5px;gap:7px}
+.agenda-line small{font-weight:460}
+.filter-clear{margin-bottom:15px;color:#c9b6ff;background:#2c2543;padding:7px 11px;border-radius:7px;gap:8px;font-size:12px}
+.job-search{gap:8px}
+.job-search .search-field{width:222px}.job-search .soft-select{min-width:129px}
+.queue-image{position:relative}
+.queue-image small{position:absolute;right:3px;bottom:4px;background:#090910b5;border-radius:4px;padding:2px 4px;color:white;font-size:10px;font-weight:530;font-variant-numeric:tabular-nums}
+.queue-item:hover .queue-image{box-shadow:0 0 0 1px #7655cb}
+.queue-item .date-change{justify-content:flex-start;gap:6px;white-space:normal;text-align:left;line-height:1.45}
+.date-change .icon{color:#ae9ed9}
+.date-change:hover{color:var(--lilac)}
+.job-name{flex:1}
+.job-status .badge:before{content:"";display:inline-block;vertical-align:middle;margin-right:6px;border-radius:50%;background:currentColor;width:5px;height:5px}
+.job-status .badge.dim{color:#bebccc}
+.job-when{width:154px}
+.agenda-end{margin-top:18px;gap:15px;flex-wrap:wrap}
+.agenda-end .disclaimer{margin:0}
+.zero-jobs{background:radial-gradient(ellipse at 50% 2%,#2621367a,transparent 65%),#18181f;min-height:326px;padding:32px 12px}
+.zero-jobs p{max-width:48ch;font-size:13px}
+.zero-jobs .row button{min-height:40px;font-size:13px}
+.deck-clips{position:relative;margin-bottom:22px;width:170px;height:105px}
+.deck-clips img{width:61px;height:91px;object-fit:cover;position:absolute;left:50%;top:8px;transform:translateX(-50%);border:2px solid #363244;border-radius:10px;box-shadow:0 4px 15px #08080e7a}
+.deck-clips img:nth-child(1){left:24%;transform:translateX(-50%) rotate(-14deg);filter:brightness(.82)}
+.deck-clips img:nth-child(3){left:76%;transform:translateX(-50%) rotate(14deg);filter:brightness(.8)}
+.deck-clips img:nth-child(2){top:0;z-index:1;width:69px;height:103px}
+.deck-clips i{position:absolute;bottom:-6px;right:38px;z-index:2;background:linear-gradient(120deg,#9866ff,#744aea);color:white;border-radius:12px;width:34px;height:34px;display:grid;place-items:center;box-shadow:0 3px 15px #0a061340;border:1px solid #c59aff}
+.projection{display:grid;grid-template-columns:.85fr 1.7fr;gap:38px;align-items:center;background:linear-gradient(127deg,#1e1c2d,#19181f 46%);margin-top:12px}
+.forecast-info{min-width:0}
+.forecast-info .eyebrow{font-size:11px;gap:7px}
+.forecast-info h2{font-weight:550;font-size:15px;color:#dbdbe5;margin:19px 0 3px}
+.forecast-info strong{font-family:Manrope,Inter,sans-serif;display:block;font-size:clamp(24px,2.2vw,33px);font-weight:745;letter-spacing:-1.2px;overflow-wrap:anywhere}
+.forecast-info p{color:var(--muted);font-size:12px;margin-top:7px}
+.forecast-graph{position:relative;min-width:0;padding:4px 13px 0}
+.forecast-stage{position:relative;height:124px}
+.forecast-stage svg{display:block;height:100%;width:100%;overflow:visible}
+.pay-point,.proj-marker{position:absolute;transform:translate(-50%,-50%);background:#1d1d24;border-radius:50%;width:12px;height:12px;border:2px solid currentColor;pointer-events:none}
+.proj-marker{box-shadow:0 0 0 3px currentColor,0 0 0 5px #f8ffff,0 0 0 11px color-mix(in srgb,currentColor 15%,transparent);width:0;height:0;border:0}.pay-point{box-shadow:0 0 0 4px #1d1d24,0 0 0 6px currentColor;width:0;height:0;border:0}
+#proj-month{appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.forecast-stage:focus-within{outline:1px solid #ad8dff;outline-offset:5px}
+.forecast-labels{display:flex;align-items:center;justify-content:space-between;margin:8px -15px 0}
+.forecast-labels button{color:var(--muted);font-size:11.5px;font-weight:495;height:25px;min-width:35px}
+.forecast-labels button:hover,.forecast-labels button[aria-pressed=true]{color:var(--white)}
+.metric:first-child{background:linear-gradient(114deg,#241f35,#1c1a24)}
+.metric:last-child:has(.good){background:linear-gradient(114deg,#172729,#191a20)}
+@media(min-width:901px) and (max-width:1040px){
+ .job-when{width:133px}.agenda-line .filters button{padding-inline:10px}
+ .job-search .search-field{width:173px}.job-search .soft-select{min-width:118px}
+}
+@media(max-width:1080px){
+ .cal-day{display:flex;flex-direction:column;gap:2px;padding:10px 4px 9px}
+ .day-dots{height:6px;justify-content:center;margin-top:3px}
+ .calendar-week{padding:15px 17px 17px}.calendar-bar{margin-bottom:12px}
+}
+@media(max-width:900px){
+ .agenda-line{display:grid;grid-template-columns:100%;gap:11px}
+ .agenda-line .filters{gap:7px}
+ .job-search .search-field{flex:1;max-width:none}
+ .projection{gap:18px}
+ .job-when{width:auto}.job-when small{font-size:11px}
+}
+@media(max-width:680px){
+ .agenda .title-row{gap:8px;margin-bottom:15px;min-height:36px}
+ .agenda .title-row .primary{min-height:36px;font-size:12.5px;gap:6px;padding-inline:11px}
+ .calendar-week{padding:12px 11px;margin-bottom:14px;border-radius:15px}
+ .calendar-bar h2{min-width:0;margin-right:6px;font-size:15px}
+ .calendar-bar .tz{display:none}.calendar-bar .compact{font-size:11.5px;min-height:28px}
+ .calendar-bar .square{width:28px;height:28px}
+ .calendar-grid{gap:5px}
+ .cal-day{min-height:65px;gap:0;border-radius:8px;padding:6px 0 8px}
+ .cal-day .week-label{font-size:10.5px}.cal-day b{font-size:16px}.day-dots{gap:2px}
+ .day-dots i{width:4px;height:4px}
+ .agenda-line .filters{gap:4px;justify-content:space-between;flex-wrap:nowrap}
+ .agenda-line .filters button{font-size:11px;gap:4px;padding:7px 6px;flex:1;min-height:33px}
+ .agenda-line .filters small{display:none}
+ .agenda-line{gap:10px}
+ .job-search .search-field{min-height:37px;padding-inline:9px;gap:6px}
+ .job-search .search-field input{font-size:13px}
+ .job-search .soft-select select{font-size:11.5px;height:35px}
+ .job-search .soft-select{min-width:126px}
+ .job-name{gap:5px}.job-name small{font-size:11.5px}
+ .queue{padding:1px 14px}.queue-item{gap:5px 10px;padding:14px 0}
+ .queue-main{padding-bottom:7px}.queue-image{width:48px;height:68px}
+ .job-status small,.job-when small{display:none}
+ .job-buttons .compact{min-height:37px;gap:6px}
+ .job-status .badge{font-size:10.5px}
+ .job-when strong{font-size:11.5px}
+ .zero-jobs{padding-inline:15px;min-height:304px}
+ .zero-jobs .row button{padding:0 11px;font-size:12px;gap:6px}
+ .zero-jobs h2{font-size:18px}.zero-jobs p{font-size:12.5px}
+ .agenda-end{gap:9px}
+ .agenda-end .disclaimer,.agenda-end .muted-link{font-size:11.5px}
+ .projection{grid-template-columns:100%;gap:14px}
+ .forecast-info h2{margin-top:11px}.forecast-info p{margin-top:3px}
+ .forecast-stage{height:85px}.forecast-labels button{font-size:10.5px}
+}
+@media(max-width:380px){
+ .calendar-grid{gap:3px}.agenda-line .filters button{padding-inline:4px;font-size:10px}
+ .calendar-bar h2{font-size:13px}
+ .cal-day{min-height:58px}.cal-day .week-label{font-size:10px}
+ .job-buttons .compact{font-size:11px;padding-inline:8px}
+ .job-buttons .compact svg{display:none}
+ .job-search .soft-select{min-width:113px}
+ .job-search .soft-select .icon:first-child{display:none}
+ .job-search .soft-select select{padding-left:13px!important}
+ .zero-jobs .row button{font-size:11.5px;padding-inline:8px}
+ .forecast-labels button{font-size:9px}
+}
+

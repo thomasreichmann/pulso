@@ -1,59 +1,93 @@
 # Pulso
 
-Um estúdio de publicação para testar uma hipótese de produto. O criador escolhe uma gravação e um trecho, revisa a prévia e aprova um corte para TikTok, Instagram Reels e YouTube Shorts. A meta é concluir as três publicações com vínculo à página correta da música, sem precisar abrir cada aplicativo.
+[Estúdio](https://thomasreichmann.github.io/pulso-demo/) · [Sons](https://thomasreichmann.github.io/pulso-demo/#sons) · [Agenda](https://thomasreichmann.github.io/pulso-demo/#agenda) · [Potencial](https://thomasreichmann.github.io/pulso-demo/#potencial)
 
-## Abra a demonstração
+Um protótipo interativo para avaliar quanto trabalho seria possível poupar se uma única aprovação vinculasse uma música nativa a vídeos no TikTok, no Instagram Reels e no YouTube Shorts. O Pulso simula o acesso completo às faixas elegíveis, inclusive a escolha da gravação, do trecho e dos volumes.
 
-Extraia o ZIP e abra **dist/Pulso.html** em uma versão recente do Chrome ou Edge, de preferência no computador. O arquivo HTML também pode ser usado sozinho. Vídeos, trilhas, fontes e ícones vêm embutidos. **dist/Pulso-demo.mp4** apresenta o fluxo em cerca de 36 segundos.
+A reprodução, a edição, a comparação de versões, os arquivos locais e os cálculos funcionam no navegador. Os catálogos, as permissões, as tendências, os perfis, as publicações e os recibos são fictícios. Nenhuma conta real é conectada. A experiência não comprova que uma plataforma ofereça uma API com essas permissões.
 
-A experiência é local. Nenhuma conta é conectada. O catálogo, as permissões, os identificadores, as métricas sociais e os recibos são fictícios. A prévia reproduz áudio e vídeo de verdade. O botão de som abre uma página simulada. O protótipo não publica, não exporta um vídeo final e não comprova que as redes concederiam as permissões.
+## Como experimentar
 
-## Um teste de três minutos
+Acesse o link do Estúdio ou extraia o ZIP e abra **dist/Pulso.html** no Chrome ou no Edge. O HTML é independente e funciona offline. **dist/Pulso-demo.mp4** apresenta o fluxo com som e legendas em português.
 
-1. No **Estúdio**, reproduza o vídeo e arraste a seleção roxa sobre a música. Use as setas para ajustar o início em décimos de segundo. Compare as três prévias.
-2. Abra **3 vínculos nativos** ao lado da música e confira os identificadores das três redes. Experimente outra música e compare a página de som da gravação original com a versão lenta.
-3. Use **Agendar → Público → Confirmar agendamento → Simular horário**. Confira o ID em cada resultado e clique em **Abrir som**. O relógio do computador nunca dispara publicações.
-4. Repita com *Última Luz*. Na revisão, abra **Testar um imprevisto** e selecione **Versão divergente** no YouTube. Observe a diferença entre a original e a versão lenta. O teste também cobre a retirada da faixa antes do envio e a consulta de um recibo incompleto.
-5. Em **Potencial**, consulte a economia estimada por rede. Ajuste a frequência, a duração das tarefas, o valor da hora e os custos. Para mudar os destinos, marque ou desmarque as redes no estúdio.
-6. Para recomeçar, abra o avatar e use **Limpar demonstração → Restaurar**.
+1. Em **Sons**, escolha a rede. Toque no nome de **Última Luz** e em **Testar no vídeo**. Alterne entre **Original** e **Slowed** no mesmo ponto do vídeo. Escolha **Usar no vídeo** para aplicar a gravação ao corte.
+2. Em **Trocar música → Pelo link**, experimente a referência do Instagram. Confira como os três IDs passam a identificar a versão lenta. O próprio botão de link nos detalhes de um som permite compartilhar uma referência da demo hospedada.
+3. No **Estúdio**, abra **Editar vídeo** pela tesoura. Ajuste as extremidades, selecione um quadro e use **Usar quadro → Aplicar corte**. Vídeos horizontais oferecem um controle de enquadramento vertical.
+4. Em **Sincronizar**, alinhe uma batida da faixa a um instante do vídeo. Em **Última Luz**, experimente a virada de 16 s no salto de 4,3 s. Ouça o ajuste e aplique. A marca verde indica o encontro. Um novo ajuste manual do início desativa a marca.
+5. Toque na prévia para reproduzir. As abas com os ícones das redes mudam a apresentação do corte. Os botões em **Publicar em** escolhem os destinos do envio. Em **Legenda → Por rede**, personalize apenas as legendas que devem ser diferentes.
+6. Selecione **Agendar → Público → Confirmar agendamento → Simular horário**. Também é possível escolher o envio imediato no controle de data. Todas as ações são simuladas. O relógio não dispara envios em segundo plano.
+7. No resultado, abra **Ver post**. Toque no título da música ou no disco para entrar na página da gravação. Use **Conferir IDs** para comparar o esperado com o recebido. **Recibo** baixa um arquivo de texto com os dados dessa simulação.
+8. Abra **Agenda** para procurar uma publicação, filtrar um dia ou reagendar. **Ver exemplos** carrega cinco itens fictícios. **Remover exemplos** preserva os registros criados pelo usuário.
+9. Em **Potencial**, ajuste o volume de cortes, o tempo por tarefa, o valor da hora e os custos do projeto. Arraste o marcador da projeção para consultar o saldo estimado em cada mês.
 
-## Como interpretar a decisão
+## Casos que ajudam na decisão
 
-A demo sempre pressupõe acesso completo às músicas elegíveis na conta. Esse acesso abrange a escolha da gravação, do trecho e dos volumes, a publicação agendada e a confirmação do vínculo. A seleção de redes continua independente. As restrições de uso promocional das faixas são simuladas. Rascunhos anteriores conservam as edições ao abrir na versão atual e usam a integração completa. Recibos de testes já realizados mantêm os resultados originais.
+| Experimento | O que observar |
+| --- | --- |
+| Original e Slowed | A página do som e o ID distinguem as versões, mesmo quando a gravação e o artista têm nomes parecidos. |
+| **Testar um imprevisto → Versão divergente** | O recibo mostra o ID recebido e permite abrir a versão inesperada. O teste evita um reenvio automático. |
+| **Faixa retirada do catálogo** | A rede afetada fica sem envio e a música não é substituída silenciosamente. Os outros destinos continuam. |
+| **Recibo incompleto** | Consultar outra vez preserva o protocolo do post e atualiza a confirmação da música. |
+| **Perfil → Gerenciar contas** | Desconecte uma rede após agendar e avance o horário. O resultado preserva a escolha original e indica o problema de conexão. |
+| **Uso promocional** | Uma música com autorização apenas pessoal impede a confirmação. As permissões são fictícias. |
 
-Para avaliar equivalência, teste a mesma conta, finalidade, país, versão, início e página de som do editor nativo. Um recibo de vídeo sem indicação da gravação fica pendente. Uma faixa retirada interrompe o envio àquela rede. Uma gravação diferente mantém a divergência visível. O teste local não garante paridade real para um catálogo inteiro.
+No produto real, a verificação precisaria usar a conta, a finalidade, o território e a versão exata da música. Vale confirmar também o trecho, os volumes e a página que o público abre ao tocar na música publicada. O protótipo ilustra esse resultado e os casos de erro.
 
-As estimativas usam o mesmo padrão do corte aberto em todas as publicações do mês. Multiplicamos o número de cortes semanais por 52 e dividimos por 12. Para cada rede, o cálculo contabiliza o tempo estimado de finalizar o corte no aplicativo ou conferir o vínculo. A tabela detalha a etapa poupada. Um uso bloqueado não gera economia.
+### Como ler a projeção
 
-Com sete cortes por semana, duas finalizações de cinco minutos e uma conferência de um minuto por corte, a simulação estima uma economia de cerca de 5,6 horas por mês. A R$ 60 por hora, são R$ 334 em tempo antes dos custos. Subtraímos o custo mensal extra para estimar o saldo. Dividimos o investimento inicial pelo saldo positivo para estimar o prazo de retorno. A valorização do tempo não garante receita, redução da folha ou crescimento de audiência. A criação e a aprovação inicial são comuns aos cenários e ficam fora da diferença.
+O volume mensal é a frequência semanal multiplicada por 52 e dividida por 12. O modelo atribui a cada destino uma etapa que o criador deixaria de executar, como finalizar o vídeo no aplicativo ou conferir a gravação. A tabela explicita essa premissa por rede. O acesso simulado permanece o mesmo em todas as telas.
+
+O saldo mensal corresponde ao valor das horas poupadas menos o custo mensal extra. A projeção acumulada também desconta o investimento inicial. Por exemplo, com os valores iniciais, o corte de skate e as três redes, a economia é de 5,56 horas ou R$ 333,67 por mês antes dos custos. A interface arredonda os valores para exibição. Alcance, receita e aprovação das plataformas ficam fora do cálculo.
 
 ## Mídia e privacidade
 
-- **Trocar vídeo** oferece três exemplos e importa vídeos locais. A prévia usa até os primeiros 30 segundos e mostra o enquadramento vertical. MP4 com H.264 é a opção mais compatível.
-- **Trocar música → Usar meu áudio** aceita um arquivo de referência, por exemplo MP3 ou WAV. É preciso ter áudio suficiente para o corte. O teste utiliza até os primeiros 120 segundos. Para arquivos acima de 25 MB ou com decodificação indisponível, o desenho do áudio é ilustrativo. Cada arquivo tem limite de 300 MB.
-- As informações de edição, títulos, nomes de arquivo, legendas, agenda e premissas ficam no armazenamento local do navegador quando disponível. Áudio e vídeo importados ficam apenas na sessão aberta e precisam ser escolhidos de novo se a página recarregar. Sem armazenamento persistente, toda a sessão é temporária.
-- O aplicativo funciona sem internet. Os links de fontes e licenças só abrem páginas externas por escolha do usuário. O horário usado na simulação é o de Brasília.
-- Os créditos de mídia estão em **assets/creditos.txt**. O diretório **assets** também inclui as licenças das fontes e dos ícones. As mídias são parte desta demonstração.
+- O catálogo inclui dez músicas instrumentais sintetizadas para o Pulso e três vídeos de exemplo. As sugestões de virada usam a estrutura das composições. O áudio importado permite posicionamento manual.
+- **Trocar vídeo** aceita arquivos de até 300 MB. Teste MP4 com H.264. O corte pode ter de 1 a 30 segundos. Em arquivos mais longos, mova o intervalo com **Posição do corte**. A prévia usa enquadramento 9:16.
+- **Trocar música → Usar meu áudio** aceita faixas compatíveis com o navegador, por exemplo MP3 ou WAV. A demo usa até os primeiros 120 segundos e exige áudio suficiente para o corte. Acima de 25 MB ou em caso de falha de decodificação, o desenho da onda é ilustrativo. O som continua vindo do arquivo escolhido.
+- Os arquivos pessoais e seus quadros de capa ficam apenas na aba atual. Recarregue a página e será preciso escolhê-los novamente. Os nomes de arquivo, textos, ajustes, favoritos, exemplos de capa, agenda e valores podem permanecer no armazenamento do navegador. Na ausência de armazenamento, as alterações valem somente durante a sessão.
+- A busca pelo link lê o campo localmente. IDs e links do Pulso identificam gravações do catálogo de demonstração. Para uma URL externa, o visitante pode escolher a faixa local a usar no teste. O link externo não é consultado ou gravado.
+- A versão pública solicita arquivos estáticos ao GitHub Pages. A versão offline leva todos os recursos embutidos. A documentação e as licenças abrem sites externos se você clicar nos respectivos links. Os créditos estão em **assets/creditos.txt**.
+- **Avatar → Limpar demonstração** apaga a agenda e as preferências da demo salva neste navegador. O horário usado é o de Brasília.
 
-## Desenvolvimento
+## Atalhos
 
-A aplicação usa HTML, CSS, JavaScript e as APIs de mídia do navegador. Não exige servidor, chaves ou instalação para executar o HTML distribuído. Para recompilar, execute na raiz do projeto com Python 3.10 ou posterior.
+| Tecla | Ação |
+| --- | --- |
+| Espaço com foco fora dos campos e botões | Reproduzir ou pausar |
+| Setas na onda de áudio | Mover o início em 0,1 s |
+| Shift + seta | Mover em 1 s |
+| Ctrl ou Cmd + Z | Desfazer |
+| Ctrl ou Cmd + Shift + Z | Refazer |
+| Ctrl ou Cmd + S no editor | Guardar rascunho na agenda |
+| Esc | Fechar uma janela ou reduzir a prévia ampliada |
+
+## Compilar
+
+O projeto usa HTML, CSS e JavaScript sem bibliotecas remotas. Os scripts de empacotamento usam a biblioteca padrão do Python 3. Execute na raiz, na ordem abaixo.
 
 ```sh
 python3 build.py
+python3 build_pages.py
 ```
 
-O arquivo **src/core.js** mantém as regras de elegibilidade e a estimativa de economia. **src/player.js** sincroniza as duas fontes de áudio e a imagem. **src/studio.js**, **src/sheets.js**, **src/pages.js** e **src/actions.js** implementam as telas e seus eventos. A compilação incorpora os recursos locais em **dist/Pulso.html**.
+O primeiro comando produz **dist/Pulso.html**. O segundo cria o site estático em **dist/site**, com **index.html**, **.nojekyll** e os 13 arquivos da pasta **media**. O site usa uma política de segurança com hash do script embutido e arquivos de mídia com nomes derivados do conteúdo. Para um diretório de destino alternativo, use `python3 build_pages.py --dest caminho`.
 
-### Verificação opcional
+As regras da simulação estão em **src/core.js**. **compose.js**, **timeline.js**, **sync.js** e **player.js** controlam a edição e a mídia. **sounds.js** e **reference.js** implementam o catálogo e as referências. **planner.js**, **pages.js** e **delivery.js** cuidam da agenda, projeção e conferência. Os componentes visuais e as ações ficam em **studio.js**, **sheets.js**, **actions.js** e nos arquivos CSS.
 
-Os testes foram executados em Linux com o pacote Python Playwright e Chromium em `/usr/bin/chromium`. Os testes de interface usam um servidor temporário em loopback. Os registros visuais ficam em **work/qa**. O teste offline bloqueia toda a rede e executa o conteúdo HTML sem armazenamento persistente.
+### Testes opcionais
+
+Os testes usam o pacote Python Playwright e Chromium em `/usr/bin/chromium`. O teste de toque gera um arquivo de teste com FFmpeg. Os testes de interface abrem um servidor temporário em loopback. As capturas de conferência ficam em **work/qa**.
 
 ```sh
 python3 tests/offline.py
 python3 tests/matrix.py
 python3 tests/flows.py
+python3 tests/high_fidelity.py
+python3 tests/sync_links.py
+python3 tests/mobile.py
 python3 tests/layout.py
+python3 tests/responsive.py
 ```
 
-A matriz verifica seis trilhas, duas finalidades, dois pontos de início e sete combinações de destinos. Ela também testa se as oito configurações de acesso das versões anteriores deixam de influenciar as novas publicações. A verificação inclui os três imprevistos e os cálculos de tempo e custo. Nenhum teste exige credenciais ou acessa as APIs de publicação das redes.
+A matriz cobre 2.240 combinações de faixa, finalidade, início, destinos e configurações herdadas. Esses testes verificam o comportamento do protótipo sem acessar as APIs sociais.
+

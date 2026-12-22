@@ -9,7 +9,7 @@ const SOCIAL={
 };
 let socialSerial=0;
 function social(n,size=22){return `<svg aria-hidden="true" class="social" width="${size}" height="${size}" viewBox="0 0 24 24">${SOCIAL[n].replaceAll('_$','_'+(++socialSerial))}</svg>`}
-const navs={studio:['Estúdio','clapperboard'],agenda:['Agenda','calendar-days'],impact:['Potencial','chart-no-axes-combined']};
+const navs={studio:['Estúdio','clapperboard'],sounds:['Sons','audio-lines'],agenda:['Agenda','calendar-days'],impact:['Potencial','chart-no-axes-combined']};
 function header(){
  document.title='Pulso · '+navs[tab][0];
  $('#top').innerHTML=`<header class="nav"><div class="shell nav-inner">
@@ -18,7 +18,7 @@ function header(){
    <div class="nav-end">
      <button class="demo-pill" data-action="help" title="Conheça a simulação">${icon('flask-conical',15)} <span>Modo demo</span></button>
      <span class="sep"></span>
-     <button class="account" data-action="profile" ${attr('Perfil e preferências de '+draft.profile.name)}>${portrait(draft.profile)}${icon('chevron-down',15)}</button>
+     <button class="account" data-action="profile" ${attr('Perfil e preferências de '+draft.profile.name)}><span class="profile-circle ${ALL.some(n=>connected(draft,n))?'':'no-accounts'}">${portrait(draft.profile)}</span><span class="account-name">${esc(draft.profile.name)}</span>${icon('chevron-down',15)}</button>
    </div></div></header>`;
 }
 const portrait=p=>`<img class="avatar" src="${avatar(p)}" alt="">`;
@@ -27,13 +27,13 @@ function trackInfo(t,size=''){
 }
 const netList=s=>`<span class="mini-nets">${sortedNets(s).map(n=>social(n,17)).join('')}</span>`;
 function showTab(id,reset=true){
- dismiss();destroyPlayer();tab=id;
+ dismiss();stopDiscovery();destroyPlayer();tab=id;
  header();main.className='shell page '+tab;
- if(tab==='studio')studio();else if(tab==='agenda')agenda();else impact();
- if(reset)window.scrollTo({top:0,behavior:'instant'});
+ if(tab==='studio')studio();else if(tab==='agenda')agenda();else if(tab==='sounds')soundsPage();else impact();
+ syncNavHash();if(reset)window.scrollTo({top:0,behavior:'instant'});
 }
 function networkButtons(){
- return ALL.map(n=>`<button class="net-tile" data-action="toggle-net" data-id="${n}" aria-pressed="${draft.nets.includes(n)}">${social(n,24)}<span>${NETWORKS[n].name}${n==='yt'?'<span class="shorts-text"> Shorts</span>':''}</span><span class="checkmark">${icon('check',13)}</span></button>`).join('');
+ return ALL.map(n=>`<button class="net-tile" data-action="toggle-net" data-id="${n}" aria-pressed="${draft.nets.includes(n)}">${social(n,24)}<span>${NETWORKS[n].name}${n==='yt'?'<span class="shorts-text"> Shorts</span>':''}${!connected(draft,n)?'<small>Reconectar</small>':''}</span><span class="checkmark">${icon('check',13)}</span></button>`).join('');
 }
 function linkBadge(d){
  const c=counts(d);
@@ -49,7 +49,12 @@ function volControl(id,title,ico,value){
 function studio(){
  let d=draft;
  main.innerHTML=`<div class="title-row">
- <div class="title-start"><h1>Nova publicação</h1></div></div>
+ <div class="title-start"><h1>${d.savedId?'Editar rascunho':'Nova publicação'}</h1><span id="save-state" role="status"></span></div>
+ <div class="edit-tools">
+ <button data-action="undo" class="square" ${attr('Desfazer (Ctrl + Z)')}>${icon('undo-2',18)}</button>
+ <button data-action="redo" class="square" ${attr('Refazer (Ctrl + Shift + Z)')}>${icon('redo-2',18)}</button>
+ <span class="sep"></span><button class="secondary compact" data-action="edit-cut" aria-label="Editar vídeo">${icon('scissors',16)}<span>Editar vídeo</span></button>
+ </div></div>
  <div class="desk">
  <div class="edit-col">
   <section class="destinations" aria-labelledby="dest-title">
@@ -72,7 +77,8 @@ function studio(){
       </div>
       <div class="ticks">${Array.from({length:7},(_,i)=>`<span>${stamp(i*d.track.duration/6)}</span>`).join('')}</div>
      </div>
-     <div class="trim-foot"><span id="drag-tip">${icon('move-horizontal',16)} Arraste para ajustar o trecho</span>
+     <div class="trim-foot"><span id="drag-tip">${icon('move-horizontal',16)} Arraste o trecho</span>
+     <div class="snap-tools"><button data-action="align" ${attr('Sincronizar uma batida com o vídeo')}>${icon('crosshair',15)}<span>Sincronizar</span></button><button data-action="snap" aria-pressed="${!!db.snap}" ${attr('Ajustar o trecho à batida')}>${icon('magnet',15)} <span>Batidas</span></button><button data-action="loop" aria-pressed="${!!db.loop}" ${attr('Repetir prévia')}>${icon('repeat-2',15)}</button></div>
      <div class="trim-right"><button data-action="nudge" data-id="-1" ${attr('Voltar 0,1 segundo')}>${icon('minus',14)}</button>
       <button class="rangeText" data-action="precise" id="clip-range" title="Editar início exato">${rangeLabel(d)}</button>
       <button data-action="nudge" data-id="1" ${attr('Avançar 0,1 segundo')}>${icon('plus',14)}</button></div>
@@ -81,7 +87,7 @@ function studio(){
     <div class="volumes">${volControl('org','Som original','volume-2',d.org)}${volControl('music','Música','music-2',d.music)}</div>
   </section>
   <section class="panel caption">
-    <div class="title-small"><h2><label for="caption">Legenda</label></h2><span id="text-count">${d.caption.length} / ${MAX_TEXT}</span></div>
+    <div class="title-small"><h2><label for="caption">Legenda</label></h2><button class="caption-custom" data-action="overrides">${icon('layers-2',15)} ${overrideLabel(d)}</button><span class="spacer"></span><span id="text-count">${d.caption.length} / ${MAX_TEXT}</span></div>
     <textarea spellcheck="true" id="caption" placeholder="Escreva a legenda do vídeo…" rows="2" maxlength="${MAX_TEXT}">${esc(d.caption)}</textarea>
     <div class="caption-bottom"><div class="icons-inline">
      <button class="square" data-action="emoji" ${attr('Adicionar emoji')}>${icon('smile',18)}</button>
@@ -99,11 +105,11 @@ function studio(){
   <div id="validation" role="status"></div>
  </div>
  <aside class="preview-col" aria-label="Prévia do vídeo">
-   <div class="title-small"><h2>Prévia</h2>
+   <div class="title-small"><h2>Prévia <span class="preview-duration">${stamp(d.clip.duration,true)}</span></h2>
    <div id="view-nets" class="view-nets" role="group" aria-label="Alternar prévia da rede">${viewNets()}</div></div>
    <div class="preview-shell">
    <div class="phone" id="phone">
-    <video id="clip" playsinline preload="metadata" disablepictureinpicture ${poster(d.clip)?`poster="${poster(d.clip)}"`:''} ${clipURL(d.clip)?`src="${clipURL(d.clip)}"`:''}></video>
+    <video id="clip" style="object-position:${framing(d.clip)}" playsinline preload="metadata" disablepictureinpicture ${poster(d.clip)?`poster="${poster(d.clip)}"`:''} ${clipURL(d.clip)?`src="${clipURL(d.clip)}"`:''}></video>
     <div class="shade"></div>
     <button id="toggleClip" data-action="toggle" class="play-area" ${attr('Reproduzir vídeo')}></button>
     <div class="phone-head">
@@ -113,6 +119,7 @@ function studio(){
     <div id="social-preview">${socialPreview(d)}</div>
     <div class="no-file" ${missingFile(d)?'':'hidden'}>${icon('file-video',32)}<strong>Selecione seu arquivo novamente</strong><button class="secondary" data-action="${d.clip.local&&!tempData.has(d.clip.id)?'choose-video':'choose-song'}">Escolher arquivo</button></div>
    </div>
+   <div class="film-band" id="film-band"><div class="film-art"></div><div class="film-fill"></div><i></i><button class="film-open" data-action="edit-cut" ${attr('Cortar e escolher capa')}>${icon('scissors',14)}</button></div>
    <div class="player-controls">
     <button id="play" class="square" data-action="toggle" ${attr('Reproduzir')}>${icon('play',19,'solid')}</button>
     <span id="played">00:00</span>
@@ -123,7 +130,7 @@ function studio(){
    </div></div>
  </aside>
  </div>`;
- initPlayer();refreshStudio();
+ initPlayer();refreshStudio();initComposer();
 }
 function viewNets(){
  return ALL.map(n=>`<button data-action="preview" data-id="${n}" aria-pressed="${n===draft.active}" ${attr('Prévia em '+NETWORKS[n].format)}>${social(n,17)}</button>`).join('');
@@ -133,7 +140,7 @@ function socialPreview(d){
  const rail=(id,title,fill=false)=>`<div class="mock-counter">${icon(id,24,fill?'solid':'')}<span>${title}</span></div>`;
  const record=`<button class="record ${n==='tk'?'disc':''}" data-action="sound-page" ${attr('Abrir página simulada do som')}> <img src="${cover(t)}" alt=""></button>`;
  const user=`<strong>${esc(n==='ig'?d.profile.artist:d.profile.handle)}</strong>`;
- const c=`<div class="mock-caption">${esc(d.caption)}</div>`;
+ const c=`<div class="mock-caption">${esc(captionFor(d,n))}</div>`;
  const music=`<button class="mock-song" data-action="sound-page" title="Ver som nativo simulado">${icon('music-2',14,'solid')} <span>${esc(t.title)} · ${esc(t.artist)}</span></button>`;
  let right,body;
  if(n==='tk'){
@@ -155,5 +162,7 @@ function refreshStudio(){
  $('#view-nets').innerHTML=viewNets();
  $('#social-preview').innerHTML=socialPreview(draft);
  const err=valid(draft);
+ const custom=$('.caption-custom');if(custom)custom.innerHTML=icon('layers-2',15)+' '+overrideLabel(draft);
+ tintStudio();
  $('#validation').textContent=err;$('.publish-btn').disabled=!!err;$('.publish-btn').setAttribute('aria-disabled',String(!!err));
 }

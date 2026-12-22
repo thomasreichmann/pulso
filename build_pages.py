@@ -5,11 +5,14 @@ from pathlib import Path
 import json, re
 from build import root, src, assets, read, pack, media
 
-site=root.parent/'pulso-demo'
+import argparse
+arguments=argparse.ArgumentParser(description="Empacota o Pulso para hospedagem estática.")
+arguments.add_argument('--dest',type=Path,default=root/'dist'/'site')
+site=arguments.parse_args().dest.expanduser().resolve()
 app=site/'index.html'
 if app.exists() and 'name="application-name" content="Pulso"' not in read(app):
     raise SystemExit('A pasta de destino contém outro projeto.')
-site.mkdir(exist_ok=True)
+site.mkdir(exist_ok=True,parents=True)
 (site/'media').mkdir(exist_ok=True)
 (site/'.nojekyll').touch()
 
@@ -22,9 +25,9 @@ for f in media():
     else:
         files[f.name]='data:image/jpeg;base64,'+pack(f)
 
-css='\n'.join(read(f) for f in sorted(src.glob('*.css'),key=lambda p:(p.name=='responsive.css',p.name)))
+css='\n'.join(read(f) for f in sorted(src.glob('*.css'),key=lambda p:({'responsive.css':1,'experience.css':2,'tools.css':3,'library.css':4,'planner.css':5,'delivery.css':6}.get(p.name,0),p.name)))
 css=css.replace('@@INTER',pack(assets/'inter.woff2')).replace('@@MANROPE',pack(assets/'manrope.woff2'))
-js='\n'.join(read(src/(n+'.js')) for n in 'core studio player sheets pages actions'.split())
+js='\n'.join(read(src/(n+'.js')) for n in 'core studio player sheets pages compose timeline sounds planner delivery sync reference actions'.split())
 start=js.index('const blobURL=k=>{')
 stop=js.index('const cover=t=>',start)
 js=js[:start]+"""const blobURL=k=>{

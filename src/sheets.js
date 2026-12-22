@@ -5,7 +5,10 @@ function note(msg){
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),3400);
 }
 function dismiss(){
- stopLibrary();
+ releaseDialog();stopLibrary();
+ if(!window.readingRoute&&location.hash.startsWith('#som/')){
+  try{history.replaceState(null,'',location.pathname+location.search+'#sons')}catch{}
+ }
  const box=$('#message');if(box&&box.parentNode!==document.body)document.body.appendChild(box);
  if(sheet.open)sheet.close();
  modal='';modalData={};
@@ -26,15 +29,17 @@ const badge=(name,tone='')=>`<span class="badge ${tone}">${esc(name)}</span>`;
 const detail=(label,txt)=>`<div class="spread brief"><span>${label}</span><strong>${txt}</strong></div>`;
 const dot=(n)=>`<span class="net-symbol">${social(n,20)}</span>`;
 function showDialog(kind,data={}){
- stopPlay();stopLibrary();
+ releaseDialog();stopPlay();stopLibrary();pauseDiscovery();
  modal=kind;modalData=data;
  const d=draft,t=d.track;
+ if(Object.hasOwn(proDialogs,kind))return proDialogs[kind](data);
  switch(kind){
   case 'help':
    dialogUI('Conheça o Pulso',`
-   <p class="lead">Prepare um único corte para TikTok, Reels e Shorts. Toda a experiência é uma simulação local.</p>
+   <p class="lead">Este protótipo simula acesso completo às músicas de TikTok, Reels e Shorts. Todas as ações acontecem neste navegador.</p>
    <div class="steps">
-    <div>${icon('audio-lines')}<div><b>Encontre o trecho</b><p>Toque no vídeo ou pressione a barra de espaço. Arraste a seleção roxa para sincronizar a música. As setas movem o trecho em 0,1 s.</p></div></div>
+    <div>${icon('disc-3')}<div><b>Compare as versões</b><p>Em Sons, toque em “Última Luz” e em “Testar no vídeo”. Alterne entre a gravação original e a versão lenta antes de escolher.</p></div></div>
+    <div>${icon('audio-lines')}<div><b>Encontre o trecho</b><p>Arraste a seleção roxa ou abra Sincronizar para alinhar uma batida a um quadro do vídeo. Use a barra de espaço para ouvir a prévia.</p></div></div>
     <div>${icon('link-2')}<div><b>Confira os vínculos</b><p>Abra o indicador ao lado da música para ver a gravação vinculada em cada rede. Toque no identificador para abrir a página do som.</p></div></div>
     <div>${icon('calendar-clock')}<div><b>Avance o tempo</b><p>Confirme um agendamento e escolha “Simular horário” na Agenda. Nada será publicado em uma conta real.</p></div></div>
     <div>${icon('chart-no-axes-combined')}<div><b>Avalie o investimento</b><p>Ajuste a frequência e os custos na aba Potencial para estimar o tempo poupado nas redes selecionadas.</p></div></div>
@@ -53,10 +58,10 @@ function showDialog(kind,data={}){
    <h3>Interface</h3><p>Fontes Inter e Manrope, sob SIL OFL. Ícones Lucide, sob ISC e MIT. As marcas das redes pertencem aos respectivos titulares. Os links desta página abrem a documentação externa.</p></div>`,button('help','Voltar','arrow-left','secondary')+closeButton('Fechar'));
    break;
   case 'profile':
-   dialogUI('Perfis de demonstração',`<p class="lead">Cada perfil representa três contas fictícias conectadas. A troca só altera o corte aberto no estúdio.</p>
+   dialogUI('Perfis de demonstração',`<p class="lead">Cada perfil tem três contas fictícias. A troca só altera o corte aberto no estúdio.</p>
     <div class="choices">${PROFILES.map(p=>`<button class="profile-option choice" data-action="set-profile" data-id="${p.id}" aria-pressed="${d.profile.id===p.id}">${portrait(p)}<span><b>${p.name}</b><small>${p.handle}</small></span><span class="spacer"></span><span class="mini-nets">${ALL.map(n=>social(n,16)).join('')}</span> <span class="checkmark">${icon('check',13)}</span></button>`).join('')}</div>
     ${hint('hard-drive','O navegador guarda suas escolhas e a agenda neste dispositivo quando o armazenamento local está disponível. Os arquivos importados precisam ser escolhidos de novo após fechar a aba.') }`,
-    button('reset','Limpar demonstração','rotate-ccw','secondary')+closeButton('Fechar'));
+    button('reset','Limpar demonstração','rotate-ccw','secondary')+button('connections','Gerenciar contas','settings'));
    break;
   case 'reset':
    confirmDialog('Restaurar a demonstração?','Isso apaga os rascunhos e registros simulados do Pulso neste navegador e restaura o exemplo inicial. Os arquivos do seu dispositivo não serão alterados.','reset-ok','Restaurar');
@@ -73,7 +78,7 @@ function showDialog(kind,data={}){
   case 'choose-video':
    dialogUI('Trocar vídeo',`<button data-action="upload-video" class="drop" id="drop-video">${icon('upload',24)}<b>Escolher um vídeo</b><span>Ou arraste o arquivo para cá</span><small>MP4, WebM ou MOV compatível · até 300 MB</small></button>
    <div class="subhead">Exemplos verticais</div><div class="clip-picks">${CLIPS.map(c=>`<button class="clip-pick" data-action="pick-video" data-id="${c.id}" aria-pressed="${c.id===d.clip.id}"><span class="clip-art"><img src="${poster(c)}" alt="">${c.id===d.clip.id?`<span class="checkmark">${icon('check',13)}</span>`:''}<small>${stamp(c.duration)}</small></span><b>${esc(c.title)}</b></button>`).join('')}</div>
-    ${hint('info','A prévia usa um recorte central 9:16 dos primeiros 30 s. O arquivo fica apenas nesta aba. A legenda que você escrever será preservada.') }`,closeButton());
+    ${hint('info','Ajuste o corte, o enquadramento e a capa em Editar vídeo. Arquivos de até 300 MB ficam nesta aba.') }`,closeButton());
    const dz=$('#drop-video');
    dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
    dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files.length)importMedia(e.dataTransfer.files[0],false)};
@@ -88,7 +93,7 @@ function showDialog(kind,data={}){
    break;
   case 'emoji':
    dialogUI('Adicionar emoji',`<div class="emoji-grid">${'🔥 🌅 🛹 ⚡ 🚀 💥 ✨ 🎧 😎 👀 🌊 🏄 🤙 💜 🎮 🎬 🏍️ 💫 😅 🌴 🏆 🫶 🥶 💯'.split(' ').map(s=>button('emoji-pick',s,'','emoji',s)).join('')}</div>`,'','small');break;
-  case 'time':timeDialog();break;
+  case 'time':timeDialog(data.job);break;
   case 'review':reviewDialog();break;
   case 'scheduled':scheduledDialog(data.job);break;
   case 'details':receiptDialog(data.job);break;
@@ -103,25 +108,13 @@ function choice(action,id,ic,title,sub,on){return `<button class="choice" data-a
 function linksDialog(){
  const d=draft;
  dialogUI('Vínculo nativo',`<div class="now-playing">${trackInfo(d.track)}<b class="period">${rangeLabel(d)}</b></div>
- <p class="lead">O botão de som deve abrir a página da gravação exata. Neste teste, as referências são fictícias.</p>
+ <p class="lead">O público pode tocar no nome da música para ver a gravação vinculada. Experimente pelos identificadores abaixo.</p>
  <div class="link-list">${sortedNets(d).map(n=>{
   const v=verdict(d,n);
   return `<section class="net-detail"><div class="spread"><b class="row">${social(n,20)} ${NETWORKS[n].name}</b>${badge(v.title,stateTone(v.kind))}</div><p>${v.reason}</p><button class="text-action" data-action="sound-page" data-id="${n}">${apiID(d,n)} ${icon('arrow-up-right',14)}</button></section>`;
  }).join('')||'<p class="lead">Marque uma rede para ver o resultado.</p>'}</div>
  ${hint('flask-conical','A associação automática é simulada. Nenhuma conta real será alterada.') }`,closeButton('Fechar')+button('nav','Ver potencial','chart-line','primary','impact'));
 }
-function soundPage(data){
- const d=data.job?.data||draft,n=data.net||d.active;
- const actual=data.job?.results?.[n]?.actual;
- const divergent=actual&&actual!==apiID(d,n);
- let t=divergent?(TRACKS.find(x=>actual.endsWith(x.code))||{...d.track,title:d.track.title+' (outra versão)',art:224}):d.track;
- dialogUI('Página do som',`<div class="sound-demo"><div class="row">${social(n,22)} ${NETWORKS[n].format} ${badge('Simulação','violet')}</div><img src="${cover(t)}" class="sound-cover" alt="">
- <h2>${esc(t.title)}</h2><p>${esc(t.artist)}</p>${badge(actual||apiID(d,n),divergent?'bad':'dim')}</div>
- ${detail('Conta',esc(d.profile.handle))}${detail('Trecho solicitado',rangeLabel(d))}
- ${hint(divergent?'triangle-alert':'info',divergent?'Este botão abriu uma versão diferente. O ID solicitado era '+apiID(d,n)+'.':actual?'Este é o destino simulado do botão de som após a publicação.':'Esta é a página esperada no exemplo, sem confirmação real da rede.',divergent?'bad':'') }`,
- data.job?button('back-receipt','Voltar ao resultado','arrow-left','secondary'):button('links','Ver vínculos','link-2','secondary'), 'small');
-}
-
 function allSongs(){
  const custom=customSongs.slice();
  if(draft.track.local&&trackURL(draft.track)&&!custom.some(t=>t.id===draft.track.id))custom.unshift(draft.track);
@@ -129,11 +122,11 @@ function allSongs(){
 }
 function libraryDialog(){
  modalData.filter='all';
- dialogUI('Escolher música',`<label class="search-field">${icon('search',18)}<input type="search" placeholder="Buscar música ou artista" id="song-q" maxlength="90" aria-label="Buscar música ou artista"></label>
+ dialogUI('Escolher música',`<div class="compact-search"><label class="search-field">${icon('search',18)}<input type="search" placeholder="Buscar música ou artista" id="song-q" maxlength="90" aria-label="Buscar música ou artista"></label>${button('reference','Pelo link','link-2','secondary compact')}</div>
  <div class="filters" id="library-tabs">${[['all','Todas'],['hot','Em alta'],['starred','Favoritas'],['cml','Comerciais']].map(([k,label])=>`<button data-action="filter-library" data-id="${k}" aria-pressed="${k==='all'}">${label}</button>`).join('')}</div>
  <div class="songs" id="song-list"></div>
- <p class="small-note">Faixas de demonstração. Confira a disponibilidade para o uso selecionado à direita. Toque na capa para escutar.</p>`,
- button('upload-song','Usar meu áudio','upload','secondary')+closeButton('Voltar'),'wide');
+ <p class="small-note">Toque na capa para ouvir. Use “Pelo link” para encontrar uma gravação a partir de uma referência da demo.</p>`,
+ button('upload-song','Usar meu áudio','upload','secondary')+button('nav','Explorar sons','audio-lines','soft','sounds'),'wide');
  $('#song-q').oninput=renderSongs;renderSongs();
 }
 function renderSongs(){
@@ -166,9 +159,9 @@ function customSongDialog(file){
   <p class="small-note">Usamos até 120 s do arquivo. Ao recarregar a página, você precisará importá-lo de novo.</p>
   <p class="error" id="modal-error" role="status"></p>`,closeButton()+button('local-ok','Usar referência','check'));
 }
-function timeDialog(){
- const d=draft;
- dialogUI('Quando publicar?',`<div class="choices">
+function timeDialog(job){
+ const d=job?.data||draft;
+ dialogUI(job?'Reagendar publicação':'Quando publicar?',`<div class="choices" ${job?'hidden':''}>
   ${choice('timing','now','send','Agora','Simular o envio após sua confirmação.',!!d.now)}
   ${choice('timing','later','calendar-clock','Agendar','Escolher a data e o horário da simulação.',!d.now)}
   </div><div id="time-data" ${d.now?'hidden':''}>
@@ -186,12 +179,16 @@ function reviewDialog(){
  dialogUI('Revisar publicação',`<div class="review-head"><img src="${poster(d.clip)}" alt=""><div>
   <b>${esc(d.clip.file)}</b>
   <p>${esc(d.profile.handle)} · ${num(d.clip.duration)} s · ${d.usage==='promo'?'Promocional':'Uso pessoal'}</p>
-  <div class="review-caption">${esc(d.caption||'Sem legenda')}</div></div></div>
+  <div class="review-caption">${d.nets.some(n=>d.captions?.[n]!=null)?'Padrão · ':''}${esc(d.caption||'Sem legenda')}</div></div></div>
   ${detail('Quando',timeLabel(d)+(d.now?'':' · Brasília'))}
   ${detail('Música',esc(d.track.title)+' · '+rangeLabel(d))}
   ${detail('Volumes','Original '+d.org+'% · Música '+d.music+'%')}
   <div class="subhead">Destinos · ${d.nets.length===1?'1 rede':d.nets.length+' redes'}</div>
-  ${sortedNets(d).map(n=>{const v=verdict(d,n);return `<div class="row net-review">${social(n,18)}${NETWORKS[n].name}<span class="spacer"></span>${badge(v.title,stateTone(v.kind))}</div>`}).join('')}
+  <div class="review-destinations">${sortedNets(d).map(n=>{
+    const v=verdict(d,n),has=d.captions?.[n]!=null;
+    return `<div class="review-block"><div class="row net-review">${social(n,18)}${NETWORKS[n].name}<small>${apiID(d,n)}</small><span class="spacer"></span>${badge(v.title,stateTone(v.kind))}</div>
+    ${has?`<p class="review-override">${esc(captionFor(d,n)||'Sem legenda')}</p>`:''}</div>`
+  }).join('')}</div>
   <div class="title-small audience-title"><b>Visibilidade</b><small>Escolha para este corte</small></div>
   <div class="two" id="audience">${[['public','globe','Público'],['private','lock-keyhole','Somente eu']].map(([id,ic,name])=>`<button class="secondary" data-action="audience" data-id="${id}" aria-pressed="false">${icon(ic,16)} ${name}</button>`).join('')}</div>
   ${c.auto?`<details class="test-event"><summary>${icon('flask-conical',15)} Testar um imprevisto ${icon('chevron-down',14)}</summary>
@@ -213,6 +210,7 @@ function scheduledDialog(job){
 }
 function descriptionFor(job,n,r){
  const st={
+  disconnected:['Conta desconectada','Reconecte esta conta para simular uma nova publicação. O vídeo não foi enviado.'],
   ok:['Vínculo confirmado','A versão e o ID do som conferem com a escolha aprovada.'],
   manual:['Pendente','Este registro anterior ficou sem confirmação de envio.'],
   check:['Conferir vínculo','Este registro anterior ainda não tem uma confirmação do som.'],
@@ -222,29 +220,6 @@ function descriptionFor(job,n,r){
   done:['Conferido no app','Você simulou a confirmação manual do vínculo. Este caso não foi totalmente automático.']
  };
  return st[r.kind]||['Sem registro',''];
-}
-function receiptDialog(job){
- const d=job.data;const processed=job.status==='processed';
- const [label,tone]=jobStage(job);
- const total=Object.values(job.results||{}).filter(x=>['ok','done'].includes(x.kind)).length;
- const info=processed?`<b>${total} de ${d.nets.length} vínculos confirmados</b>`:`<b>${esc(d.clip.file)}</b>`;
- dialogUI(processed?'Resultado da simulação':'Detalhes da publicação',`
-  <div class="spread receipt-title">${info}${badge(label,tone)}</div>
-  <p class="small-note">${esc(d.profile.handle)} · ${timeLabel(d)}${job.audience?' · '+(job.audience==='public'?'Público':'Somente eu'):''}</p>
-  <div class="now-playing">${trackInfo(d.track)}<b class="period">${rangeLabel(d)}</b></div>
-  <div class="link-list">${sortedNets(d).map(n=>{
-   const r=job.results?.[n],v=verdict(d,n);
-   const [title,txt]=r?descriptionFor(job,n,r):[v.title,v.reason];
-   const id=apiID(d,n);
-   return `<section class="net-detail"><div class="spread"><b class="row">${social(n,19)} ${NETWORKS[n].name}</b>${badge(title,stateTone(r?.kind||v.kind))}</div><p>${txt}</p>
-    ${r?`<div class="proof-ids"><span>Esperado <b>${id}</b></span><span>Recebido <b>${r.actual||'—'}</b></span></div>
-    <div class="receipt-links"><small>${r.receipt||'Sem envio'}</small>
-     ${r.actual?button('open-sound','Abrir som','arrow-up-right','text-action',n):
-     ['manual','check','missing'].includes(r.kind)?button('manual',r.kind==='manual'?'Simular etapa manual':r.kind==='missing'?'Consultar recibo':'Simular conferência','chevron-right','text-action',n):''}</div>`:''}</section>`;
-  }).join('')}</div>
-  <p class="small-note">Simulação local. Estes identificadores não existem nas redes.</p>`,
- job.status==='scheduled'?button('cancel-job','Cancelar agendamento','','secondary',job.id)+button('simulate','Simular horário','fast-forward','primary',job.id):
- button('delete-job','Excluir','trash-2','secondary',job.id)+button('load-job',job.status==='draft'?'Editar rascunho':'Usar como modelo',job.status==='draft'?'pencil':'copy','primary',job.id));
 }
 function manualDialog(job,n){
  const r=job.results[n],manual=r.kind==='manual',query=r.kind==='missing';

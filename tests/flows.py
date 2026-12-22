@@ -46,7 +46,7 @@ def run():
     assert value('draft.active')==n
     c('sound-page');title('Página do som')
     assert n.upper()+'-DEMO' in txt('#sheet');c('close')
-   c('choose-song');assert p.locator('.song-row').count()==6
+   c('choose-song');assert p.locator('.song-row').count()==10
    c('filter-library','starred');assert p.locator('.song-row').count()==2
    c('filter-library','all');p.fill('#song-q','ultima luz')
    assert p.locator('.song-row').count()==2

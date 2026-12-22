@@ -1,31 +1,3 @@
-function agenda(){
- const totals={all:db.jobs.length,scheduled:db.jobs.filter(j=>j.status==='scheduled').length,draft:db.jobs.filter(j=>j.status==='draft').length,processed:db.jobs.filter(j=>j.status==='processed').length};
- const list=db.jobs.filter(j=>modeFilter==='all'||j.status===modeFilter);
- main.innerHTML=`<div class="title-row"><h1>Agenda</h1>${button('new','Nova publicação','plus')}</div>
- <div class="agenda-line"><div class="filters">${Object.entries({all:'Tudo',scheduled:'Agendadas',draft:'Rascunhos',processed:'Resultados'}).map(([id,label])=>`<button data-action="filter-job" data-id="${id}" aria-pressed="${modeFilter===id}">${label}<small>${totals[id]}</small></button>`).join('')}</div>
- <small class="row">${icon('clock-3',15)} Horário de Brasília</small></div>
- ${list.length?`<section class="panel queue">
-  ${list.map(j=>{
-   const d=j.data,[status,tone]=jobStage(j);
-   const scheduled=j.status==='scheduled',draftMode=j.status==='draft',btnId=scheduled?'simulate':draftMode?'load-job':'details';
-   const btnLabel=scheduled?'Simular horário':draftMode?'Continuar':'Ver detalhes';
-   const remaining=Object.values(j.results||{}).filter(r=>['ok','done'].includes(r.kind)).length;
-   return `<div class="queue-item">
-    <button class="queue-main" data-action="details" data-id="${j.id}">
-    <span class="queue-image">${poster(d.clip)?`<img alt="" src="${poster(d.clip)}">`:icon('film',21)}</span>
-    <span class="job-name"><b>${esc(d.caption.trim().split('\n')[0]||d.clip.file)}</b><small>${icon('music-2',13)} ${esc(d.track.title)} <i>·</i> ${esc(d.profile.handle)}</small>${netList(d)}</span></button>
-    <div class="job-when"><strong>${draftMode?'Sem agendamento':d.now?'Imediata':pretty(d.date)+', '+esc(d.time)}</strong><small>${d.usage==='promo'?'Promocional':'Uso pessoal'}</small></div>
-    <div class="job-status">${badge(status,tone)}${j.status==='processed'?`<small>${remaining}/${d.nets.length} vínculos confirmados</small>`:''}</div>
-    <div class="job-buttons">${button(btnId,btnLabel,scheduled?'fast-forward':'',scheduled?'soft compact':'secondary compact',j.id)}
-    ${button('details','', 'ellipsis','square',j.id).replace('<button','<button aria-label="Detalhes do item"')}</div>
-   </div>`;
-  }).join('')}</section>`:
-  `<section class="panel empty"><div class="empty-icon">${icon(modeFilter==='draft'?'bookmark':'calendar-days',34)}</div>
-  <h2>${modeFilter==='all'?'Sua agenda começa no estúdio':'Nenhum item nesta lista'}</h2>
-  <p>${modeFilter==='all'?'Salve um rascunho ou agende o vídeo de exemplo. Depois, avance até o horário para conferir os vínculos nas três redes.':'Os registros de outros tipos continuam na aba Tudo.'}</p>
-  ${modeFilter==='all'?primaryEnd('go-studio','Abrir estúdio'):button('filter-job','Mostrar tudo','','secondary','all')}</section>`}
-  <p class="disclaimer row">${icon('flask-conical',16)} Apenas simulações locais. O relógio não dispara publicações.</p>`;
-}
 function impact(){
  const p=db.plan;const d=draft;
  main.innerHTML=`<div class="title-row"><h1>Potencial de automação</h1>${button('nav','Voltar ao estúdio','arrow-left','secondary','studio')}</div>
@@ -51,6 +23,7 @@ function impact(){
  ${planField('expense','Custo mensal extra',0,10000000,'R$ / mês')}
  ${planField('setup','Investimento inicial',0,100000000,'R$')}
  <div id="limit"></div></section></div>
+ <section id="projection" class="panel projection"></section>
  <p class="disclaimer row">${icon('info',16)} Estimativa de tempo e custo. Não prevê alcance, receita ou aprovação pelas redes.</p>`;
  paintImpact();
  for(const field of $$('.assumptions input')){
@@ -68,6 +41,7 @@ function planField(name,title,min,max,unit){return `<label class="param"><span>$
 function paintImpact(){
  const d=draft,p=db.plan;
  const m=planMath(d,p);
+ drawProjection(p,m);
  $('#metrics').innerHTML=`
  ${metric('clock-3','Tempo poupado',num(m.hours)+' h','Estimativa mensal','violet')}
  ${metric('smartphone','Ações manuais evitadas',num(m.actions,0),'Finalizações ou conferências por mês','')}

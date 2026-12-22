@@ -47,5 +47,5 @@ with Session() as demo:
       return {scenarios,blocked,receipts,incidents};
     }''')
     print(report,flush=True)
-    assert report['scenarios']==1344
+    assert report['scenarios']==2240
 

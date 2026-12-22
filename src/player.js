@@ -15,7 +15,7 @@ function setVolume(p){
  $('#mute').innerHTML=icon(muted?'volume-x':'volume-2',18);
  labelButton($('#mute'),muted?'Ativar som':'Silenciar prévia');
 }
-function bindMixer(p){
+function routeMedia(p){
  if(p.mixed)return;
  p.mixed=true;
  try{
@@ -29,7 +29,9 @@ function bindMixer(p){
   p.gains=gains;p.nodes=[...inn,...gains];
   for(const a of [p.v,p.a]){a.muted=false;a.volume=1}
  }catch{}
- setVolume(p);
+}
+function bindMixer(p){
+ routeMedia(p);setVolume(p);
 }
 function labelButton(button,label){button.title=label;button.setAttribute('aria-label',label)}
 function stopPlay(p=player,ended=false){
@@ -43,7 +45,7 @@ function stopPlay(p=player,ended=false){
  position(p);
 }
 function syncToVideo(p,force=false){
- const desired=draft.start+p.v.currentTime;
+ const desired=draft.start+elapsed(p.v,draft.clip);
  if(force||Math.abs(p.a.currentTime-desired)>.108){
   try{p.a.currentTime=desired}catch{}
  }
@@ -53,7 +55,7 @@ async function togglePlay(){
  if(!p||missingFile(draft))return note('Selecione os arquivos locais novamente.');
  if(p.running){stopPlay();return}
  if(p.failed){return showDialog('choose-video')}
- if(p.finished||p.v.currentTime>=draft.clip.duration-.04){p.v.currentTime=0;p.finished=false}
+ if(p.finished||elapsed(p.v,draft.clip)>=draft.clip.duration-.04||p.v.currentTime<clipStart(draft.clip)){p.v.currentTime=clipStart(draft.clip);p.finished=false}
  if(p.v.error||p.a.error){note('Este navegador não conseguiu ler o arquivo. Tente outro formato.');return}
  bindMixer(p);mixer?.resume().catch(()=>{});
  const current=++p.epoch;
@@ -65,7 +67,7 @@ async function togglePlay(){
  $('#phone').classList.add('playing');
  const next=()=>{
   if(!p.running||p!==player||p.epoch!==current)return;
-  if(p.v.ended||p.v.currentTime>=draft.clip.duration-.011){stopPlay(p,true);return}
+  if(p.v.ended||elapsed(p.v,draft.clip)>=draft.clip.duration-.011){endOfCut(p);return}
   if(p.v.readyState>=2&&!p.v.seeking&&!p.a.seeking)syncToVideo(p);
   position(p);p.raf=requestAnimationFrame(next);
  };
@@ -77,10 +79,11 @@ async function togglePlay(){
 }
 function position(p=player){
  if(!p||p!==player)return;
- const t=p.finished?draft.clip.duration:p.v.currentTime;
+ const t=p.finished?draft.clip.duration:elapsed(p.v,draft.clip);
  const frac=clamp(t/draft.clip.duration,0,1);
  $('#played').textContent=stamp(Math.floor(t));$('#seek').value=t;
  $('#seek').style.setProperty('--pc',frac*100+'%');
+ $('#film-band')?.style.setProperty('--cursor',frac*100+'%');
  $('#selection i').style.left=frac*100+'%';
 }
 function paintWave(){
@@ -93,6 +96,12 @@ function paintWave(){
  const samples=WAVES[draft.track.id]||WAVES.luz;
  const from=draft.start/draft.track.duration,to=(draft.start+draft.clip.duration)/draft.track.duration;
  const count=Math.max(28,Math.floor(W/4.15)),stride=W/count;
+ if(db.snap&&draft.track.bpm){
+  const gap=W*60/draft.track.bpm/draft.track.duration;
+  for(let k=1;k*gap<W;++k){
+   ctx.fillStyle=k%4?'#c8acff17':'#c8acff4a';ctx.fillRect(k*gap,0,1,H);
+  }
+ }
  const sy=H/2;ctx.lineWidth=Math.min(2.75,stride-.95);ctx.lineCap='round';
  for(let i=0;i<count;i++){
   const f=(i+.5)/count,x=W*f;const idx=Math.floor(samples.length*f);
@@ -110,7 +119,7 @@ function updateWave(){
  sel.style.left=d.start/d.track.duration*100+'%';
  $('#clip-range').textContent=rangeLabel(d);
  $$('[data-action="nudge"]').forEach(b=>b.disabled=Number(b.dataset.id)<0?d.start<=.0001:d.start>=maxStart(d)-.0001);
- paintWave();
+ paintWave();updateAnchor();
 }
 function setStart(val,precision=1){
  if(!Number.isFinite(val))return;
@@ -124,7 +133,7 @@ function initPlayer(){
  const p=player={v,a,running:false,finished:false,epoch:0};
  const src=trackURL(draft.track);
  if(src){a.preload='auto';a.src=src}
- v.addEventListener('ended',()=>stopPlay(p,true));
+ v.addEventListener('ended',()=>{if(v.ended)endOfCut(p)});
  v.addEventListener('error',()=>{if(player===p&&!missingFile(draft)){p.failed=true;note('Formato de vídeo incompatível. Tente um MP4 em H.264.')}});
  // Silenciar sem pausar preserva o play() de áudio ainda pendente na troca de vídeo.
  v.addEventListener('waiting',()=>{
@@ -138,7 +147,7 @@ function initPlayer(){
   if(a.paused)a.play().catch(()=>{});
  });
  v.addEventListener('seeked',()=>{if(p===player)position(p)});
- $('#seek').oninput=e=>{p.finished=false;v.currentTime=Number(e.target.value);syncToVideo(p,true);position(p)};
+ $('#seek').oninput=e=>scrubVideo(Number(e.target.value));
  for(const el of $$('.volume')){
   el.oninput=()=>{draft[el.id]=Number(el.value);el.style.setProperty('--pc',el.value+'%');el.nextElementSibling.textContent=el.value+'%';setVolume(p);dirty=true};
   el.onchange=()=>save();
@@ -153,7 +162,7 @@ function initPlayer(){
   if(!drag)return;
   const {left,width}=wave.getBoundingClientRect();
   const secs=(e.clientX-left)/width*draft.track.duration-drag.offset;
-  setStart(secs);
+  setStart(db.snap&&draft.track.bpm?beatPoint(secs):secs,db.snap?3:1);
  };
  wave.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary)return;
