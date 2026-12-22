@@ -26,16 +26,13 @@ def run():
   for w,h in [(1440,900),(1024,768),(680,900),(430,932),(390,844),(375,812),(350,680),(320,635)]:
    s.width(w,h)
    error=ev("""()=>{
-    const centers=selector=>Array.from(document.querySelectorAll(selector),el=>{
-      const r=el.getBoundingClientRect();return r.x+r.width/2
-    })
-    const cols=centers('.record-head .channel-matrix>span')
-    const rows=centers('.song-row .channel-matrix>span')
-    return [cols.length,rows.length,Math.max(...rows.map((x,i)=>Math.abs(x-cols[i%cols.length]))),$('#song-list').clientHeight]
+    const buttons=$$('.song-row .use-pick').map(b=>b.getBoundingClientRect())
+    const vid=$('#post-video').getBoundingClientRect()
+    return [$$('.picker-target .social').length,buttons.length, Math.max(...buttons.map(b=>Math.abs(b.right-buttons[0].right))),$('#song-list').clientHeight,vid.width,vid.height]
    }""")
-   assert error[0:2]==[3,30] and error[2]<1.5 and error[3]>104,(w,error)
+   assert error[0:2]==[3,10] and error[2]<1.5 and error[3]>104 and error[4]>=50 and abs(error[4]/error[5]-9/16)<.02,(w,error)
   c('listen','tarde')
-  wait('libraryAudio && !libraryAudio.paused')
+  wait('postPlayer && !postPlayer.a.paused && !postPlayer.v.paused && modalData.sample.track.id==="tarde"')
   assert ev("$('#song-list').scrollTop>0")
   c('close')
   s.width(1440,900)

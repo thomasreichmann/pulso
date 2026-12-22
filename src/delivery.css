@@ -40,7 +40,7 @@
 .delivery .sheet-body{padding-bottom:16px}
 .reveal-steps .proof-step{animation:step-in .3s ease backwards;animation-delay:calc(.11s * var(--idx))}
 .reveal-steps .receipt-token{animation:token-in .55s ease backwards}
-@keyframes step-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes step-in{from{transform:translateY(5px)}to{transform:none}}
 @keyframes token-in{0%{transform:scale(.76);opacity:0}55%{transform:scale(1.06)}100%{transform:none;opacity:1}}
 .sheet.viewer{width:min(701px,calc(100vw - 24px))}
 .viewer-wrap{display:grid;grid-template-columns:clamp(230px,31dvh,286px) minmax(0,1fr);gap:23px}

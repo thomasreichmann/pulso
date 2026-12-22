@@ -34,11 +34,13 @@ function referenceDialog(){
  const input=$('#input-link');
  input.oninput=()=>showMatches(input.value);
  input.onkeydown=e=>{if(e.key==='Enter'&&modalData.track)updateSong(modalData.track)};
- showMatches('');
+ input.value=modalData.input||'';showMatches(input.value,modalData.manual||null);
+ if(matchMedia('(pointer:fine)').matches)input.focus({preventScroll:true});
 }
 function showMatches(value,choice=null){
  stopLibrary();
  const r=parseReference(value);
+ modalData.manual=choice;
  const target=$('#reference-hits'),ok=$('[data-action=match-track]');
  const exampleRows=`<div class="subhead">Testar com um exemplo</div><div class="ref-list">${sampleLinks.map(([n,id])=>{
   const t=getSong(id);
@@ -63,17 +65,28 @@ function showMatches(value,choice=null){
  <div class="ref-map">${ALL.map(k=>`<div>${social(k,18)}<strong>${NETWORKS[k].format}</strong><code>${apiID({track:t},k)}</code>${icon('circle-check',16,'good')}</div>`).join('')}</div>
  <div class="ref-exchange">${button('clear-link','Testar outro link','rotate-ccw','text-action')}${button('ref-test','Testar no vídeo','clapperboard','secondary compact')}</div>`;
 }
+// Os endereços ficam apenas na navegação temporária entre a busca e a prévia.
+function referenceContext(){
+ const {manual,back}=modalData;
+ return {fromList:true,net:modalData.net,track:modalData.track,returnReview:back?.returnReview,
+   returnRef:{input:$('#input-link').value,manual,back}};
+}
+function openReference(){
+ const back=pickSnapshot(),q=(back?.query??(tab==='sounds'?discover.query:'')).trim();
+ const input=parseReference(q)?.net||/^https?:\/\//i.test(q)?q:'';
+ showDialog('reference',{back,input});
+}
 Object.assign(proDialogs,{reference:referenceDialog});
 Object.assign(proActions,{
- reference:()=>showDialog('reference',{back:modal==='choose-song'}),
- 'reference-back':()=>modalData.back?showDialog('choose-song'):dismiss(),
+ reference:openReference,
+ 'reference-back':()=>modalData.back?showDialog('choose-song',modalData.back):dismiss(),
  'sample-link':id=>{const input=$('#input-link');input.value=sampleLinks.find(([n])=>n===id)[2];showMatches(input.value)},
  'clear-link':()=>{const input=$('#input-link');input.value='';showMatches('');input.focus()},
  'match-track':()=>updateSong(modalData.track),
- 'ref-detail':()=>showDialog('sound-page',{fromList:true,net:modalData.net,track:modalData.track}),
+ 'ref-detail':()=>showDialog('sound-page',referenceContext()),
  'ref-test':()=>{
   if(!clipURL(draft.clip))return note('Escolha novamente o seu vídeo para testar.');
-  showDialog('viewer',{fromList:true,trial:true,net:modalData.net,track:modalData.track})
+  showDialog('viewer',{...referenceContext(),trial:true})
  }
 });
 

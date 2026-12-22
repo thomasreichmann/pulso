@@ -48,7 +48,7 @@ def run():
   tap('nav','sounds');tap('reference');tap('sample-link','ig');tap('ref-test');waitfor('postPlayer.running&&!postPlayer.a.paused')
   tap('compare-track','luz');waitfor('modalData.track.id==="luz" && postPlayer.running')
   tap('set-song','luz');tap('overrides');tap('caption-tab','yt');p.fill('#override-value','Legenda de um Short');tap('apply-captions')
-  tap('review');tap('audience','private');tap('commit');tap('simulate')
+  tap('review');tap('audience','private');tap('commit');waitfor('modal==="details" && db.jobs[0].data.now')
   tap('view-post','yt');waitfor('postPlayer.running && postPlayer.v.readyState>1')
   assert 'Legenda de um Short' in p.locator('.viewer-overlay .mock-caption').inner_text()
   p.locator('.viewer-overlay .mock-song').tap()

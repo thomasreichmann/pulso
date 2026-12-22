@@ -26,14 +26,16 @@ function receiptDialog(job){
  const total=Object.values(job.results||{}).filter(x=>['ok','done'].includes(x.kind)).length;
  const summary=processed?total+' de '+d.nets.length+(d.nets.length===1?' vínculo confirmado':' vínculos confirmados'):esc(d.clip.file);
  const subtitle=job.status==='draft'?'Rascunho':pretty(datesFor(job),true)+' · '+esc(timeFor(job));
+ const arrived=processed&&modalData.justFinished;
  const info=`<div class="receipt-title"><div class="receipt-token ${tone}">${icon(processed?(tone==='good'?'check-check':'circle-alert'):scheduled?'calendar-check':'file-video',24)}</div><div><b>${summary}</b><small>${esc(d.profile.handle)} · ${subtitle}${job.audience?' · '+(job.audience==='public'?'Público':'Somente eu'):''}</small></div>${badge(label,tone)}</div>`;
  dialogUI(processed?'Resultado da simulação':'Detalhes da publicação',`${info}
  <div class="receipt-song print-band" style="${printStyle(d.track)}">${scene(d.track,'strip-scene')}${trackInfo(d.track)}<span class="receipt-duration">${rangeLabel(d)}</span></div>
  ${scheduled?`<div class="reschedule"><span>${icon('clock-3',15)}${timeLabel(d)} · Brasília</span>${button('reschedule','Reagendar','calendar-clock','text-action',job.id)}</div>`:''}
  ${missingFile(d)?hint('hard-drive','A prévia usava um arquivo local desta sessão. Importe o arquivo novamente no estúdio para usá-lo em outro corte.') :''}
  <div class="proof-list">${sortedNets(d).map((n,i)=>proofCard(job,n,i)).join('')||'<p>Escolha os destinos no estúdio.</p>'}</div>
- ${processed?`<div class="receipt-end"><p class="small-note">Identificadores fictícios. Nenhum envio real.</p>${button('download-proof','Recibo','download','muted-link',job.id)}</div>`:''}`,
+ ${processed?`<div class="receipt-end"><p class="small-note">${total===d.nets.length?'Publicação simulada '+targetLabel(d)+'.':'Simulação sem envio real.'}</p>${button('download-proof','Recibo','download','muted-link',job.id)}</div>`:''}`,
  scheduled?button('cancel-job','Cancelar agendamento','','secondary',job.id)+button('simulate','Simular horário','fast-forward','primary',job.id):
+ arrived?button('nav','Ver agenda','calendar-days','secondary','agenda')+button('new','Nova publicação','plus'):
  button('delete-job','Excluir','trash-2','secondary',job.id)+button('load-job',job.status==='draft'?'Editar rascunho':'Usar como modelo',job.status==='draft'?'pencil':'copy','primary',job.id),
  'delivery'+(modalData.justFinished?' reveal-steps':''));
 }
@@ -98,6 +100,7 @@ function attachViewerPlayer(d,data){
   const pos=p.finished?d.clip.duration:elapsed(v,d.clip);
   slider.value=pos;slider.style.setProperty('--pc',pos/d.clip.duration*100+'%');
   $('#post-elapsed').textContent=stamp(Math.floor(pos));
+  if(data.picking)$('#sample-window')?.style.setProperty('--head',Math.min(pos/d.clip.duration,1)*100+'%');
  }
  function sync(force=false){
   const desired=d.start+elapsed(v,d.clip);
@@ -107,6 +110,7 @@ function attachViewerPlayer(d,data){
   el.classList.toggle('playing',p.running);
   btn.innerHTML=icon(p.running?'pause':'play',17,'solid');
   $$('[data-action=post-play]').forEach(b=>labelButton(b,p.running?'Pausar vídeo':'Reproduzir vídeo'));update();
+  if(data.picking)syncPicker();
  }
  p.pause=(end=false)=>{
   if(postPlayer!==p)return;
@@ -130,12 +134,20 @@ function attachViewerPlayer(d,data){
   }
  };
  p.mute=()=>{p.muted=!p.muted;volume()};
+ // A troca de música mantém o mesmo quadro e o mesmo player de vídeo.
+ p.realign=()=>{sync(true);update()};
+ p.switchSource=()=>{
+  const atEnd=p.finished||elapsed(v,d.clip)>=d.clip.duration-.15;
+  p.pause(atEnd);
+  a.src=trackURL(d.track);a.currentTime=d.start+(atEnd?0:elapsed(v,d.clip));
+  p.toggle();
+ };
  v.onwaiting=()=>{if(p.running&&v.readyState<3){p.waiting=true;volume()}};
  v.onplaying=()=>{if(p.running){p.waiting=false;volume();sync(true);if(a.paused)a.play().catch(()=>{})}};
  v.onended=()=>{if(p.running)p.pause(true)};
  v.onseeked=()=>{sync(true);update()};
  slider.oninput=()=>{p.finished=false;v.currentTime=clipStart(d.clip)+Number(slider.value);sync(true);update()};
- if(data.at!==undefined)v.currentTime=clipStart(d.clip)+clamp(data.at,0,d.clip.duration);
+ if(data.at!==undefined||clipStart(d.clip))v.currentTime=clipStart(d.clip)+clamp(data.at||0,0,d.clip.duration);
  volume();ui();
  releaseCurrent=()=>{
   p.pause();postPlayer=null;v.onwaiting=v.onplaying=v.onseeked=v.onended=null;
@@ -154,7 +166,7 @@ Object.assign(proActions,{
  'view-post':(net,el,job)=>showDialog('viewer',{net,job}),
  'post-mute':()=>postPlayer?.mute(),'post-play':()=>postPlayer?.toggle(),
  'post-net':net=>swapViewer({net}),'compare-track':id=>swapViewer({track:getSong(id)}),
- 'trial-back':()=>showDialog('sound-page',{track:modalData.track,net:modalData.net,fromList:modalData.fromList}),
+ 'trial-back':()=>modalData.returnRef?leaveSheet():showDialog('sound-page',{track:modalData.track,net:modalData.net,fromList:modalData.fromList}),
  'download-proof':(id,el,job)=>downloadProof(job)
 });
 

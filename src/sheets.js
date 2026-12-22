@@ -1,8 +1,22 @@
 let toastTimer=null;
-function note(msg){
+function note(msg,action){
  const box=$('#message');if(sheet.open)sheet.appendChild(box);else document.body.appendChild(box);
- box.textContent=msg;box.classList.add('show');
+ box.textContent=msg;
+ if(action==='undo'){
+  const undo=document.createElement('button'),at=editCursor,doc=draft;
+  undo.type='button';undo.className='undo-note';undo.textContent='Desfazer';
+  undo.onclick=()=>{box.classList.remove('show');if(doc===draft&&editCursor===at&&tab==='studio')changeEdit(-1)};
+  box.appendChild(undo);
+ }
+ box.classList.add('show');
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),3400);
+}
+function leaveSheet(){
+ if(modalData.returnRef){showDialog('reference',modalData.returnRef);return}
+ if(modal==='choose-song'&&sheet.classList.contains('watch-sample')){toggleSampleSize();return}
+ if(modal==='choose-song'&&modalData.returnReview){showDialog('review',modalData.returnReview);return}
+ if(['reference','local-song'].includes(modal)&&modalData.back){showDialog('choose-song',modalData.back);return}
+ dismiss();
 }
 function dismiss(){
  releaseDialog();stopLibrary();
@@ -21,6 +35,7 @@ function dialogUI(title,html,foot='',size=''){
   <div class="sheet-head"><h2 id="sheetTitle">${title}</h2><button class="square closer" data-action="close" ${attr('Fechar janela')}>${icon('x',20)}</button></div>
   <div class="sheet-body">${html}</div>${foot?`<div class="sheet-foot">${foot}</div>`:''}</div>`;
  if(!sheet.open)sheet.showModal();
+ else $('.sheet-head .closer',sheet)?.focus({preventScroll:true});
 }
 const button=(action,label,ic='',type='primary',id='')=>`<button class="${type}" data-action="${action}" ${id!==''?`data-id="${esc(id)}"`:''}>${ic?icon(ic,17):''}${label}</button>`;
 const closeButton=(txt='Cancelar')=>button('close',txt,'','secondary');
@@ -39,10 +54,10 @@ function showDialog(kind,data={}){
    dialogUI('Conheça o Pulso',`
    <p class="lead">Este protótipo simula acesso completo às músicas de TikTok, Reels e Shorts. Todas as ações acontecem neste navegador.</p>
    <div class="steps">
-    <div>${icon('disc-3')}<div><b>Compare as versões</b><p>Em Sons, toque em “Última Luz” e em “Testar no vídeo”. Alterne entre a gravação original e a versão lenta antes de escolher.</p></div></div>
+    <div>${icon('disc-3')}<div><b>Ouça no seu vídeo</b><p>Abra “Escolher música”. Toque nas capas para comparar as faixas sem mudar o vídeo. Use a busca para colar um link ou encontrar uma música pelo nome.</p></div></div>
     <div>${icon('audio-lines')}<div><b>Encontre o trecho</b><p>Arraste o trecho colorido na onda de áudio ou abra Sincronizar para alinhar uma batida a um quadro do vídeo. Use a barra de espaço para ouvir a prévia.</p></div></div>
     <div>${icon('link-2')}<div><b>Confira os vínculos</b><p>Abra o indicador ao lado da música para ver a gravação vinculada em cada rede. Toque no identificador para abrir a página do som.</p></div></div>
-    <div>${icon('calendar-clock')}<div><b>Avance o tempo</b><p>Confirme um agendamento e escolha “Simular horário” na Agenda. Nada será publicado em uma conta real.</p></div></div>
+    <div>${icon('calendar-clock')}<div><b>Confirme uma vez</b><p>Em “Revisar publicação”, escolha Agora ou Agendar e quem pode ver o vídeo nas redes selecionadas. Se agendar, toque em “Simular horário” para ver o resultado.</p></div></div>
     <div>${icon('chart-no-axes-combined')}<div><b>Avalie o investimento</b><p>Ajuste a frequência e os custos na aba Potencial para estimar o tempo poupado nas redes selecionadas.</p></div></div>
    </div>
    ${hint('info','Músicas, perfis, contagens, permissões, páginas de áudio e recibos são ilustrativos. Seus arquivos permanecem nesta aba. Não há conexão com as redes.') }`,
@@ -74,7 +89,7 @@ function showDialog(kind,data={}){
    break;
   case 'links':linksDialog();break;
   case 'sound-page':soundPage(data);break;
-  case 'choose-song':libraryDialog();break;
+  case 'choose-song':libraryDialog(data);break;
   case 'local-song':customSongDialog(data.file);break;
   case 'choose-video':
    dialogUI('Trocar vídeo',`<button data-action="upload-video" class="drop" id="drop-video">${icon('upload',24)}<b>Escolher um vídeo</b><span>Ou arraste o arquivo para cá</span><small>MP4, WebM ou MOV compatível · até 300 MB</small></button>
@@ -95,7 +110,7 @@ function showDialog(kind,data={}){
   case 'emoji':
    dialogUI('Adicionar emoji',`<div class="emoji-grid">${'🔥 🌅 🛹 ⚡ 🚀 💥 ✨ 🎧 😎 👀 🌊 🏄 🤙 💜 🎮 🎬 🏍️ 💫 😅 🌴 🏆 🫶 🥶 💯'.split(' ').map(s=>button('emoji-pick',s,'','emoji',s)).join('')}</div>`,'','small');break;
   case 'time':timeDialog(data.job);break;
-  case 'review':reviewDialog();break;
+  case 'review':reviewDialog(data);break;
   case 'scheduled':scheduledDialog(data.job);break;
   case 'details':receiptDialog(data.job);break;
   case 'manual':manualDialog(data.job,data.net);break;
@@ -121,38 +136,6 @@ function allSongs(){
  if(draft.track.local&&trackURL(draft.track)&&!custom.some(t=>t.id===draft.track.id))custom.unshift(draft.track);
  return [...custom,...TRACKS];
 }
-function libraryDialog(){
- modalData.filter='all';
- dialogUI('Escolher música',`<div class="compact-search"><label class="search-field">${icon('search',18)}<input type="search" placeholder="Buscar música ou artista" id="song-q" maxlength="90" aria-label="Buscar música ou artista"></label>${button('reference','Pelo link','link-2','secondary compact')}</div>
- <div class="filters" id="library-tabs">${[['all','Todas'],['hot','Em alta'],['starred','Favoritas'],['cml','Comerciais']].map(([k,label])=>`<button data-action="filter-library" data-id="${k}" aria-pressed="${k==='all'}">${label}</button>`).join('')}</div>
- <div class="songs" id="song-list"></div>
- <div class="legend">${icon('check',14,'good')} Automático ${icon('lock-keyhole',13,'bad')} Restrito</div>
- `,
- button('upload-song','Usar meu áudio','upload','secondary')+button('nav','Explorar sons','audio-lines','soft','sounds'),'wide');
- $('#song-q').oninput=renderSongs;renderSongs();
-}
-function renderSongs(){
- const input=normalize($('#song-q').value),filter=modalData.filter;
- $$('#library-tabs button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===filter)));
- const out=allSongs().filter(t=>
-  normalize(t.title+' '+t.artist+' '+t.style+' '+t.tag).includes(input)&&
-  (filter==='all'||(filter==='hot'&&t.tag==='Em alta')||(filter==='starred'&&db.stars.includes(t.id))||(filter==='cml'&&t.commercial)));
- const headings=`<div class="record-head"><span>Música e artista</span><span class="spacer"></span><span class="song-style">Gênero</span><span class="channel-matrix">${sortedNets(draft).map(n=>`<span role="img" ${attr(NETWORKS[n].name)}>${social(n,18)}</span>`).join('')}</span><span class="current-song"></span><span class="fav-cell"></span></div>`;
- const rows=out.map(t=>{
-  const d={...draft,track:t,start:Math.min(t.start,Math.max(0,t.duration-draft.clip.duration))};
-  const on=t.id===draft.track.id,heart=db.stars.includes(t.id),playing=libraryAudio?.src===trackURL(t);
-  return `<div class="song-row ${on?'selected':''}" style="--tint:${toneFor(t)}">
-   <button class="song-audition ${playing?'active':''}" data-print="${seriesFor(t)[0]}" style="${printStyle(t)}" data-action="listen" data-id="${t.id}" ${attr((playing?'Pausar ':'Ouvir ')+t.title)}>${icon(playing?'pause':'play',14,'solid')}</button>
-   <button class="song-select" data-action="set-song" data-id="${t.id}" aria-pressed="${on}"><span class="track-name">
-   <b>${esc(t.title)}</b><span>${esc(t.artist)} · ${t.bpm? t.bpm+' BPM':esc(t.style)}</span></span>
-   <span class="library-meta"><span class="song-style">${esc(t.style)}</span>
-   <span class="channel-matrix">${sortedNets(d).map(n=>{const v=verdict(d,n);return `<span class="${stateTone(v.kind)}" role="img" ${attr(NETWORKS[n].name+' · '+v.title)}>${icon(v.kind==='blocked'?'lock-keyhole':'check',15)}</span>`}).join('')}</span>
-   <span class="current-song">${on?icon('audio-lines',17):icon('chevron-right',15)}</span></span></button>
-   <button class="square ${heart?'purple':''}" aria-pressed="${heart}" data-action="star" data-id="${t.id}" ${attr((heart?'Remover dos favoritos · ':'Favoritar · ')+t.title)}>${icon('heart',16,heart?'solid':'')}</button></div>`
- }).join('')||`<div class="empty small-empty">${icon('music-2',25)}<b>Nenhuma faixa encontrada</b><p>Experimente outra busca ou ouça um arquivo seu.</p></div>`;
- $('#song-list').innerHTML=(out.length?headings:'')+rows;
- $('.sheet .legend').hidden=!out.length||!draft.nets.length;
-}
 function customSongDialog(file){
  dialogUI('Seu áudio no teste',`<p class="lead">O arquivo serve de referência local. Informe o título e o artista para simular o vínculo nas redes selecionadas. Não validamos direitos ou correspondências reais.</p>
   <div class="fields">
@@ -176,33 +159,6 @@ function timeDialog(job){
   <div class="error" id="modal-error" role="status"></div>`,
   closeButton()+button('time-ok','Aplicar','check'),'small');
  modalData.now=d.now;
-}
-function reviewDialog(){
- const d=draft;const c=counts(d);
- const actionName=d.now?'Simular publicação':'Confirmar agendamento';
- dialogUI('Revisar publicação',`<div class="review-head"><img src="${poster(d.clip)}" alt=""><div>
-  <b>${esc(d.clip.file)}</b>
-  <p>${esc(d.profile.handle)} · ${num(d.clip.duration)} s · ${d.usage==='promo'?'Promocional':'Uso pessoal'}</p>
-  <div class="review-caption">${d.nets.some(n=>d.captions?.[n]!=null)?'Padrão · ':''}${esc(d.caption||'Sem legenda')}</div></div></div>
-  ${detail('Quando',timeLabel(d)+(d.now?'':' · Brasília'))}
-  ${detail('Música',edition(d.track,'review-cover')+esc(d.track.title)+' · '+rangeLabel(d))}
-  ${detail('Volumes','Original '+d.org+'% · Música '+d.music+'%')}
-  <div class="subhead">Destinos · ${d.nets.length===1?'1 rede':d.nets.length+' redes'}</div>
-  <div class="review-destinations">${sortedNets(d).map(n=>{
-    const v=verdict(d,n),has=d.captions?.[n]!=null;
-    return `<div class="review-block"><div class="row net-review">${social(n,18)}<span class="review-net">${NETWORKS[n].name}</span><small>${apiID(d,n)}</small><span class="spacer"></span>${badge(v.title,stateTone(v.kind))}</div>
-    ${has?`<p class="review-override">${esc(captionFor(d,n)||'Sem legenda')}</p>`:''}</div>`
-  }).join('')}</div>
-  <div class="title-small audience-title"><b>Visibilidade</b><small>Escolha para este corte</small></div>
-  <div class="two" id="audience">${[['public','globe','Público'],['private','lock-keyhole','Somente eu']].map(([id,ic,name])=>`<button class="secondary" data-action="audience" data-id="${id}" aria-pressed="false">${icon(ic,16)} ${name}</button>`).join('')}</div>
-  ${c.auto?`<details class="test-event"><summary>${icon('flask-conical',15)} Testar um imprevisto ${icon('chevron-down',14)}</summary>
-  <div class="fields"><label class="field">Evento<select class="input" id="event">${Object.entries(EVENTS).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select></label>
-  <label class="field">Rede afetada<select class="input" id="event-net">${sortedNets(d).map(n=>`<option value="${n}">${NETWORKS[n].name}</option>`).join('')}</select></label></div>
-  </details>`:''}
-  <p class="error" id="modal-error" role="status"></p>
-  <div class="small-note">Sua confirmação vale para este corte. Nenhuma rede real receberá o vídeo.</div>`,
-  closeButton('Voltar')+primaryEnd('commit',actionName,d.now?'send':'calendar-check'));
- modalData.audience='';
 }
 function scheduledDialog(job){
  const d=job.data;

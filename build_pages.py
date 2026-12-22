@@ -25,9 +25,9 @@ for f in media():
     else:
         files[f.name]='data:image/jpeg;base64,'+pack(f)
 
-css='\n'.join(read(f) for f in sorted(src.glob('*.css'),key=lambda p:({'responsive.css':1,'experience.css':2,'tools.css':3,'library.css':4,'planner.css':5,'delivery.css':6,'artwork.css':7,'finish.css':8}.get(p.name,0),p.name)))
+css='\n'.join(read(f) for f in sorted(src.glob('*.css'),key=lambda p:({'responsive.css':1,'experience.css':2,'tools.css':3,'library.css':4,'planner.css':5,'delivery.css':6,'artwork.css':7,'finish.css':8,'flow.css':9}.get(p.name,0),p.name)))
 css=css.replace('@@INTER',pack(assets/'inter.woff2')).replace('@@MANROPE',pack(assets/'manrope.woff2'))
-js='\n'.join(read(src/(n+'.js')) for n in 'core artwork studio player sheets pages compose timeline sounds planner delivery sync reference actions'.split())
+js='\n'.join(read(src/(n+'.js')) for n in 'core artwork studio player sheets pages compose timeline sounds planner delivery sync reference picker publish actions'.split())
 start=js.index('const blobURL=k=>{')
 stop=js.index('const cover=t=>',start)
 js=js[:start]+"""const blobURL=k=>{

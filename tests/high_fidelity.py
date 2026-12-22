@@ -20,7 +20,7 @@ def run():
    c('profile');c('reset');c('reset-ok')
   def caption(value):p.fill('#override-value',value)
   def schedule():
-   c('review');c('audience','public');c('commit')
+   c('review');c('review-mode','later');c('audience','public');c('commit')
   def noAudio():
    assert val('!postPlayer && !libraryAudio && (!player || !player.running) && (!listening || listening.audio.paused)')
   try:

@@ -81,7 +81,7 @@ const timeLabel=j=>j.now?'Agora':pretty(j.date)+', '+j.time;
 const fresh=(profile=PROFILES[0])=>({
  clip:CLIPS[0],track:TRACKS[0],profile,caption:CLIPS[0].caption,
  nets:[...ALL],active:'tk',start:12,org:30,music:75,usage:'personal',
- ...suggest(),now:false
+ ...suggest(),now:true
 });
 const apiID=(s,n)=>NETWORKS[n].id+'-DEMO-'+s.track.code;
 const maxStart=s=>Math.max(0,Math.floor((s.track.duration-s.clip.duration)*10)/10);
@@ -105,6 +105,8 @@ function getModel(){
  try{
   const data=JSON.parse(localStorage.getItem(KEY));
   if(data?.v===1&&data.draft?.track?.id&&data.draft?.clip?.id&&Array.isArray(data.jobs)&&Array.isArray(data.draft.nets)&&data.draft.nets.every(n=>ALL.includes(n))){
+   // As versões anteriores gravavam o horário sugerido até numa visita sem edições.
+   if(!data.lastSave&&!data.draft.savedId&&!data.jobs.length)data.draft.now=true;
    data.plan={...defaults,...data.plan};data.stars??=[];delete data.plan.extra;
    // Mantém edições e recibos antigos. Permissões técnicas não são mais uma preferência.
    for(const edit of [data.draft,...data.jobs.map(j=>j.data)]){

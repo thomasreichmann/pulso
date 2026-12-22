@@ -22,7 +22,7 @@ with Session() as s:
   if w in [320,1440,375]:s.snap('impact'+str(w))
   c('nav','studio')
  assert not p.locator('[data-action="scenario"], .scenario, .scenario-area').count()
- c('review');c('audience','public');c('commit');c('close')
+ c('review');c('review-mode','later');c('audience','public');c('commit');c('close')
  for w in [1440,1024,768,390,320]:
   s.width(w,930);check('scheduled'+str(w))
   if w in [1440,390]:s.snap('queue'+str(w))

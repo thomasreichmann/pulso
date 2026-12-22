@@ -11,6 +11,10 @@ const chartSamples={
  vinil:[[36500,14],[13700,9],[19200,7]],
  tarde:[[156400,40],[72800,31],[248100,68]]
 };
+function songContext(){
+ const {returnRef,returnReview}=modalData;
+ return {returnRef,returnReview};
+}
 const chartEntry=(t,n)=>chartSamples[t.id]?.[ALL.indexOf(n)]||[0,0];
 const shortViews=v=>v>=1000000?num(v/1000000)+' mi':v>=1000?num(v/1000)+' mil':num(v);
 const getSong=id=>allSongs().find(t=>id===t.id);
@@ -45,7 +49,7 @@ function visibleSongs(){
  const {query,filter,net,sort,style}=discover;
  return allSongs().filter(t=>
  (style==='all'||style===t.style)&&(filter==='all'||(filter==='hot'&&chartEntry(t,net)[1]>=30)||(filter==='starred'&&db.stars.includes(t.id))||(filter==='cml'&&t.commercial))&&
- normalize(t.title+' '+t.artist+' '+t.style+' '+t.tag+' '+(t.bpm||'')+' '+apiID({track:t},net)).includes(normalize(query)))
+ searchMatches(t,query))
  .sort((t,b)=>sort==='tempo'?b.bpm-t.bpm:sort==='name'?t.title.localeCompare(b.title,'pt-BR'):chartEntry(b,net)[+(sort==='growth')]-chartEntry(t,net)[+(sort==='growth')]);
 }
 const artworkView=()=>discover.gallery?icon('track-list',17)+' Lista':icon('cover-grid',16)+' Capas';
@@ -57,7 +61,7 @@ function soundsPage(){
  <div class="chart-top">${songTabs('chart-net',net)}<small>${icon('flask-conical',14)} Tendências simuladas <span>· 7 dias · Brasil</span></small></div>
  ${soundHero(feature,net)}
  <div class="sound-choices"><div class="filters">${[['all','Todas'],['hot','Em alta'],['starred','Favoritas'],['cml','Comerciais']].map(([k,label])=>`<button data-action="chart-filter" data-id="${k}" aria-pressed="${k===filter}">${k==='starred'?icon('heart',14):k==='hot'?icon('flame',15):''}${label}</button>`).join('')}</div>
- <div class="sound-controls"><label class="search-field">${icon('search',17)}<input type="search" id="chart-query" placeholder="Música, artista ou BPM" aria-label="Buscar músicas" maxlength="110" value="${esc(query)}"></label>
+ <div class="sound-controls"><label class="search-field">${icon('search',17)}<input type="search" id="chart-query" placeholder="Música, artista ou link" aria-label="Buscar por música, artista, BPM ou link" maxlength="1024" value="${esc(query)}"></label>
  <button class="secondary art-view" data-action="art-view" ${attr(discover.gallery?'Mostrar em lista':'Mostrar capas')}>${artworkView()}</button>
  <label class="soft-select"><select id="chart-style" aria-label="Gênero musical">${[['all','Gênero'],...[...new Set(allSongs().map(t=>t.style))].sort().map(x=>[x,x])].map(o=>opt(o,style)).join('')}</select>${icon('chevron-down',15)}</label>
  <label class="soft-select">${icon('arrow-up-down',15)}<select id="chart-sort" aria-label="Ordenar por">${[['growth','Em ascensão'],['uses','Mais usadas'],['tempo','BPM'],['name','Nome']].map(o=>opt(o,sort)).join('')}</select>${icon('chevron-down',15)}</label>
@@ -76,7 +80,8 @@ function chartList(){
  const n=discover.net,list=visibleSongs();
  $$('.sound-choices .filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===discover.filter)));
  $('#chart-results').classList.toggle('gallery',!!discover.gallery&&!!list.length);
- $('#chart-results').innerHTML=!list.length?`<div class="empty"><div class="empty-icon">${icon('audio-lines',28)}</div><h2>${discover.filter==='starred'?'Nenhuma favorita por aqui':'Nenhum som encontrado'}</h2><p>${discover.filter==='starred'?'Toque no coração de uma música para guardar aqui.':'Tente outro nome ou remova os filtros.'}</p>${button('clear-chart','Mostrar todas','rotate-ccw','soft')}</div>`:
+ $('#chart-results').innerHTML=!list.length?parseReference(discover.query)?.net?`<div class="empty"><div class="empty-icon">${icon('link-2',27)}</div><h2>Escolha uma faixa para este link</h2><p>A demo usa apenas o catálogo local.</p>${button('chart-link','Ver opções','link-2','soft')}</div>`:
+ `<div class="empty"><div class="empty-icon">${icon('audio-lines',28)}</div><h2>${discover.filter==='starred'?'Nenhuma favorita por aqui':'Nenhum som encontrado'}</h2><p>${discover.filter==='starred'?'Toque no coração de uma música para guardar aqui.':'Tente outro nome ou remova os filtros.'}</p>${button('clear-chart','Mostrar todas','rotate-ccw','soft')}</div>`:
  `<div class="chart-row chart-head"><span>#</span><span>Música e artista</span><span>Gênero</span><span>BPM</span><span>Vídeos</span><span>Últimos 7 dias</span><span></span></div>`+
  list.map((t,i)=>{
   const [uses,delta]=chartEntry(t,n),on=draft.track.id===t.id,current=isPlayingSong(t);
@@ -133,7 +138,7 @@ function drawDock(){
  <button class="white-action" data-action="discover-play" data-id="${t.id}" ${attr(isPlayingSong(t)?'Pausar':'Reproduzir')}>${playGlyph(t)}</button>
  ${iconButton('skip-song','skip-forward','Próxima','1')}</div>
  <div class="dock-scrub"><span id="listen-time"></span><input id="listen-range" type="range" class="range" aria-label="Posição na música" min="0" max="${t.duration}" value="0" step=".01"><span>${stamp(t.duration)}</span></div>
- ${button('set-song','Usar no vídeo','plus','primary compact',t.id)}${iconButton('stop-discovery','x','Fechar player')}</div></div>`;
+ <button data-action="pick-trial" data-id="${t.id}" class="secondary compact try-dock" ${attr('Testar '+t.title+' no vídeo')}>${icon('clapperboard',16)}Testar no vídeo</button>${button('set-song','Usar no vídeo','plus','primary compact',t.id)}${iconButton('stop-discovery','x','Fechar player')}</div></div>`;
  $('#listen-range').oninput=e=>{listening.audio.currentTime=Number(e.target.value);dockTime()};
  dockTime();
 }
@@ -217,6 +222,12 @@ async function copySong(id){
  }
 }
 Object.assign(proActions,{
+ 'pick-trial':id=>{
+  const t=getSong(id);
+  if(!fitsClip(t))return note(tooShort(t));
+  showDialog('choose-song',{track:t,play:true,filter:discover.filter,query:discover.query});
+ },
+ 'chart-link':()=>showDialog('reference',{input:discover.query}),
  'art-view':(_,btn)=>{
   discover.gallery=!discover.gallery;
   labelButton(btn,discover.gallery?'Mostrar em lista':'Mostrar capas');
@@ -232,9 +243,9 @@ Object.assign(proActions,{
    note(db.stars.includes(id)?'Guardada nas favoritas.':'Removida das favoritas.');
  },
  'song-detail':id=>showDialog('sound-page',{track:getSong(id),net:discover.net,fromList:true}),
- 'sound-net':n=>showDialog('sound-page',{track:modalData.shown,net:n,fromList:true}),
+ 'sound-net':n=>showDialog('sound-page',{...songContext(),track:modalData.shown,net:n,fromList:true}),
  'song-version':id=>{
-  showDialog('sound-page',{track:getSong(id),net:modalData.net,fromList:true});
+  showDialog('sound-page',{...songContext(),track:getSong(id),net:modalData.net,fromList:true});
   proActions['detail-play']();
  },
  'copy-song':copySong,
@@ -250,6 +261,6 @@ Object.assign(proActions,{
   const a=modalData.a;if(!a)return;
   if(a.paused)a.play().catch(()=>{if(modalData.a===a)note('Não foi possível ouvir o trecho.')});else a.pause();
  },
- 'try-song':()=>showDialog('viewer',{track:modalData.shown,net:modalData.net,trial:true,fromList:modalData.fromList})
+ 'try-song':()=>showDialog('viewer',{...songContext(),track:modalData.shown,net:modalData.net,trial:true,fromList:modalData.fromList})
 });
 

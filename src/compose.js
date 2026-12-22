@@ -44,6 +44,7 @@ function rememberEdit(){
  const latest=editState(),previous=edits[editCursor];
  const diff=editingKeys.filter(k=>JSON.stringify(previous[k])!==JSON.stringify(latest[k]));
  if(!diff.length)return;
+ if($('.undo-note'))$('#message').classList.remove('show');
  const field=diff.join(' '),stampNow=performance.now();
  edits.length=editCursor+1;
  if(editCursor&&field===editField&&stampNow-editLastTime<610&&['caption','music','org','start'].includes(field)){

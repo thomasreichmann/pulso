@@ -99,7 +99,7 @@ function addExamples(){
   ['processed',-2,'13:20',2,'sinal',['yt','ig'],'missing']
  ];
  const jobs=values.map(([status,i,time,clip,id,nets,event])=>{
-  const t=getSong(id),d={...fresh(draft.profile),clip:CLIPS[clip],caption:CLIPS[clip].caption,track:t,start:t.start,nets:[...nets],active:nets[0],date:plusDate(i),time};
+  const t=getSong(id),d={...fresh(draft.profile),clip:CLIPS[clip],caption:CLIPS[clip].caption,track:t,start:t.start,nets:[...nets],active:nets[0],now:false,date:plusDate(i),time};
   const job={id:uid(),status:status==='draft'?'draft':'scheduled',created:i<0?when(d.date,d.time):Date.now(),example:true,data:d,event,eventNet:nets[0],audience:'public'};
   if(status==='processed'){simulateJob(job);job.finished=job.created}
   return job;

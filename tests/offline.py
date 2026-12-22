@@ -28,6 +28,7 @@ with sync_playwright() as driver:
         page.locator('button[data-action="'+name+'"]:visible').first.click()
     do('draft')
     do('review')
+    page.locator('[data-action="review-mode"][data-id="later"]').click()
     page.locator('[data-action="audience"][data-id="public"]').click()
     do('commit')
     page.locator('dialog[open] [data-action="simulate"]').click()

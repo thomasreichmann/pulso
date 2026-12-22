@@ -44,6 +44,6 @@ if __name__=='__main__':
  with Session(1440,900) as b:
   c=b.action;p=b.pg;t=b.snap
   t('01-home');c('choose-song');t('02-music',False);c('close')
-  c('review');t('03-review',False);c('audience','public');c('commit');t('04-job',False)
+  c('review');t('03-review',False);c('review-mode','later');c('audience','public');c('commit');t('04-job',False)
   c('simulate');t('05-done',False);c('close');t('06-agenda')
   c('nav','impact');t('07-impact')

@@ -20,23 +20,24 @@ function header(){
    </div></div></header>`;
 }
 const portrait=p=>`<img class="avatar" src="${avatar(p)}" alt="">`;
-function trackInfo(t,size=''){
- return `<span class="track-identity ${size}${t.id==='lenta'?' variant':''}">${size==='featured'?jacket(t):edition(t,'art')}<span class="track-name"><b>${esc(t.title)}</b><span>${esc(t.artist)}${size==='featured'&&t.style?`<i class="style-name">·</i><span class="style-name">${esc(t.style)}</span>`:''}${t.bpm?` <i>·</i> ${t.bpm} BPM`:''}</span></span></span>`;
+function trackInfo(t,size='',art=true){
+ return `<span class="track-identity ${size}${t.id==='lenta'?' variant':''}">${!art?'':size==='featured'?jacket(t):edition(t,'art')}<span class="track-name"><b>${esc(t.title)}</b><span>${esc(t.artist)}${size==='featured'&&t.style?`<i class="style-name">·</i><span class="style-name">${esc(t.style)}</span>`:''}${t.bpm?` <i>·</i> ${t.bpm} BPM`:''}</span></span></span>`;
 }
 const netList=s=>`<span class="mini-nets">${sortedNets(s).map(n=>social(n,17)).join('')}</span>`;
 function showTab(id,reset=true){
+ if($('#message .undo-note'))$('#message').classList.remove('show');
  dismiss();stopDiscovery();destroyPlayer();tab=id;
  header();main.className='shell page '+tab;
  if(tab==='studio')studio();else if(tab==='agenda')agenda();else if(tab==='sounds')soundsPage();else impact();
  syncNavHash();if(reset)window.scrollTo({top:0,behavior:'instant'});
 }
 function networkButtons(){
- return ALL.map(n=>`<button class="net-tile" data-action="toggle-net" data-id="${n}" aria-pressed="${draft.nets.includes(n)}">${social(n,24)}<span>${NETWORKS[n].name}${n==='yt'?'<span class="shorts-text"> Shorts</span>':''}${!connected(draft,n)?'<small>Reconectar</small>':''}</span><span class="checkmark">${icon('check',13)}</span></button>`).join('');
+ return ALL.map(n=>`<button class="net-tile" data-action="toggle-net" data-id="${n}" aria-label="${platformName(n)}${!connected(draft,n)?', reconectar':''}" aria-pressed="${draft.nets.includes(n)}">${social(n,24)}<span>${NETWORKS[n].name}${n==='tk'?'':'<span class="shorts-text"> '+NETWORKS[n].format+'</span>'}${!connected(draft,n)?'<small>Reconectar</small>':''}</span><span class="checkmark">${icon('check',13)}</span></button>`).join('');
 }
 function linkBadge(d){
  const c=counts(d);
- const [tone,txt]=!d.nets.length?['dim','Sem destinos']:c.blocked?['bad','Uso restrito']:['good',c.auto===1?'1 vínculo nativo':c.auto+' vínculos nativos'];
- return `<button data-action="links" class="link-badge ${tone}" aria-label="${txt} · Ver vínculo por plataforma" title="Ver vínculo por plataforma">${icon(c.blocked?'lock-keyhole':'link-2',16)}<span>${txt.replace(/ (nativos?)$/, ' <span class="badge-long">$1</span>')}</span>${icon('chevron-right',14)}</button>`;
+ const [tone,txt]=!d.nets.length?['dim','Sem destinos']:c.blocked?['bad','Uso restrito']:['good',c.auto===1?'1 rede':c.auto+' redes'];
+ return `<button data-action="links" class="link-badge ${tone}" aria-label="${txt} · Ver vínculo por plataforma" title="Ver vínculo por plataforma">${icon(c.blocked?'lock-keyhole':!c.auto?'link-2':'circle-check',16)}<span>${txt}</span>${icon('chevron-right',14)}</button>`;
 }
 function volControl(id,title,ico,value){
  return `<div class="vol-ctrl">
@@ -45,7 +46,8 @@ function volControl(id,title,ico,value){
  </div>`;
 }
 function studio(){
- let d=draft;
+ const d=draft;
+ if(d.nets.length&&!d.nets.includes(d.active))d.active=sortedNets(d)[0];
  main.innerHTML=`<div class="title-row">
  <div class="title-start"><h1>${d.savedId?'Editar rascunho':'Nova publicação'}</h1><span id="save-state" role="status"></span></div>
  <div class="edit-tools">
@@ -56,17 +58,18 @@ function studio(){
  <div class="desk">
  <div class="edit-col">
   <section class="destinations" aria-labelledby="dest-title">
-   <div class="title-small"><h2 id="dest-title">Publicar em</h2><button class="muted-link" data-action="profile">${esc(d.profile.handle)} ${icon('chevron-down',14)}</button></div>
-   <div id="net-select" class="net-select">${networkButtons()}</div>
+   <div class="title-small"><h2 id="dest-title">Publicar em<span id="select-all-slot">${selectAllControl(d)}</span></h2><button class="muted-link" data-action="profile">${esc(d.profile.handle)} ${icon('chevron-down',14)}</button></div>
+   <div id="net-select" class="net-select" role="group" aria-labelledby="dest-title">${networkButtons()}</div>
    <button class="secondary mobile-video" data-action="choose-video">${icon('replace',16)} Trocar vídeo</button>
   </section>
   <section class="panel sound" aria-labelledby="sound-title" style="${printStyle(d.track)}">
     ${scene(d.track,'studio-scene')}
     <div class="section-header">
      <h2 id="sound-title">${icon('audio-lines',21,'purple')} Música nativa</h2>
-     <button class="secondary compact" data-action="choose-song" aria-label="Trocar música">${icon('search',16)} <span>Trocar<span class="swap-long"> música</span></span></button>
+     <button class="secondary compact pick-trigger" data-action="choose-song" aria-label="Escolher música">${icon('search',16)} <span>Escolher música</span></button>
     </div>
-    <div class="identity-row"><button data-action="choose-song" class="track-home">${trackInfo(d.track,'featured')}</button>
+    <div class="identity-row"><button data-action="toggle" class="track-play featured" aria-label="Ouvir música com o vídeo">${jacket(d.track)}<span class="music-glyph">${icon('play',17,'solid')}</span></button>
+      <button data-action="choose-song" class="track-home" ${attr('Trocar música · '+d.track.title)}>${trackInfo(d.track,'featured',false)}</button>
       <div id="link-badge">${linkBadge(d)}</div>
     </div>
     <div class="audio-clip">
@@ -96,12 +99,12 @@ function studio(){
     </div>
   </section>
   <div class="submit-row">
-   <button class="secondary time-btn" data-action="time">${icon('calendar-days',19)}<span>${timeLabel(d)}</span>${icon('chevron-down',16)}</button>
+   <div id="validation" role="status"></div>
+   <button class="secondary time-btn" data-action="time" aria-label="Escolher quando publicar">${icon('calendar-days',19)}<span>${timeLabel(d)}</span>${icon('chevron-down',16)}</button>
    <div class="spacer"></div>
-   <button class="secondary draft-btn" data-action="draft" title="Salvar na agenda">${icon('bookmark',17)}<span>Salvar rascunho</span></button>
-   <button class="primary publish-btn" data-action="review">${d.now?'Publicar agora':'Agendar'}${icon('arrow-right',18)}</button>
+   <button class="secondary draft-btn" data-action="draft" ${attr('Salvar rascunho na agenda')}>${icon('bookmark',17)}<span>Salvar rascunho</span></button>
+   <button class="primary publish-btn" data-action="review">Revisar publicação${icon('arrow-right',18)}</button>
   </div>
-  <div id="validation" role="status"></div>
  </div>
  <aside class="preview-col" aria-label="Prévia do vídeo">
    <div class="title-small"><h2>Prévia <span class="preview-duration">${stamp(d.clip.duration,true)}</span></h2>
@@ -132,7 +135,7 @@ function studio(){
  initPlayer();refreshStudio();initComposer();
 }
 function viewNets(){
- return ALL.map(n=>`<button data-action="preview" data-id="${n}" aria-pressed="${n===draft.active}" ${attr('Prévia em '+NETWORKS[n].format)}>${social(n,17)}<span>${networkLabel(n)}</span></button>`).join('');
+ return (draft.nets.length?sortedNets(draft):ALL).map(n=>`<button data-action="preview" data-id="${n}" aria-pressed="${n===draft.active}" ${attr('Prévia em '+NETWORKS[n].format)}>${social(n,17)}<span>${networkLabel(n)}</span></button>`).join('');
 }
 function socialPreview(d){
  const n=d.active,t=d.track;
@@ -160,8 +163,7 @@ function refreshStudio(){
  $('#net-select').innerHTML=networkButtons();
  $('#view-nets').innerHTML=viewNets();
  $('#social-preview').innerHTML=socialPreview(draft);
- const err=valid(draft);
  const custom=$('.caption-custom');if(custom)custom.innerHTML=icon('layers-2',15)+' '+overrideLabel(draft);
  tintStudio();
- $('#validation').textContent=err;$('.publish-btn').disabled=!!err;$('.publish-btn').setAttribute('aria-disabled',String(!!err));
+ studioValidation(draft);
 }

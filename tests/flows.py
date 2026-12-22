@@ -27,10 +27,10 @@ def run():
   def picker(track):c('choose-song');c('set-song',track)
   def commit(event=None,net='ig'):
    c('review');title('Revisar')
-   c('commit');assert 'visibilidade' in txt('#modal-error')
+   assert p.locator('[data-action=commit]').is_disabled() and 'Escolha' in txt('.visibility-hint')
    c('audience','public')
    if event:
-    p.locator('summary').first.click();p.select_option('#event',event);p.select_option('#event-net',net)
+    p.locator('.test-event summary').click();p.select_option('#event',event);p.select_option('#event-net',net)
    c('commit')
    if row()['status']=='scheduled':c('simulate')
    title('Resultado')
@@ -51,8 +51,8 @@ def run():
    c('filter-library','all');p.fill('#song-q','ultima luz')
    assert p.locator('.song-row').count()==2
    c('star','lenta');assert value('db.stars.includes("lenta")')
-   c('listen','lenta');waitfor('libraryAudio.currentTime>10.1 && !libraryAudio.paused')
-   c('listen','lenta');assert value('libraryAudio===null')
+   c('listen','lenta');waitfor('postPlayer.a.currentTime>10.1 && !postPlayer.a.paused && !postPlayer.v.paused')
+   c('listen','lenta');assert value('postPlayer.a.paused && postPlayer.v.paused && draft.track.id===\"luz\"')
    c('set-song','lenta');assert value('draft.track.id')=='lenta'
    assert value('apiID(draft,"ig")')=='IG-DEMO-149'
    c('usage');c('set-usage','promo');assert 'restrito' in txt('#link-badge').lower()
@@ -80,7 +80,7 @@ def run():
    p.fill('#caption','<b>Teste seguro</b>');p.locator('#caption').focus();p.keyboard.press('End');c('emoji');c('emoji-pick','🔥')
    assert '<b>Teste seguro</b>' in txt('.mock-caption')
    assert p.locator('.mock-caption b').count()==0
-   c('time');p.fill('#new-date','2001-01-01');c('time-ok');assert 'futuras' in txt('#modal-error')
+   c('time');c('timing','later');p.fill('#new-date','2001-01-01');c('time-ok');assert 'futuras' in txt('#modal-error')
    c('quick-date','1');p.fill('#new-time','18:21');c('time-ok')
    assert 'Amanhã' in txt('.time-btn')
    c('draft');assert row()['status']=='draft'
@@ -113,7 +113,7 @@ def run():
    if value('modal==="load-job"'):c('load-ok')
    assert value('draft.track.id')=='luz'
    c('time');c('timing','now');c('time-ok');commit()
-   c('delete-job');c('delete-ok')
+   jid=row()['id'];c('close');c('details',jid);c('delete-job');c('delete-ok')
    c('nav','impact')
    assert value('planMath(draft,db.plan).actions')==91
    assert abs(value('planMath(draft,db.plan).hours')-(7*52/12*11/60))<.00001

@@ -51,6 +51,7 @@ function stopPlay(p=player,ended=false){
  cancelAnimationFrame(p.raf);
  $('#play').innerHTML=icon('play',19,'solid');labelButton($('#play'),'Reproduzir');labelButton($('#toggleClip'),'Reproduzir vídeo');
  document.getElementById('phone').classList.remove('playing');
+ $('.music-glyph').innerHTML=icon('play',17,'solid');labelButton($('.track-play'),'Ouvir música com o vídeo');
  position(p);
 }
 function syncToVideo(p,force=false){
@@ -74,6 +75,7 @@ async function togglePlay(){
  syncToVideo(p,true);
  $('#play').innerHTML=icon('pause',19,'solid');labelButton($('#play'),'Pausar');labelButton($('#toggleClip'),'Pausar vídeo');
  $('#phone').classList.add('playing');
+ $('.music-glyph').innerHTML=icon('pause',17,'solid');labelButton($('.track-play'),'Pausar prévia com música');
  const next=()=>{
   if(!p.running||p!==player||p.epoch!==current)return;
   if(p.v.ended||elapsed(p.v,draft.clip)>=draft.clip.duration-.011){endOfCut(p);return}
