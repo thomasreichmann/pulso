@@ -1,0 +1,2 @@
+# Only for browser tests. Building the app uses the Python standard library.
+playwright>=1.48,<2

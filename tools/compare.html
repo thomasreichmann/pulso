@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pulso · Antes e depois</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0e14">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,%%FONT%%);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;color:#f9f8ff;background:radial-gradient(ellipse at 52% 0,#242036 0,#100f18 47%,#0d0d13 85%);min-height:100svh;display:grid;align-content:center;justify-content:center;font:520 15px Manrope,system-ui,sans-serif;padding:22px 0}
+main{width:min(1440px,calc((100svh - 158px) * 1.6),calc(100vw - 54px));min-width:min(100vw - 54px,850px)}
+header,footer,.brand,nav,.row,a,button{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.06em;font-size:26px;gap:7px}.brand svg{width:35px;height:35px}
+h1{font-size:17px;letter-spacing:-.03em;font-weight:620;color:#d7d2e4;padding-left:20px;margin:0 0 0 12px;border-left:1px solid #57536b}
+nav{padding:4px;gap:4px;border-radius:12px;background:#1b1a24;border:1px solid #3c394b}
+a,button{font:650 14px Manrope,sans-serif;letter-spacing:-.015em;color:#c4c1d3;border-radius:8px;cursor:pointer;justify-content:center;min-height:34px;text-decoration:none}
+button{border:1px solid transparent;background:none;padding:0 17px}
+button:hover{color:white;background:#242331}
+nav button[aria-pressed=true]{color:white;border-color:#785ab6;background:#362955}
+figure{position:relative;aspect-ratio:8/5;border-radius:16px;isolation:isolate;box-shadow:0 24px 50px -32px #0009,0 0 0 1px #433c53;overflow:hidden;margin:18px 0;background:#101016;--pos:42%}
+img,input{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;user-select:none;-webkit-user-drag:none}
+#old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+input{cursor:ew-resize;opacity:0;z-index:2;touch-action:pan-y}
+figure:has(input:focus-visible),a:focus-visible,button:focus-visible{outline:2px solid #c7aeff;outline-offset:4px}
+i{position:absolute;left:var(--pos);width:2px;margin-left:-1px;top:0;height:100%;background:#fff9ff;box-shadow:0 0 9px #160128a1;pointer-events:none}
+i svg{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);background:white;color:#221b34;border-radius:100%;padding:8px;box-shadow:0 3px 20px #0c051e70}
+figure[data-edge] i{display:none}
+footer .row{gap:6px}footer button{background:#1f1d2b;border-color:#393549;padding:0 14px}
+footer button[aria-pressed=true]{background:#392b55;color:#eadfff;border-color:#805cc7}
+footer span{color:#bdb7cf;font-size:13px;margin-left:14px}
+a{color:#d3beff;gap:6px}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+figure.portrait{aspect-ratio:390/844;width:min(390px,calc(100vw - 32px),max(244px,calc((100svh - 175px) * .46208)));margin:18px auto}
+@media(min-width:651px){main:has(.portrait){width:min(760px,calc(100vw - 54px));min-width:0}}
+@media(max-width:650px){
+ main{width:calc(100vw - 28px);min-width:0}
+ header,.brand{gap:6px}.brand svg{width:29px;height:29px}.brand{font-size:21px}
+ header .row{align-items:flex-start;flex-direction:column;gap:8px}
+ h1{margin:0;padding:0;border:0;font-size:13px}
+ a,button{font-size:12px}button,footer button{padding:0 10px}
+ nav{padding:2px;gap:1px}
+ i svg{width:31px;height:31px;padding:5px}
+ figure{border-radius:8px}
+ footer .row{flex-wrap:wrap}
+ footer span{order:3;flex-basis:100%;margin:6px 0 0;font-size:11px}
+ footer a{align-self:flex-start;white-space:nowrap}
+}
+@media(max-width:540px){
+ body{padding:12px 0}
+ header{flex-wrap:wrap;gap:12px}
+ header .row{width:100%;flex-direction:row;align-items:center;justify-content:space-between}
+ nav{flex:1;padding:3px}nav button{flex:1;min-height:35px}
+ figure,figure.portrait{margin:12px auto}
+ figure.portrait{width:min(390px,calc(100vw - 30px),max(238px,calc((100svh - 206px) * .46208)))}
+ footer .row{gap:5px}footer span{font-size:11px;margin:5px 0 0}
+}
+@media(max-width:390px){
+ footer button{padding:0 7px}
+ footer .row{column-gap:4px}
+ footer span{font-size:10.5px}
+ footer a{gap:3px}
+}
+@media(max-width:540px) and (max-height:710px){
+ footer span{display:none}
+ figure.portrait{width:min(390px,calc(100vw - 30px),max(224px,calc((100svh - 175px) * .46208)))}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="row"><div class="brand">%%BRAND%%Pulso</div><h1>Antes e depois</h1></div>
+<nav aria-label="Tela"><button aria-pressed="true" data-view="studio">Música</button><button aria-pressed="false" data-view="sons">Revisão</button><button aria-pressed="false" data-view="phone">Celular</button></nav></header>
+<figure><img id="new" alt="Versão atual"><img id="old" alt="Versão anterior">
+<i><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></i>
+<input aria-label="Comparar a versão anterior à esquerda e a atual à direita" type="range" min="0" max="100" value="42"></figure>
+<footer><div class="row"><button data-pos="100">Antes</button><button data-pos="split">Dividir</button><button data-pos="0">Depois</button><span>Arraste a divisória para comparar.</span></div>
+<a href="https://thomasreichmann.github.io/pulso-demo/" target="_blank" rel="noopener noreferrer">Abrir demo
+<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><path d="M6 18 18 6 M7 6h11v11"/></svg></a></footer>
+</main>
+<script>
+const shots=%%VIEWS%%;
+const range=document.querySelector('input'),frame=document.querySelector('figure');
+function setPosition(v){
+ range.value=v;frame.style.setProperty('--pos',v+'%');
+ frame.toggleAttribute('data-edge',v==0||v==100);
+ range.setAttribute('aria-valuetext',v+'% antes, '+(100-v)+'% depois');
+ for(const b of document.querySelectorAll('button[data-pos]'))b.setAttribute('aria-pressed',String(b.dataset.pos==='split' ? v>0 && v<100 : b.dataset.pos==v));
+}
+let split=48;
+function selectView(name){
+ frame.classList.toggle('portrait',name==='phone');
+ split={studio:48,sons:50,phone:50}[name];
+ frame.setAttribute('aria-label',{studio:'Escolher música',sons:'Revisar publicação',phone:'Escolher música no celular'}[name]);
+ for(const id of ['new','old'])document.getElementById(id).src=shots[name][id];
+ for(const b of document.querySelectorAll('button[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===name));
+ setPosition(split);
+}
+range.oninput=()=>setPosition(range.value);
+for(const b of document.querySelectorAll('button[data-pos]'))b.onclick=()=>setPosition(b.dataset.pos==='split'?split:b.dataset.pos);
+for(const b of document.querySelectorAll('button[data-view]'))b.onclick=()=>selectView(b.dataset.view);
+selectView(matchMedia('(max-width:650px)').matches?'phone':'studio');
+</script>
+</body></html>

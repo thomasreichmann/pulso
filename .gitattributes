@@ -7,4 +7,7 @@
 *.png binary
 *.pdf binary
 *.xlsx binary
-*.csv -text
+*.csv -text whitespace=cr-at-eol
+
+# Preserve the original Markdown hard line breaks in the archived studies.
+research/**/*.md whitespace=-blank-at-eol

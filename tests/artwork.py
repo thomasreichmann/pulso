@@ -88,8 +88,8 @@ def run():
    assert state==[t,3,True,True],state
   c('choose-song');c('set-song','luz')
   c('toggle');wait("player.running&&player.v.currentTime>0")
-  assert ev("getComputedStyle($('.equalizer')).display==='flex'")
-  c('toggle');assert ev("getComputedStyle($('.equalizer')).display==='none'")
+  wait("getComputedStyle($('.equalizer')).display==='flex'")
+  c('toggle');wait("getComputedStyle($('.equalizer')).display==='none'")
   c('links')
   assert ev("$('.strip-scene .edition').dataset.print==='horizonte'")
   c('close')

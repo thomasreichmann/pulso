@@ -6,9 +6,22 @@ Um protótipo interativo para avaliar quanto trabalho seria possível poupar se 
 
 A reprodução, a edição, a comparação de versões, os arquivos locais e os cálculos funcionam no navegador. Os catálogos, as permissões, as tendências, os perfis, as publicações e os recibos são fictícios. Nenhuma conta real é conectada. A experiência não comprova que uma plataforma ofereça uma API com essas permissões.
 
+## Desenvolvimento no Mac
+
+Este repositório guarda o código editável do Pulso. Para começar a partir de um clone, use Python 3.10 ou mais recente na raiz.
+
+```sh
+python3 build_pages.py
+open dist/Pulso.html
+```
+
+O comando de compilação gera as versões offline e estática, sem instalar dependências. Abra `claude` a partir desta pasta para usar o contexto de [CLAUDE.md](CLAUDE.md). Consulte o [guia para Mac](docs/MAC.md), o [índice das pesquisas](research/README.md) e as [ferramentas de mídia](tools/README.md).
+
+O repositório público [pulso-demo](https://github.com/thomasreichmann/pulso-demo) hospeda somente a versão compilada do site. Mantenha o código de desenvolvimento e o histórico de pesquisas em um espaço privado.
+
 ## Como experimentar
 
-Abra o [Estúdio](https://thomasreichmann.github.io/pulso-demo/) ou extraia o ZIP e abra **dist/Pulso.html** no Chrome ou no Edge. O HTML funciona offline. O vídeo **dist/Pulso-demo.mp4** mostra o percurso em 30 segundos, com áudio e legendas em português. Em **dist/Pulso-comparativo.html**, arraste a divisória ou use as setas para comparar a escolha da música, a revisão e a experiência no celular.
+Abra o [Estúdio](https://thomasreichmann.github.io/pulso-demo/) ou, após a compilação, abra **dist/Pulso.html** no Chrome ou no Edge. O HTML funciona offline. O vídeo [Pulso-demo.mp4](docs/Pulso-demo.mp4) mostra o percurso em 30 segundos, com áudio e legendas em português. Em [Pulso-comparativo.html](docs/Pulso-comparativo.html), arraste a divisória ou use as setas para comparar a escolha da música, a revisão e a experiência no celular.
 
 ### Troque a música e publique em cinco toques
 
@@ -84,34 +97,22 @@ As dez capas foram criadas com ChatGPT Images para a demo. O arquivo **src/artwo
 
 ## Compilar
 
-O projeto usa HTML, CSS e JavaScript sem bibliotecas remotas. Os scripts de empacotamento usam a biblioteca padrão do Python 3. Execute na raiz, na ordem abaixo.
-
-```sh
-python3 build.py
-python3 build_pages.py
-```
-
-O primeiro comando produz **dist/Pulso.html**. O segundo cria o site estático em **dist/site**, com **index.html**, **.nojekyll** e os 16 arquivos da pasta **media**. O site usa uma política de segurança com hash do script embutido e arquivos de mídia com nomes derivados do conteúdo. Para um diretório de destino alternativo, use `python3 build_pages.py --dest caminho`.
+O projeto usa HTML, CSS e JavaScript sem bibliotecas remotas. Para gerar apenas **dist/Pulso.html**, rode `python3 build.py`. Para gerar ambas as versões, rode `python3 build_pages.py`. O site estático fica em **dist/site**, com **index.html**, **.nojekyll** e os 16 arquivos da pasta **media**. A política de segurança usa o hash do script embutido e os nomes dos arquivos de mídia derivam do conteúdo. Para um diretório de destino alternativo, use `python3 build_pages.py --dest caminho`.
 
 As regras da simulação estão em **src/core.js**. **compose.js**, **timeline.js**, **sync.js** e **player.js** controlam a edição e a mídia. **picker.js** e **publish.js** controlam a prévia de música e a revisão da publicação. **sounds.js** e **reference.js** implementam o catálogo e as referências. **planner.js**, **pages.js** e **delivery.js** cuidam da agenda, projeção e conferência. Os componentes visuais e as ações ficam em **studio.js**, **sheets.js**, **actions.js** e nos arquivos CSS.
 
 ### Testes opcionais
 
-Os testes usam o pacote Python Playwright e Chromium em `/usr/bin/chromium`. O teste de toque gera um arquivo de teste com FFmpeg. Os testes de interface abrem um servidor temporário em loopback. As capturas de conferência ficam em **work/qa**.
+Os testes usam Playwright com Chrome ou Chromium e um servidor temporário local. A suíte completa precisa de FFmpeg com libx264. As capturas ficam em **work/qa**. Veja as [instruções de instalação](docs/MAC.md#testing).
 
 ```sh
-python3 tests/offline.py
-python3 tests/matrix.py
-python3 tests/flows.py
-python3 tests/publishing.py
-python3 tests/publish_touch.py
-python3 tests/high_fidelity.py
-python3 tests/sync_links.py
-python3 tests/artwork.py
-python3 tests/mobile.py
-python3 tests/layout.py
-python3 tests/responsive.py
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-test.txt
+python3 tests/run.py
+python3 tests/run.py --full
 ```
 
-A matriz cobre 2.240 combinações de faixa, finalidade, início, destinos e configurações herdadas. Esses testes verificam o comportamento do protótipo sem acessar as APIs sociais.
+O primeiro conjunto cobre a reprodução offline, a escolha da música e a publicação simulada no computador e no celular. A suíte completa inclui os mesmos testes e mais oito conjuntos. Para rodar um teste específico após a compilação, use por exemplo `python3 tests/publishing.py`.
 
+A matriz cobre 2.240 combinações de faixa, finalidade, início, destinos e configurações herdadas. Esses testes verificam o comportamento do protótipo sem acessar as APIs sociais.

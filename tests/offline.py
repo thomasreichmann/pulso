@@ -1,8 +1,8 @@
 """Verifica a execução offline sem armazenamento persistente."""
-from view import root
+from view import root,launch_browser
 from playwright.sync_api import sync_playwright
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(executable_path='/usr/bin/chromium',headless=True)
+    browser=launch_browser(driver)
     page=browser.new_page(viewport={'width':1366,'height':820},locale='pt-BR')
     page.context.set_offline(True)
     errors=[];network=[]

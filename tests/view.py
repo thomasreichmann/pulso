@@ -1,9 +1,25 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from pathlib import Path
-import sys,threading
+import os,shutil,threading
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent.parent
 out=root/'work'/'qa';out.mkdir(exist_ok=True,parents=True)
+
+def launch_browser(driver):
+ """Use a local Chrome with H.264 and AAC support when available."""
+ override=os.getenv('PULSO_BROWSER')
+ if override:
+  executable=shutil.which(os.path.expanduser(override))
+  if not executable:
+   raise SystemExit(f'PULSO_BROWSER must point to an executable file: {override}')
+ else:
+  mac=Path('Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+  candidates=(Path('/')/mac,Path.home()/mac,'google-chrome','chromium','chromium-browser')
+  executable=next((path for item in candidates if (path:=shutil.which(str(item)))),None)
+ if executable:
+  return driver.chromium.launch(executable_path=executable,headless=True)
+ return driver.chromium.launch(headless=True)
+
 class Server(SimpleHTTPRequestHandler):
  def __init__(self,*a,**kwargs):
   super().__init__(*a,directory=str(root/'dist'),**kwargs)
@@ -17,7 +33,7 @@ class Session:
   threading.Thread(target=self.server.serve_forever,daemon=True).start()
   self.base='http://127.0.0.1:'+str(self.server.server_port)
   self.pw=sync_playwright().start()
-  self.b=self.pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True)
+  self.b=launch_browser(self.pw)
   self.pg=p=self.b.new_page(viewport={'width':self.w,'height':self.h},locale='pt-BR',timezone_id='America/Sao_Paulo',device_scale_factor=1)
   p.set_default_timeout(5500)
   p.on('pageerror',lambda e:self.errors.append(str(e)))

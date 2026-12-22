@@ -3,7 +3,7 @@ from base64 import b64encode
 from hashlib import sha256
 from pathlib import Path
 import json, re
-from build import root, src, assets, read, pack, media
+from build import root, src, assets, read, pack, media, write
 
 import argparse
 arguments=argparse.ArgumentParser(description="Empacota o Pulso para hospedagem estática.")
@@ -54,6 +54,7 @@ html=html.replace("script-src 'unsafe-inline'",f"script-src 'sha256-{sig}'")
 assert '/workspace/' not in html and 'GH_TOKEN' not in html and 'file:///' not in html
 app.write_text(html,encoding='utf-8')
 # Um único arquivo como alternativa para o envio manual pelo navegador.
+write()
 single=read(root/'dist'/'Pulso.html').replace('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta name="robots" content="noindex,nofollow">')
 (root/'dist'/'index.html').write_text(single,encoding='utf-8')
 print(app,app.stat().st_size,'bytes')
