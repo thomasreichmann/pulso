@@ -1,5 +1,7 @@
 # Termos de desenvolvedor do TikTok
 
+Comparação com as outras redes: [termos.md](termos.md).
+
 **Os termos permitem conectar um app às APIs que o TikTok oferece, mas uso comercial depende de autorização escrita (III.3(c)), e o TikTok pode encerrar o acesso a qualquer momento, sem aviso (VI).**
 
 - Fonte: [TikTok Developer Terms of Service](https://www.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en), versão global em inglês.
@@ -22,7 +24,7 @@ Também não foram lidos aqui os termos de dados entre controladores (III.5) nem
 | Seção | O que estabelece |
 | --- | --- |
 | I. Definições | "Application" inclui sites, canais e serviços, não só apps. "TikTok Information" inclui tudo o que chega pela API, com cópias e derivados. |
-| II.1 Licença | Permite conectar o app, automatizar o acesso aos serviços de desenvolvedor, mostrar os dados aos usuários e incluir o SDK. Aceita sessões, cookies e tokens do usuário com o consentimento dele. Os dados servem só para desenvolver, manter e dar suporte ao app. |
+| II.1 Licença | Permite conectar o app, automatizar o acesso aos serviços de desenvolvedor, mostrar os dados aos usuários e incluir o SDK. Vale para o que está **ou não na documentação**, inclusive por sessão, cookies ou token do usuário que consentiu. Os dados servem só para desenvolver, manter e dar suporte ao app. |
 | II.2 Logo | Licença limitada e revogável, conforme o guia de marca. |
 | II.3 Serviços | Usuários e conteúdo continuam sujeitos aos termos e políticas do TikTok. O app não pode facilitar violações. |
 | II.4 e III.4 Auditoria | O TikTok pode monitorar o uso, auditar o app e pedir provas de conformidade. |
@@ -50,7 +52,7 @@ A coluna da direita é interpretação nossa.
 | III.3(h) | Montar perfis ou bases de registros sobre pessoas e conteúdos | Esclarecer o que pode ser guardado de catálogo de sons, histórico e recibos. |
 | III.3(g) | Volume excessivo, a critério do TikTok | Consultar recibos com intervalo e limite, sem repetição agressiva. |
 | III.3(o) e X | Sugerir afiliação ou anunciar o acesso sem autorização | Manter os rótulos de demonstração e não divulgar parceria ou acesso. |
-| III.3(r) | Qualquer uso não autorizado expressamente | As rotas internas descritas em [apps/tiktok.md](apps/tiktok.md) não ganham autorização por estes termos. |
+| II.1 e III.3(r) | Usos não autorizados expressamente são vedados, mas a II.1 autoriza interfaces fora da documentação com o consentimento do usuário | As rotas internas descritas em [apps/tiktok.md](apps/tiktok.md) **não estão excluídas** por estes termos. A dúvida é se contam como API que o TikTok fornece ao desenvolvedor (I.7). |
 | III.1 | Novo envio após mudanças | Prever tempo de revisão a cada mudança do app aprovado. |
 | IV | Dados de autenticação confidenciais | Nunca colocar chaves, tokens ou material restrito neste repositório público. |
 | VI | Encerramento e exclusão dos dados | Separar os dados vindos do TikTok para poder apagá-los sem perder o projeto do usuário. |
@@ -63,6 +65,7 @@ A coluna da direita é interpretação nossa.
 2. Um editor com seletor de músicas próprio conflita com a III.3(p)?
 3. Guardar o ID do post e o ID do som como comprovante para o próprio usuário é permitido pela III.3(h)? Por quanto tempo?
 4. Quais mudanças do app exigem novo envio para revisão?
+5. A permissão da II.1 para interfaces não documentadas inclui as rotas que o app usa para escolher e publicar um som?
 
 ## Como atualizar
 

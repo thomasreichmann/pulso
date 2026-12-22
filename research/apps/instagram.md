@@ -65,7 +65,7 @@ O link público tem o formato `instagram.com/reels/audio/{audio_id}`. Falta conf
 - O recibo do Instagram deve guardar `audio_asset_id`, `audio_cluster_id` e `music_canonical_id` separados. Comparar só o ID do link pode acusar divergência em um som correto.
 - Para a regra de sucesso do Pulso, o melhor candidato é o `audio_asset_id`, que parece identificar a gravação. O grupo sozinho pode não distinguir versões, por exemplo uma *slowed*.
 - A pergunta a um parceiro fica concreta: a integração aceita início do som, posição no vídeo e duração? A [Audio API](../instagram.md) documenta apenas `audio_id` e dois volumes.
-- Não autoriza integração. São rotas internas, sem contrato público. O app também inclui atestado de integridade (Play Integrity e Keystore), que não foi analisado.
+- Esta análise não autoriza integração por si só. São rotas internas, sem documentação pública. Os [termos](../termos-instagram.md) (2.a) permitem interfaces não documentadas com o consentimento do usuário, mas falta confirmar se isso alcança estas rotas. O app também inclui atestado de integridade (Play Integrity e Keystore), que não foi analisado.
 
 ## O que falta saber
 

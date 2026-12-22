@@ -63,7 +63,7 @@ Com várias músicas, cada item leva `id`, `index`, `start_time_in_ms`, `end_tim
 - O recibo do TikTok pode ter como alvo o par `aweme_id` + `music.id`, com o trecho como conferência extra.
 - O app guarda trecho e volumes como dados do post. O Pulso deve guardar os mesmos quatro valores por versão.
 - A pergunta a um parceiro fica concreta: a integração aceita um `music_id` do catálogo geral ou só o `song_clip_id` comercial do [Direct Post](../tiktok.md)?
-- Não autoriza integração. São rotas internas, sem contrato público. O app também inclui assinatura de requisições (`X-Argus`, `X-Gorgon`, `X-Ladon`) e um módulo de segurança nativo, que não foram analisados.
+- Esta análise não autoriza integração por si só. São rotas internas, sem documentação pública. Os [termos](../termos-tiktok.md) (II.1) permitem interfaces não documentadas com o consentimento do usuário, mas falta confirmar se isso alcança estas rotas. O app também inclui assinatura de requisições (`X-Argus`, `X-Gorgon`, `X-Ladon`) e um módulo de segurança nativo, que não foram analisados.
 
 ## O que falta saber
 

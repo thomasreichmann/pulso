@@ -40,7 +40,7 @@ Os nomes das mensagens foram ofuscados. Os números dos campos vêm dos descrito
 
 - O recibo do YouTube pode ter como alvo um `videoId`. É a identidade que o próprio app usa para o som.
 - A pergunta a um parceiro fica concreta: a integração aceita `videoId`, início, duração e volume do som?
-- Não autoriza integração. As [políticas do YouTube](https://developers.google.com/youtube/terms/developer-policies) proíbem APIs não documentadas sem permissão expressa, como registra a [análise de paridade](../paridade/paridade.md).
+- Esta análise não autoriza integração por si só. As [políticas do YouTube](../termos-youtube.md) (III.D.7) permitem serviços não documentados com o consentimento do usuário. Falta confirmar se isso alcança estas rotas.
 
 ## O que falta saber
 
