@@ -1,35 +1,46 @@
 # Pulso
 
-Pulso is a standalone, browser-only prototype for publishing a short video with the same native recording on TikTok, Instagram Reels and YouTube Shorts. The product UI and examples are in Brazilian Portuguese. Match the user's language in conversation. All three integrations, catalog permissions, account identities, post IDs and delivery receipts are simulated. The video editor and audio playback work locally.
+Browser-only prototype: approve a short video once and publish it with the same native recording on TikTok, Reels and Shorts. Editing and playback really work. Integrations, catalogs, accounts, post IDs and receipts are simulated. UI and sample content are in Brazilian Portuguese.
 
-## Start here
+## Commands
 
-- From the repo root, `python3 build_pages.py` builds both `dist/Pulso.html` and `dist/site/` with the standard library. On macOS, `open dist/Pulso.html` opens the offline demo.
-- Serve the static release with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/site`. Open `http://127.0.0.1:8000/`. Rebuild and refresh after source changes.
-- For browser tests see [Mac setup](docs/MAC.md). Run `python3 tests/run.py` for the core flow or `python3 tests/run.py --full` for all 11 suites. The latter needs FFmpeg with libx264. Use Chrome with H.264 and AAC support.
-- [README.md](README.md) describes the prototype. [docs/Pulso-demo.mp4](docs/Pulso-demo.mp4) shows the 30-second walkthrough. [docs/Pulso-comparativo.html](docs/Pulso-comparativo.html) compares the latest UX pass with the previous design.
+```sh
+python3 build_pages.py             # dist/Pulso.html (offline) and dist/site/ (static), stdlib only
+python3 tests/run.py               # rebuild, then 3 quick suites
+python3 tests/run.py --full        # all 11 suites, needs FFmpeg with libx264
+python3 tests/publishing.py        # one suite, against the existing build
+python3 build_pages.py --dest .    # release: regenerate root index.html and media/
+python3 tools/verify_release.py    # release: root must match a clean build
+```
 
-## Product decisions
+Test setup is in the [README](README.md#testes).
 
-- Preserve the single hypothetical access model and visible demo labeling. The user removed the scenario switch. No backend, authentication or real uploads are involved.
-- New posts default to the three connected destinations and **Agora**. Require explicit visibility for each post. The five actions from the default skate example are **Escolher música → Última Luz (Slowed) → Usar e revisar → Público → Publicar em 3 redes**. The test also covers private and scheduled posts.
-- Auditioning a song keeps the video position and leaves the draft untouched. Each version remembers its excerpt while the picker is open. Returning from the picker preserves the review's timing and visibility. Scheduling uses Brasília time and a simulated clock.
-- The success criterion is the exact platform sound ID for each approved version. Hearing the same audio in a rendered video alone does not establish the native link. Handle missing or divergent receipts without duplicate posting. Real API access and music rights require independent validation.
-- Keep local imports local. Files must be picked again after reload. Browser state is specific to the origin and path. It is outside Git.
+## Product rules
 
-## Code map
+- Single hypothetical access model with visible demo labels. The user removed the scenario switch, so don't bring it back. No backend, authentication or real uploads.
+- New posts default to all three networks and **Agora**. Visibility must be chosen explicitly for every post.
+- The default skate example publishes in five actions: **Escolher música → Última Luz (Slowed) → Usar e revisar → Público → Publicar em 3 redes**.
+- Auditioning a song keeps the video position and leaves the draft untouched. Each version remembers its excerpt while the picker is open. Returning to the review keeps its timing and visibility.
+- Success means the exact platform sound ID for each approved version. Matching audio alone does not prove the native link. A missing or divergent receipt must never cause a duplicate post.
+- Scheduling uses Brasília time and a simulated clock.
+- Imported files stay in the tab and must be picked again after reload.
 
-| Area | Files under `src/` |
+## Code
+
+| Area | `src/` |
 | --- | --- |
-| Application shell, data and navigation | `index.html`, `core.js`, `studio.js`, `actions.js`, `sheets.js` |
-| Playback, cutting, beat alignment and caption editing | `player.js`, `timeline.js`, `sync.js`, `compose.js` |
-| Music picker, discovery, reference matching and art | `picker.js`, `sounds.js`, `reference.js`, `artwork.js` |
-| Review, agenda, receipts and projected savings | `publish.js`, `planner.js`, `delivery.js`, `pages.js` |
+| Shell, data, simulation rules, navigation | `index.html`, `core.js`, `studio.js`, `actions.js`, `sheets.js` |
+| Playback, cutting, beat alignment, captions | `player.js`, `timeline.js`, `sync.js`, `compose.js` |
+| Music picker, discovery, references, art | `picker.js`, `sounds.js`, `reference.js`, `artwork.js` |
+| Review, agenda, receipts, savings projection | `publish.js`, `planner.js`, `delivery.js`, `pages.js` |
 
-JavaScript files share one script scope. Both Python builders specify load order and CSS layering. Keep them in sync when adding files. `flow.css` is the last layer. The Pages builder adapts asset URLs and storage keys and generates the inline script hash. Keep the content security policy intact. Edit the source files and rebuild. Generated HTML, temporary captures and local environments are ignored.
+- All JS shares one script scope. JS load order and CSS layering are listed in both `build.py` and `build_pages.py`, so update both when adding a file. `flow.css` is the last layer.
+- `build_pages.py` patches `core.js` by matching text: the `KEY` string and everything from `const blobURL=k=>{` to `const cover=t=>`. Keep them in sync.
+- `build_pages.py` generates the CSP script hash. Keep the policy intact.
+- `assets/*.txt` is embedded in the build, so editing credits or licenses changes the release.
 
-## Project boundaries
+## Repository
 
-This is a standalone public repository. The [GitHub Pages demo](https://thomasreichmann.github.io/pulso/) is served from the root of `main` in the same repository. The checked-in `index.html`, `media/` and `.nojekyll` are the release artifacts. Work in `src/` and `assets/`, build locally with `python3 build_pages.py` and run tests. For a release, regenerate the root with `python3 build_pages.py --dest .` and compare it with a clean build using `python3 tools/verify_release.py`. Review the diff before pushing. Never commit credentials, real account data or personal media.
-
-The [research](research/README.md) documents the feasibility study and partnership drafts. It includes historical examples from a separate Minecraft project. The app and browser tests have no dependency on that project. See [Mac setup](docs/MAC.md) for details.
+- Public repo. GitHub Pages serves the root of `main`, so pushing there deploys. Never commit credentials, real account data or personal media.
+- Edit `src/` and `assets/`, never the generated root `index.html` and `media/`. Builds don't delete outdated hashed files in `media/`; `verify_release.py` lists them as `extra`.
+- [research/](research/README.md) is a dated feasibility archive that the app doesn't depend on. [tools/](tools/README.md) regenerates media and demo material.

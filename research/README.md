@@ -1,18 +1,23 @@
-# Pulso research archive
+# Research archive
 
-These public materials document the feasibility study of 21 December 2026. The reports are in Portuguese. The partner notes include examples and draft correspondence. They record research and proposed tests. They do not establish partnerships or platform approval.
+Feasibility study from 21 December 2026, in Portuguese. It asks whether an integration can reproduce the exact recording a creator picks in the native editor, with an identifiable sound link after publishing. **It did not establish that parity across the three platforms.** Recheck official docs, access, territory and rights before making product claims.
 
-The central product question is whether a creator can select the exact recording offered to that account in the native editor and have the integration reproduce that choice, with an identifiable sound link after publication. The prototype assumes that capability. The research did not establish universal API parity. Recheck current official documentation, access grants, account type, territory, rights and the exact version of the track before making product claims.
+The Markdown reports are the source. Bundled HTML and PDF copies were removed and remain in the Git history.
 
-| Purpose | Start here | Supporting material |
+| Topic | Start here | Details |
 | --- | --- | --- |
-| Overall feasibility and platform features | [Decision](decisao.md) · [Offline report](estudo.html) | [Feature matrix](matriz.xlsx) · [Sources](fontes.csv) · [Policies](politicas.md) |
-| Native music selection and catalogs | [Music report](musica/musica.md) · [Offline study](musica/pesquisa.html) | [Coverage](musica/cobertura.md) · [Dashboard](musica/painel.html) · [Licensing](musica/licencas.md) |
-| Manual editor parity and identity checks | [Parity](paridade/paridade.md) | [Reproduction notes](paridade/LEIA-ME.md) · [Recorded results](paridade/identidade.csv) |
-| Partner capabilities and proposed pilot | [Partnerships](parceiros/parcerias.md) · [Offline study](parceiros/estudo.html) | [Pilot](parceiros/piloto.html) · [Brief draft](parceiros/partner-brief.md) · [References](parceiros/referencias.csv) |
+| Feasibility | [decisao.md](decisao.md) | [YouTube](youtube.md) · [Instagram](instagram.md) · [TikTok](tiktok.md) · [TikTok Business](tiktok-business.md) · [Audio](audio.md) · [Policies](politicas.md) · [Alternatives](alternativas.md) · [Matrix](matriz.xlsx) · [Sources](fontes.csv) |
+| Native music | [musica.md](musica/musica.md) | [Catalogs](musica/catalogos.md) · [Coverage](musica/cobertura.md) · [Editors](musica/editores.md) · [Licensing](musica/licencas.md) · [TikTok rights](musica/tiktok-direitos.md) · [YouTube link](musica/youtube-vinculo.md) · [Dashboard](musica/painel.html) |
+| Parity with the native editors | [paridade.md](paridade/paridade.md) | [Reproduction](paridade/LEIA-ME.md) · [Results](paridade/identidade.csv) |
+| Partnerships | [parcerias.md](parceiros/parcerias.md) | [Draft inquiries](parceiros/consultas.md) · [Partner brief](parceiros/partner-brief.md) ([PDF](parceiros/partner-brief.pdf)) · [Pilot form](parceiros/piloto.html) · [Precedents](parceiros/precedentes.md) · [Adobe](parceiros/adobe.md) · [YouTube ecosystem](parceiros/ecossistema-youtube.md) · Access: [Meta](parceiros/acesso-meta.md), [TikTok](parceiros/acesso-tiktok.md), [YouTube](parceiros/acesso-youtube.md) · [References](parceiros/referencias.csv) |
 
-## Reproducing the checks
+## Limits
 
-From the development root, run `python3 -m unittest discover -s research/musica -p 'test_*.py'` to run 21 local tests. These use fixtures. The optional catalog scripts in `musica/` can contact external APIs only when explicitly configured. Keep any local credentials outside Git.
+- No login, access request, purchase, form submission or publication took place, and no platform or Adobe confirmed access. Measurements on real accounts are still pending.
+- A listed URL does not mean its content was accessible. The Direct Post audit form required login, the Accounts API form looped on redirects without a session, and the Tyla campaign Short returned 403.
+- The inquiries are unsent drafts. Only `partner-brief` was written for outside readers. Review the intended use and company identity before sending it.
 
-The historical Android selector checks in `paridade/` reference a separate checkout of `thomasreichmann/mcpvp-remastered` at `d8e339684d1879a4ae3157bcc79a023a3fd79a19`. The app, main tests and music research tests are independent of that repository. Raw browsing caches and third-party site mirrors were excluded. Source URLs, reports, data tables, code and published research test results are included.
+## Tools
+
+- `python3 -m unittest discover -s research/musica -p 'test_*.py'` runs 21 offline tests from the repo root. The catalog scripts in `musica/` contact external APIs only when configured with credentials, which stay outside Git.
+- `parceiros/piloto.html` is an offline form for evaluating a vendor demo. Use one per vendor, purpose and account type, and download the JSON before closing. A technical failure alone is inconclusive, and a success does not prove full catalog parity.
