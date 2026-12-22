@@ -3,8 +3,9 @@
 **Os termos permitem conectar um app às APIs que o TikTok oferece, mas uso comercial depende de autorização escrita (III.3(c)), e o TikTok pode encerrar o acesso a qualquer momento, sem aviso (VI).**
 
 - Fonte: [TikTok Developer Terms of Service](https://www.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en), versão global em inglês.
+- Texto integral: [local/tiktok-developer-terms.md](local/tiktok-developer-terms.md), só na máquina do Thomas. A pasta `research/local/` fica fora do Git, então o link não abre para mais ninguém.
 - Última modificação indicada na página: 26/12/2025. Lida na íntegra em 22/12/2026.
-- Isto é um resumo em palavras próprias, não uma cópia nem parecer jurídico. O texto oficial prevalece.
+- Esta nota é um resumo em palavras próprias, não um parecer jurídico. O texto oficial prevalece.
 
 ## O que não foi lido
 

@@ -1,5 +1,6 @@
 /dist/
 /work/
+/research/local/
 .venv/
 __pycache__/
 *.py[cod]
