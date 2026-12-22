@@ -9,6 +9,7 @@ The Markdown reports are the source. Bundled HTML and PDF copies were removed an
 | Feasibility | [decisao.md](decisao.md) | [YouTube](youtube.md) · [Instagram](instagram.md) · [TikTok](tiktok.md) · [TikTok Business](tiktok-business.md) · [Audio](audio.md) · [Policies](politicas.md) · [Alternatives](alternativas.md) · [Matrix](matriz.xlsx) · [Sources](fontes.csv) |
 | Native music | [musica.md](musica/musica.md) | [Catalogs](musica/catalogos.md) · [Coverage](musica/cobertura.md) · [Editors](musica/editores.md) · [Licensing](musica/licencas.md) · [TikTok rights](musica/tiktok-direitos.md) · [YouTube link](musica/youtube-vinculo.md) · [Dashboard](musica/painel.html) |
 | Parity with the native editors | [paridade.md](paridade/paridade.md) | [Reproduction](paridade/LEIA-ME.md) · [Results](paridade/identidade.csv) |
+| App internals | [YouTube](apps/youtube.md) · [Instagram](apps/instagram.md) · [TikTok](apps/tiktok.md) | Static analysis from 22 December 2026, no accounts or server calls |
 | Partnerships | [parcerias.md](parceiros/parcerias.md) | [Draft inquiries](parceiros/consultas.md) · [Partner brief](parceiros/partner-brief.md) ([PDF](parceiros/partner-brief.pdf)) · [Pilot form](parceiros/piloto.html) · [Precedents](parceiros/precedentes.md) · [Adobe](parceiros/adobe.md) · [YouTube ecosystem](parceiros/ecossistema-youtube.md) · Access: [Meta](parceiros/acesso-meta.md), [TikTok](parceiros/acesso-tiktok.md), [YouTube](parceiros/acesso-youtube.md) · [References](parceiros/referencias.csv) |
 
 ## Limits
