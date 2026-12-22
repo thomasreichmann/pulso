@@ -1,0 +1,144 @@
+﻿domínio,referência,endereço,citado em
+ads.tiktok.com,CML,https://ads.tiktok.com/business/creativecenter/music/pc/en,Teste de cobertura
+ads.tiktok.com,tabela de níveis empresariais,https://ads.tiktok.com/resources/help/article/about-tiktok-account-entitlements?lang=en,Regras do TikTok
+ads.tiktok.com,regra brasileira que restringe trailers de jogos nessa categoria a maiores de 18 anos,https://ads.tiktok.com/resources/help/article/branded-content-policy-country-specific-requirements?lang=pt-BR,Regras do TikTok
+ads.tiktok.com,central brasileira para empresas,https://ads.tiktok.com/resources/help/article/commercial-music-library?lang=pt-BR,Regras do TikTok
+ads.tiktok.com,centro de ajuda comercial,https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library?lang=en,Editores e integração
+ads.tiktok.com,App e CML,https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library?lang=pt-BR,Decisão e piloto · Regras do TikTok · Teste de cobertura
+app.metricool.com,especificação do Metricool,https://app.metricool.com/api/swagger.json,Editores e integração
+artlist.io,Artlist Pro/Business,https://artlist.io/help-center/privacy-terms/artlist-license,Catálogos e custos
+broke.nyc,divisão editorial,https://broke.nyc/publishing,Decisão e piloto · Licenciar os hits
+broke.nyc,catálogo da broke,https://broke.nyc/riaa,Decisão e piloto · Licenciar os hits
+business-api.tiktok.com,Accounts API empresarial,https://business-api.tiktok.com/portal/docs/accounts-api-overview/v1.3,Regras do TikTok
+business-api.tiktok.com,ferramenta de descoberta,https://business-api.tiktok.com/portal/docs/available-tools-in-tiktok-social-mcp-server/v1.3,Teste de cobertura
+business-api.tiktok.com,consulta de músicas para publicidade,https://business-api.tiktok.com/portal/docs/get-music-authorization-info-of-a-video/v1.3,Regras do TikTok · Teste de cobertura
+business-api.tiktok.com,Business,https://business-api.tiktok.com/portal/docs/get-popular-tracks-from-the-commercial-music-library/v1.3,Decisão e piloto · Regras do TikTok · Teste de cobertura
+business-api.tiktok.com,referência de relatórios de post,https://business-api.tiktok.com/portal/docs/get-post-data-of-a-tiktok-account/v1.3,Regras do TikTok
+business-api.tiktok.com,biblioteca do anunciante,https://business-api.tiktok.com/portal/docs/get-the-music-list/v1.3,Regras do TikTok · Teste de cobertura
+business-api.tiktok.com,status empresarial,https://business-api.tiktok.com/portal/docs/get-the-publishing-status-of-a-tiktok-post/v1.3,Regras do TikTok
+business-api.tiktok.com,conexão oficial,https://business-api.tiktok.com/portal/docs/how-to-connect-a-ready-made-agent-to-tiktok-social-mcp-server-as-an-advertiser/v1.3,Teste de cobertura
+business-api.tiktok.com,publicação empresarial,https://business-api.tiktok.com/portal/docs/publish-a-public-video-post-to-an-owned-account/v1.3,Decisão e piloto · Regras do TikTok · Teste de cobertura
+business-api.tiktok.com,Limite de 10 consultas por segundo por endpoint por aplicativo,https://business-api.tiktok.com/portal/docs/rate-limits-for-discovery-api/v1.3,Teste de cobertura
+business-api.tiktok.com,consulta por agente autorizado,https://business-api.tiktok.com/portal/docs/tiktok-social-mcp-server/v1.3,Decisão e piloto · Teste de cobertura
+developer.android.com,compartilhamento do Android,https://developer.android.com/develop/ui/compose/sharing/send,Editores e integração
+developer.slipstreammusic.com,Slipstream Licensing API,https://developer.slipstreammusic.com/licensing/,Catálogos e custos
+developers.epidemicsound.com,API da Epidemic Sound,https://developers.epidemicsound.com/,Decisão e piloto · Catálogos e custos
+developers.epidemicsound.com,cache de 60 minutos,https://developers.epidemicsound.com/docs/caching/,Catálogos e custos
+developers.epidemicsound.com,chave de API,https://developers.epidemicsound.com/docs/legacy-auth/,Catálogos e custos
+developers.epidemicsound.com,MCP oficial,https://developers.epidemicsound.com/docs/mcp/,Catálogos e custos
+developers.epidemicsound.com,GET /v0/tracks/search,https://developers.epidemicsound.com/docs/music/,Catálogos e custos
+developers.epidemicsound.com,Epidemic Custom,https://developers.epidemicsound.com/docs/plans/,Catálogos e custos
+developers.epidemicsound.com,guia técnico de uso,https://developers.epidemicsound.com/docs/report-usage/,Catálogos e custos
+developers.epidemicsound.com,proteção de perfis no TikTok,https://developers.epidemicsound.com/docs/safelisting/,Decisão e piloto · Catálogos e custos
+developers.epidemicsound.com,busca por referência,https://developers.epidemicsound.com/docs/search-by-reference/,Decisão e piloto · Catálogos e custos
+developers.epidemicsound.com,Soundtracking em beta,https://developers.epidemicsound.com/docs/soundtracking/,Catálogos e custos
+developers.epidemicsound.com,índice jurídico,https://developers.epidemicsound.com/docs/terms/,Catálogos e custos
+developers.epidemicsound.com,política de uso,https://developers.epidemicsound.com/policy/acceptable-use-policy/,Catálogos e custos
+developers.google.com,documentação Android do YouTube,https://developers.google.com/youtube/android,Editores e integração
+developers.google.com,cota,https://developers.google.com/youtube/data/determine_quota_cost,Atribuição em Shorts
+developers.google.com,guia oficial,https://developers.google.com/youtube/data/guides/implementation/videos,Atribuição em Shorts
+developers.google.com,Data API pública,https://developers.google.com/youtube/data/reference/rest,Atribuição em Shorts
+developers.google.com,channels.list,https://developers.google.com/youtube/data/reference/rest/v3/channels/list,Atribuição em Shorts
+developers.google.com,publishAt futuro,https://developers.google.com/youtube/data/reference/rest/v3/videos,Decisão e piloto · Atribuição em Shorts
+developers.google.com,status.publishAt,https://developers.google.com/youtube/data/reference/rest/v3/videos#status.publishAt,Editores e integração
+developers.google.com,envio pela Data API,https://developers.google.com/youtube/data/reference/rest/v3/videos/insert,Decisão e piloto · Atribuição em Shorts · Editores e integração
+developers.google.com,videos.list,https://developers.google.com/youtube/data/reference/rest/v3/videos/list,Atribuição em Shorts · Editores e integração
+developers.google.com,videos.update,https://developers.google.com/youtube/data/reference/rest/v3/videos/update,Decisão e piloto · Atribuição em Shorts · Editores e integração
+developers.google.com,regras de consentimento do YouTube,https://developers.google.com/youtube/terms/developer-policies#e.-handling-youtube-data-and-content,Atribuição em Shorts
+developers.tiktok.com,descoberta de músicas,https://developers.tiktok.com/docs/en/content-posting-api-add-music,Decisão e piloto · Editores e integração · Regras do TikTok · Teste de cobertura · Catálogos e custos
+developers.tiktok.com,Direct Post,https://developers.tiktok.com/docs/en/content-posting-api-reference-direct-post,Regras do TikTok
+developers.tiktok.com,Developers,https://developers.tiktok.com/docs/en/content-posting-api-reference-get-popular-tracks,Decisão e piloto · Teste de cobertura
+developers.tiktok.com,Direct Post,https://developers.tiktok.com/docs/en/content-sharing-guidelines,Regras do TikTok
+developers.tiktok.com,Share Kit no iOS,https://developers.tiktok.com/docs/en/share-kit-ios-quickstart-v2,Editores e integração
+docs.soundstripe.com,liberação para YouTube,https://docs.soundstripe.com/docs/clearing-youtube-claims-with-code,Catálogos e custos
+docs.upload-post.com,campos do Upload-Post,https://docs.upload-post.com/api/get-tiktok-music,Editores e integração · Teste de cobertura
+docs.upload-post.com,Upload-Post,https://docs.upload-post.com/api/search-tiktok-music,Decisão e piloto · Editores e integração · Teste de cobertura
+docs.upload-post.com,esquema de anúncios,https://docs.upload-post.com/openapi.json,Editores e integração
+docs.zernio.com,guia,https://docs.zernio.com/platforms/tiktok/locations-music.md,Editores e integração
+help.lickd.co,FAQ para agências,https://help.lickd.co/knowledge/can-freelancers-/-marketing-agencies-get-licenses-for-their-clients,Catálogos e custos
+help.lickd.co,guia do TikTok,https://help.lickd.co/knowledge/using-lickd-music-on-tiktok,Catálogos e custos
+help.lickd.co,guia do YouTube,https://help.lickd.co/knowledge/using-lickd-music-on-youtube-and-youtube-shorts,Catálogos e custos
+help.lickd.co,condições individuais de criadores,https://help.lickd.co/knowledge/what-do-i-get-with-a-lickd-licence-and-subscription,Licenciar os hits
+help.lickd.co,ajuda sobre as plataformas cobertas,https://help.lickd.co/knowledge/what-platforms-apps-and-services-can-lickd-licenses-be-used-on,Licenciar os hits
+help.metricool.com,Metricool,https://help.metricool.com/how-to-add-music-to-your-tiktok-posts-from-metricool-kap4e,Editores e integração
+helpx.adobe.com,índice de suporte da Adobe,https://helpx.adobe.com/premiere/mobile.html,Editores e integração
+isrc.ifpi.org,ISRC,https://isrc.ifpi.org/,Atribuição em Shorts
+isrc.ifpi.org,FAQ da IFPI,https://isrc.ifpi.org/faqs,Atribuição em Shorts
+isrc.ifpi.org,IFPI,https://isrc.ifpi.org/search,Licenciar os hits
+isrc.ifpi.org,orientação de propriedade da IFPI,https://isrc.ifpi.org/why-use-isrc/ownership,Licenciar os hits
+itunes.apple.com,consulta Apple de Thor,https://itunes.apple.com/lookup?id=1794436422&entity=song,Licenciar os hits
+itunes.apple.com,consulta Apple de Sopa,https://itunes.apple.com/search?term=SAHARA+lenuci&entity=song&country=US&limit=10,Licenciar os hits
+lickd.co,Lickd for Brands,https://lickd.co/business-music-licensing/,Decisão e piloto · Licenciar os hits · Catálogos e custos
+lickd.co,preço de criador a partir de US$ 8,https://lickd.co/pricing/,Catálogos e custos
+music.apple.com,Apple no Brasil,https://music.apple.com/br/album/passo-bem-solto-single/1794436422,Licenciar os hits
+music.apple.com,℗ 2024 broke,https://music.apple.com/us/album/passo-bem-solto-single/1794436422,Licenciar os hits
+music.apple.com,SAHARA,https://music.apple.com/us/album/sahara-ep/6771857928,Decisão e piloto · Licenciar os hits
+music.apple.com,lenuci.,https://music.apple.com/us/artist/lenuci/1738196566,Licenciar os hits
+music.apple.com,Nølaps,https://music.apple.com/us/artist/n%C3%B8laps/1675230920,Licenciar os hits
+music.apple.com,PASSO BEM SOLTO,https://music.apple.com/us/song/passo-bem-solto/1794436423,Decisão e piloto · Licenciar os hits
+music.apple.com,6771857929,https://music.apple.com/us/song/sahara/6771857929,Licenciar os hits
+ncs.io,criador independente,https://ncs.io/usage-policy,Catálogos e custos
+ncs.io,termos formais,https://ncs.io/usage-policy/terms,Catálogos e custos
+slipstreammusic.com,tabela de assinaturas,https://slipstreammusic.com/pricing,Catálogos e custos
+support.buffer.com,Buffer,https://support.buffer.com/articles/using-youtube-shorts-with-buffer-Jl8iR6jIck,Editores e integração
+support.cdbaby.com,CD Baby,https://support.cdbaby.com/hc/en-us/articles/360003068672-How-YouTube-Content-ID-Works,Atribuição em Shorts
+support.distrokid.com,substituição automática de um Art Track por um vídeo no YouTube Music,https://support.distrokid.com/hc/en-us/articles/29268141694099-Why-Was-My-YouTube-Art-Track-Replaced-with-a-Video,Atribuição em Shorts
+support.distrokid.com,DistroKid,https://support.distrokid.com/hc/en-us/articles/31164603984659-What-is-the-YouTube-Shorts-library,Atribuição em Shorts
+support.google.com,editor de Shorts,https://support.google.com/youtube/answer/10343433?hl=en,Atribuição em Shorts · Editores e integração
+support.google.com,Usar este som,https://support.google.com/youtube/answer/10623810?hl=en,Decisão e piloto · Atribuição em Shorts · Editores e integração
+support.google.com,Creator Music,https://support.google.com/youtube/answer/11611019?hl=en,Decisão e piloto · Atribuição em Shorts · Editores e integração
+support.google.com,elegibilidade,https://support.google.com/youtube/answer/11623091?hl=en,Atribuição em Shorts
+support.google.com,política de monetização de Shorts,https://support.google.com/youtube/answer/12504220?hl=en,Atribuição em Shorts
+support.google.com,Penalidades do canal podem adiar a publicação,https://support.google.com/youtube/answer/1270709?hl=en,Atribuição em Shorts
+support.google.com,guia de prévias,https://support.google.com/youtube/answer/12815646?hl=en,Atribuição em Shorts
+support.google.com,Editar em um Short,https://support.google.com/youtube/answer/12836917?hl=en,Editores e integração
+support.google.com,original em inglês,https://support.google.com/youtube/answer/13053317?hl=en,Atribuição em Shorts · Editores e integração · Licenciar os hits
+support.google.com,ajuda para titulares,https://support.google.com/youtube/answer/13053317?hl=pt-BR,Atribuição em Shorts
+support.google.com,YouTube,https://support.google.com/youtube/answer/1311402?hl=en,Atribuição em Shorts
+support.google.com,elegibilidade musical,https://support.google.com/youtube/answer/13486873?hl=en,Atribuição em Shorts · Editores e integração
+support.google.com,"música do catálogo, volume e marcação de batidas",https://support.google.com/youtube/answer/13521394,Atribuição em Shorts
+support.google.com,"recorte, volumes e marcações de batida",https://support.google.com/youtube/answer/13521394?hl=es,Decisão e piloto · Editores e integração
+support.google.com,envio direto como privado,https://support.google.com/youtube/answer/13521602?hl=pt-BR,Decisão e piloto · Atribuição em Shorts · Editores e integração
+support.google.com,YouTube Create no Brasil,https://support.google.com/youtube/answer/13952912,Decisão e piloto · Atribuição em Shorts · Editores e integração
+support.google.com,versão em inglês,https://support.google.com/youtube/answer/14946424?hl=en-GB,Atribuição em Shorts
+support.google.com,ajuda sobre remixes,https://support.google.com/youtube/answer/14946424?hl=pt-BR,Atribuição em Shorts
+support.google.com,ajuda de duração,https://support.google.com/youtube/answer/15424877?hl=en,Atribuição em Shorts · Catálogos e custos
+support.google.com,painel de privacidade,https://support.google.com/youtube/answer/157177?hl=en,Atribuição em Shorts
+support.google.com,"adicionar música, ajustar níveis, editar a linha do tempo e sincronizar cortes com a batida",https://support.google.com/youtube/answer/16215842,Editores e integração
+support.google.com,ajuda oficial de Shorts,https://support.google.com/youtube/answer/16215842?hl=en,Decisão e piloto · Atribuição em Shorts
+support.google.com,YouTube,https://support.google.com/youtube/answer/16215842?hl=pt-BR,Licenciar os hits
+support.google.com,atribuição para parceiros,https://support.google.com/youtube/answer/16904461?hl=en,Atribuição em Shorts
+support.google.com,atribuição automática por ISRC,https://support.google.com/youtube/answer/16904461?hl=en-US,Decisão e piloto
+support.google.com,sistema de identificação,https://support.google.com/youtube/answer/2797370?hl=en,Atribuição em Shorts
+support.google.com,Audio Library,https://support.google.com/youtube/answer/3376882?hl=en,Atribuição em Shorts · Editores e integração
+support.google.com,Art Track,https://support.google.com/youtube/answer/6007071?hl=en,Atribuição em Shorts
+support.google.com,isentar o canal,https://support.google.com/youtube/answer/6070344?hl=en,Atribuição em Shorts
+support.google.com,guia de ativos de videoclipe,https://support.google.com/youtube/answer/6175224?hl=en-GB,Atribuição em Shorts
+support.google.com,seção automática,https://support.google.com/youtube/answer/7680188?hl=en,Atribuição em Shorts · Editores e integração
+support.google.com,política de hospedagem de parceiros,https://support.google.com/youtube/answer/9142671?hl=en,Atribuição em Shorts
+support.google.com,editor de áudio do Studio,https://support.google.com/youtube/answer/94316?hl=en,Atribuição em Shorts · Editores e integração
+support.tunecore.com,TuneCore,https://support.tunecore.com/hc/en-us/articles/115006507547-What-s-the-difference-between-YouTube-Music-and-YouTube-Content-ID,Atribuição em Shorts
+www.adobe.com,página do produto,https://www.adobe.com/products/premiere/app.html,Editores e integração
+www.capcut.com,licença do CapCut de 22/01/2026,https://www.capcut.com/clause/material-license-agreement,Editores e integração
+www.epidemicsound.com,Epidemic Business,https://www.epidemicsound.com/business/,Catálogos e custos
+www.epidemicsound.com,licença do usuário,https://www.epidemicsound.com/policy/scale-api-end-user-license/,Catálogos e custos
+www.epidemicsound.com,licença da Scale,https://www.epidemicsound.com/policy/scale-api-subscription-license/,Catálogos e custos
+www.soundstripe.com,Soundstripe para parceiros,https://www.soundstripe.com/api,Catálogos e custos
+www.soundstripe.com,termos de API,https://www.soundstripe.com/api-terms-of-use,Catálogos e custos
+www.tiktok.com,Feast no TikTok,https://www.tiktok.com/@mcpvpremastered/video/7719978739177704722,Decisão e piloto
+www.tiktok.com,política de conteúdo de marca,https://www.tiktok.com/legal/page/global/bc-policy/pt-BR,Regras do TikTok
+www.tiktok.com,termos específicos da CML em português,https://www.tiktok.com/legal/page/global/commercial-music-library-user-terms/pt-BR,Regras do TikTok
+www.tiktok.com,política de propriedade intelectual em português,https://www.tiktok.com/legal/page/global/copyright-policy/pt-BR,Regras do TikTok
+www.tiktok.com,confirmação musical do TikTok,https://www.tiktok.com/legal/page/global/music-usage-confirmation/en,Decisão e piloto · Regras do TikTok · Licenciar os hits · Catálogos e custos
+www.tiktok.com,texto aplicável até a troca,https://www.tiktok.com/legal/page/global/terms-of-service-row-archive/pt-BR,Regras do TikTok
+www.tiktok.com,"termos próprios, III.3(c)",https://www.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en,Regras do TikTok
+www.tiktok.com,página em português para outras regiões,https://www.tiktok.com/legal/page/row/terms-of-service/pt-BR,Regras do TikTok
+www.tiktok.com,divulgação da marca,https://www.tiktok.com/safety/en/policies-and-engagement/regulated-commercial-activities,Decisão e piloto · Regras do TikTok
+www.tiktok.com,ajuda oficial de sons,https://www.tiktok.com/support/faq_detail?id=7581821548110125580,Regras do TikTok
+www.tiktok.com,artigo de uso comercial,https://www.tiktok.com/support/faq_detail?id=7636670088170773013,Regras do TikTok
+www.youtube.com,Sopa no Shorts,https://www.youtube.com/shorts/gh1EMGopvvI,Decisão e piloto
+www.youtube.com,Borda no Shorts,https://www.youtube.com/shorts/jmnQIzWcRYs,Decisão e piloto
+www.youtube.com,ficha do YouTube,https://www.youtube.com/watch?v=8yqGXFVkcnk,Licenciar os hits
+www2.camara.leg.br,"Lei 9.610/1998, texto atualizado da Câmara",https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html,Regras do TikTok · Licenciar os hits
+youtube.googleapis.com,Discovery v3 de 18/12/2026,https://youtube.googleapis.com/$discovery/rest?version=v3,Atribuição em Shorts · Editores e integração
+zernio.com,Zernio v2,https://zernio.com/openapi-v2.json,Editores e integração

@@ -1,0 +1,39 @@
+Grupo;Capacidade;YouTube Shorts;Instagram Reels;TikTok Direct Post;TikTok Accounts API
+Acesso;Ferramenta interna;Sim · canal próprio, OAuth;Sim · profissional própria e papéis válidos;Não · uso só da equipe é excluído;Candidatura · empresa verificável
+Acesso;Criadores externos;OAuth External e verificação aplicável;Advanced Access e App Review por permissão;Produto amplo, revisão e auditoria;Aprovação empresarial e autorização de cada conta
+Acesso;Pessoa física desenvolvedora;Personal para uma Conta Google;Uso próprio sujeito a ativos e papéis;Produto precisa servir público amplo;Cadastro individual excluído
+Acesso;Tipo de perfil que publica;Canal autorizado pelo titular;Creator ou Business;Conta autorizada, conforme creator_info;Conta orgânica autorizada, validar nível
+Acesso;Piloto sem audiência;Privado ou não listado explícito;Sem prévia privada de Reel composto, usar conta de teste;Antes de auditoria, conta privada e SELF_ONLY;Rascunho é outro fluxo, vídeo direto é público
+Acesso;Escala de publicação;100 uploads/dia/projeto por padrão, mais limites do canal;Consultar cota da conta, referências de 50 e 100 por 24 h;Cerca de 15/dia por criador, limite pode variar;Vídeo até 15/dia por conta e 6/min
+Vídeo;Publicação com mixagem própria autorizada;Sim;Sim;Sim após revisão, controles e auditoria para público;Sim com autorização específica
+Vídeo;Agendar visibilidade na rede;Sim · publishAt, privado nunca publicado;Fila do produto e media_publish;Fila do produto sujeita ao fluxo aprovado;Fila do produto e envio no horário
+Vídeo;Rascunho editável no celular;Privado não equivale ao editor;Contêiner não é rascunho no app;Inbox separado via video.upload;upload_to_draft ignora o resto de post_info
+Vídeo;Capa própria como imagem;Sim após processamento e com elegibilidade;Sim · cover_url JPEG;Sem imagem externa na referência de vídeo;Sim · custom_thumbnail_url
+Vídeo;Capa por quadro na criação;Sem offset no upload analisado;thumb_offset;video_cover_timestamp_ms;thumbnail_offset
+Vídeo;Formato relevante ao produto;Quadrado ou vertical até 3 min no canal comum;Reel 3 s a 15 min, até 300 MB;Até 10 min e 4 GB, respeitar máximo do criador;3 a 600 s, máximo da conta, até 1 GB
+Vídeo;Visibilidade;Público, não listado, privado;Conforme conta, Trial Reel é real;Escolha manual sem padrão;Vídeo direto público, foto tem outros controles
+Vídeo;Fotos e carrossel;Posts em piloto restrito;Fotos e até 20 itens no carrossel;Fotos e álbum até 35;Fotos até 35
+Vídeo;Stories;Fora do escopo de Shorts;Business com condições da rota;Sem contrato identificado nesta API;Sem contrato identificado nesta API
+Vídeo;Idioma e legendas temporizadas;Localizações e captions.insert;Gravar texto no vídeo para resultado previsível;Gravar texto no vídeo;Gravar texto no vídeo
+Vídeo;Colaboradores;Não prometer convite geral pelo upload;Até 3 nas mídias elegíveis;Não prometer apenas por haver escopo;Convite TikTok One condicionado
+Vídeo;Alterar publicação existente;Metadados via videos.update, não trocar arquivo;Edição de legenda não documentada no recurso consultado;Não confirmado para o produto;Sem edição geral documentada no índice
+Vídeo;Remover publicação;videos.delete, permissão e confirmação;Rota Facebook Login e permissão de conteúdo;Não confirmado para o produto;Não confundir exclusão de comentário com vídeo
+Música;Escolher música nativa no vídeo;Não documentado na Data API;Sim · catálogo autorizado, login compatível;Sim · seleção CML com discovery.cml.read;Sim · Discovery e song_clip_id
+Música;Pesquisa e tendências;Sem catálogo de músicas de Shorts na Data API;Busca e tendências de áudio;Até 100 faixas populares por consulta;Até 100 por consulta, BR, gênero e período
+Música;Início e fim de trecho do catálogo;Não documentado;Não documentado;Não documentado;Sim · ms inteiros, depende da origem
+Música;Volume separado da música e do vídeo;Mixagem no arquivo;1–100 em ambos;Não documentado;0–100 em ambos
+Música;Faixa a zero com vínculo garantido;Não;Zero fora da faixa;Não documentado;Zero aceito, vínculo não garantido
+Música;Prévia final da composição no servidor da rede;Sem composição via API;Meta declara indisponível;Prévia do trecho, validar composição;Prévia do trecho, validar composição
+Música;Uso promocional em três redes com a mesma faixa;Obter direitos para o arquivo final;Não presumir licença cruzada;CML não cobre automaticamente outras redes;CML não cobre automaticamente outras redes
+Operação;Confirmação de envio;ID, processamento, agendamento e visibilidade;Contêiner, publicação, ID e permalink;publish_id, status e webhooks;share_id, status, eventos e post_ids
+Operação;Checagem de direitos antes de publicar;Studio, sem garantia geral via Data API;Verificação de vídeo no contêiner em rotas elegíveis;Exigir comprovação, sem garantia geral;Exigir comprovação, sem garantia geral
+Operação;Controle de interação;Moderação via API específica;Ativar ou desativar comentários nas rotas suportadas;Checkboxes desmarcados e restrições do criador;Flags de comentário, Duet e Stitch
+Operação;Declaração de mídia gerada por IA;containsSyntheticMedia;is_ai_generated;is_aigc;is_ai_generated
+Operação;Promoção e patrocínio;paidProductPlacementDetails conforme o caso;Validar ferramentas e regras de parceria;Marca própria e terceiros, controles do usuário;is_brand_organic e is_branded_content
+Operação;Repetir tentativa após timeout;Reconciliar sessão e ID antes;Checar contêiner e mídia antes;Consultar resultado antes;Consultar status ou webhook antes
+Dados;Estatísticas de vídeo;Views e engagedViews têm significados distintos;Views, alcance, compartilhados e salvos;Display API separada para contadores públicos;Views, alcance, favoritos, compartilhamentos
+Dados;Retenção;Analytics, duração média e curvas elegíveis;Tempo médio, total e taxa de pulo em 3 s;Não prometer via Display;Retenção, conclusão, tempo médio e origens
+Dados;Comentários e moderação;Sim com escopos;Sim com escopos;Fora da Content Posting API;Sim, nas mídias próprias
+Dados;Tendências;Vídeos populares não são tendências de música;Áudios em alta, hashtags com restrições;Descoberta CML separada;Discovery para música, hashtags têm autorização própria
+Dados;MCP externo com publicação;Não oferecer sob termos padrão;Sem repasse livre, validar escopo;Não contornar controles do usuário;MCP oficial exige integração Organic para publicar
+Dados;Métrica universal ou treinamento irrestrito;Não assumir, restrições expressas;Separar clientes e finalidade;Não assumir licença;Sem autorização geral, usos agregados restritos

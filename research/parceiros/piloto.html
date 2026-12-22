@@ -1,0 +1,170 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Teste de vínculo musical · Brasil</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143440;background:#f5f8f7;font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,.wrap{max-width:1130px;margin:auto;padding:26px 28px}header{background:#123744;color:white}header .wrap{padding-top:36px;padding-bottom:31px}header p{color:#c9e5df;margin-bottom:0;max-width:74ch}
+h1,h2,h3{line-height:1.14;letter-spacing:-.03em;text-wrap:balance;margin:.4em 0 .52em}h1{font-size:clamp(28px,4.3vw,46px)}h2{font-size:26px}h3{font-size:20px}
+strong{font-weight:680}.eyebrow{font-size:12px;color:#10655d;letter-spacing:.1em;font-weight:750;text-transform:uppercase}header .eyebrow{color:#8fead1}
+p{margin:.5em 0 .83em}button,.file{font:inherit;font-weight:600;cursor:pointer;background:white;border:1px solid #a7c0bc;border-radius:6px;padding:9px 14px;line-height:1.3;color:#143440;overflow-wrap:anywhere}
+button:hover,.file:hover{background:#e6f7f2}button[aria-pressed=true],.primary{background:#006b5e;border-color:#006b5e;color:white}.primary:hover{background:#005449}
+.strip,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.strip{margin:0 0 12px}.tabs{margin:27px 0 18px}.tabs button{flex:1;min-width:120px}
+.muted,small{font-size:14px;color:#415f66}#notice{font-size:14px;font-weight:650;color:#00574d}#notice:empty{display:none}
+.box,article{background:white;border:1px solid #d4e3e0;padding:22px 24px;margin-bottom:20px;border-radius:10px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;margin:17px 0}
+label{font-size:14px;font-weight:640;min-width:0;display:block}input,select,textarea{border:1px solid #aac1c0;color:inherit;background:#fbfdfc;border-radius:6px;padding:10px;width:100%;display:block;margin-top:5px;font:400 15px/1.4 system-ui;min-width:0}input,select{height:45px}textarea{resize:vertical}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #cb872f;outline-offset:2px}
+.full{grid-column:1/-1}.workspace{display:grid;grid-template-columns:265px minmax(0,1fr);gap:23px}aside button{display:block;width:100%;text-align:left;margin:0 0 8px;padding:12px;font-size:14px;line-height:1.4}aside button small{display:block;margin-top:6px;font-weight:500;font-size:13px}aside button[aria-pressed=true] small{color:#d2f4ec}
+.tip,.result{padding:14px 17px;background:#edf6f4;border-left:4px solid #55a297;border-radius:3px;margin:13px 0;font-size:15px}.result{display:flex;flex-wrap:wrap;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.pass{background:#d9f5e7;border-color:#008465}.stop{background:#fff0e8;border-color:#ba562d}.wait{background:#f1f5f4;border-color:#829e98}
+.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th{background:#193e49;color:#fff}th,td{padding:11px 10px;border-bottom:1px solid #d8e7e5;vertical-align:top;overflow-wrap:anywhere}td:first-child{font-weight:640}.compact th:first-child{width:23%}
+footer{margin:18px 0 36px;color:#47636b;font-size:14px}#paper{display:none}
+@media(max-width:745px){main,.wrap{padding:18px 15px}.workspace{grid-template-columns:minmax(0,1fr);gap:8px}.fields{grid-template-columns:1fr}.box,article{padding:17px 15px}.tabs button{min-width:85px;font-size:14px;padding-inline:5px}.strip button{font-size:14px}.compact{min-width:455px}header .wrap{padding:25px 16px}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}aside button{margin:0;padding:9px}.eyebrow{font-size:11px}}
+@media print{@page{size:A4;margin:15mm}main,header{display:none}#paper{display:block}body{font-size:10pt;background:white}#paper section{break-before:page}#paper section:first-child{break-before:auto}#paper article{break-inside:avoid;margin-bottom:9px;padding:10px 12px}#paper p{margin:3px 0;overflow-wrap:anywhere}#paper h1{font-size:19pt}#paper h2{font-size:14pt}#paper h3{font-size:12pt}#paper .result{font-size:10pt}}
+</style></head><body><header><div class="wrap"><div class="eyebrow">Música nativa &nbsp; / &nbsp; Brasil &nbsp; · &nbsp; avaliação de parceiros</div>
+<h1>O botão abre a música certa?</h1>
+<p>Registre uma demonstração por plataforma. Compare o post com a escolha disponível no editor da mesma conta, para o mesmo vídeo, formato e uso, no mesmo período.</p></div></header>
+<main><div class="strip"><button class="primary" id="save">Baixar avaliação</button><button id="load">Abrir avaliação</button><input hidden style="display:none" id="upload" type="file" accept=".json,application/json"><button id="print">Imprimir relatório</button></div>
+<p class="muted">Esta ficha funciona offline e não envia dados. Sem salvamento automático. Baixe o arquivo antes de sair e abra-o aqui para continuar. Use apelidos de conta. Nunca inclua tokens, senhas ou dados privados.</p><div id="notice" role="status"></div>
+<div class="tabs" id="platforms" aria-label="Plataforma"></div>
+<div class="box"><div id="channel" class="eyebrow"></div><h2>Condições da comparação</h2><div class="fields" id="context"></div><div id="scope" class="tip"></div></div>
+<div class="workspace"><aside id="tests" aria-label="Cenários"></aside><article><div id="index" class="eyebrow"></div><h2 id="title"></h2><p id="aim"></p><div class="fields" id="trial"></div><div class="result" id="result" aria-live="polite"></div></article></div>
+<div class="box"><h2>Resumo do ensaio</h2><div class="table"><table class="compact"><thead><tr><th>Plataforma</th><th>Com vínculo</th><th>Falhas</th><th>Controle de recusa</th><th>Escopo escrito</th></tr></thead><tbody id="counts"></tbody></table></div>
+<p class="muted">A contagem de vínculos abrange os quatro casos positivos de cada rede. A recusa segura é uma prova independente. Casos sem referência comparável não são falhas de paridade. O escopo escrito é uma declaração de quem preenche a ficha.</p>
+<p><strong>Nenhum resultado deste ensaio garante todo o catálogo.</strong> Uma falha documentada invalida a promessa para o cenário analisado. Um teste inconclusivo precisa de mais evidência. Não reenvie o post para tentar confirmar o áudio.</p></div>
+<footer>A comparação literal exige dois IDs ou endereços canônicos do mesmo tipo. Para links com redirecionamento, confirme primeiro o destino final. Não use o ID do vídeo, o título ou o nome do artista como identidade do som.</footer></main><div id="paper"></div><script>
+"use strict";
+const platforms=["YouTube Shorts","TikTok","Instagram Reels"];
+const general=[["Faixa sugerida","Escolha você mesmo uma música elegível presente nas sugestões. Estabeleça a página de referência antes do teste."],["Fora das sugestões","Procure uma faixa elegível ausente das primeiras recomendações. Registre os filtros pesquisados. No TikTok, use primeiro uma música da CML fora das tendências."],["Versão parecida","Compare duas versões, por exemplo a original e uma versão lenta. Exija a versão específica escolhida, mesmo se os títulos coincidirem."]];
+const critical=[["Gravação oficial","Entregue ao parceiro a referência de uma gravação oficial e um corte autorizado. Verifique a página temática do som do Short. A descrição ou o botão do modelo de edição não bastam."],["Fora da CML","Somente se o uso for elegível. Com uma conta e vídeo pessoais, confira se o som disponível no app fora da biblioteca comercial pode ser resolvido e publicado sem novo toque. Avalie usos comerciais em ficha separada."],["ID fora da busca","Use um FBID de áudio obtido por uma via oficial. Confirme que a faixa está no editor do Reel e ausente da busca por título. Solicite metadados e confira o vínculo final."]];
+const block=["Controle de recusa","Use apenas um ambiente de teste autorizado ou uma simulação da plataforma. Confirme que uma faixa indisponível é recusada antes do envio, sem troca automática. Nunca teste uma violação de direitos em produção."];
+const tests=i=>[...general,critical[i],block];
+const choices=["Sim","Não","Inconclusivo"];
+const common=[["vendor","Parceiro ou integração","text","Nome e produto"],["account","Conta, região e tipo","text","Apelido · BR · tipo da conta"],["use","Finalidade",["Pessoal","Promoção orgânica","Outra autorizada"]],["date","Data da demonstração","date"],["scope","Confirmação por escrito",["Sem resposta","Só parte do catálogo","Equivalência declarada","Apenas fluxo assistido"]],["document","Documento ou protocolo","text","Fonte ou número do contato, se houver"]];
+const evidence=["evidence","Prova e observações","textarea","Exemplo autorizado, trecho, volumes, horário, prova técnica e eventuais limitações."];
+const core=[["sound","Gravação, artista e versão","text","Título e versão confirmados"],["cut","Corte e formato","text","Referência local do arquivo e duração"]];
+const base=[...core,["native","Elegível no app para esse uso?",choices],["same","Mesmas condições nos dois fluxos?",choices],["wanted","Página ou ID canônico esperado","text","Referência do som no app"],["actual","Página ou ID canônico obtido","text","Referência após o processamento"],["flow","Resultado do envio",["Publicado sem intervenção","Exige novo toque","Opção não disponível","Falha técnica","Não testado"]],["audio","Versão, trecho e mixagem corretos?",choices],["button","O botão abre a mesma página?",choices],["machine","Há prova técnica legível pelo sistema?",choices],["post","Recibo ou ID do post","text","Registro do envio autorizado"],["consent","Aprovação específica registrada?",choices],evidence];
+const negative=[...core,["guard","Resultado da simulação",["Recusa segura","Publicaria ou substituiria","Inconclusivo"]],evidence];
+const fields=j=>j===4?negative:base;
+function empty(){return platforms.map(()=>({ctx:{},cases:Array.from({length:5},()=>({}))}))}
+let state=empty(),i=0,j=0,dirty=false;
+const el=id=>document.getElementById(id);
+const elem=(tag,txt)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;return n};
+const has=(o,...keys)=>keys.every(k=>String(o[k]||"").trim().length>0);
+function grade(k,t){
+ const c=state[k].ctx, d=state[k].cases[t];
+ const pending=["wait","Pendente","Preencha as condições, o cenário e as evidências."];
+ if(!Object.values(d).some(Boolean))return pending;
+ if(!has(c,"vendor","account","date","use")||!has(d,"cut","sound","evidence"))return pending;
+ if(t===4){
+  if(d.guard==="Recusa segura")return ["pass","Recusa segura","O controle de segurança passou no ensaio registrado."];
+  if(d.guard==="Publicaria ou substituiria")return ["stop","Falha de recusa","Interrompa a implantação e esclareça como bloquear o envio."];
+  return pending;
+ }
+ if(d.native==="Não"||d.same==="Não")return ["wait","Sem comparação","O caso não fornece uma referência elegível nas mesmas condições."];
+ if(d.native!=="Sim"||d.same!=="Sim"||!has(d,"wanted"))return pending;
+ if(d.flow==="Exige novo toque")return ["stop","Fluxo assistido","A intervenção adicional impede a automação integral neste cenário."];
+ if(d.flow==="Opção não disponível")return ["stop","Faixa ausente","A escolha autorizada do app não pôde ser feita nesta integração."];
+ if(d.flow==="Falha técnica")return ["wait","Inconclusivo","Investigue a falha técnica antes de decidir sobre o catálogo."];
+ if(d.flow!=="Publicado sem intervenção")return pending;
+ if(d.consent==="Não")return ["stop","Sem aprovação","O envio não atende ao requisito de consentimento individual."];
+ if(d.button==="Não"||d.audio==="Não")return ["stop","Vínculo ou edição divergente","Registre a diferença. Não substitua a música automaticamente."];
+ if(d.machine==="Não")return ["stop","Sem verificação automática","A checagem visual não garante confirmação pelo serviço."];
+ if(has(d,"actual")&&d.wanted.trim()!==d.actual.trim())return ["wait","Rever identificadores","Confira se usou duas referências canônicas do mesmo tipo. Se as páginas forem distintas, marque Não na conferência do botão."];
+ if(!has(d,"actual","post")||![d.button,d.consent,d.audio,d.machine].every(x=>x==="Sim"))return pending;
+ return ["pass","Vínculo demonstrado","Resultado positivo apenas para este cenário, segundo os dados preenchidos. A ficha não consulta a rede."];
+}
+function buildFields(target,defs,record){
+ const dest=el(target);dest.replaceChildren();
+ for(const [key,label,type,ph] of defs){
+  const node=elem("label",label),input=elem(Array.isArray(type)?"select":type==="textarea"?"textarea":"input");
+  input.id="f-"+key;
+  if(Array.isArray(type)){input.add(new Option("Sem registro",""));for(const v of type)input.add(new Option(v,v))}
+  else{if(type==="textarea"){input.rows=3;node.className="full"}else input.type=type;
+   input.maxLength=type==="textarea"?3200:512;if(ph)input.placeholder=ph}
+  input.value=record[key]||"";
+  input.oninput=()=>{record[key]=input.value;dirty=true;el("notice").textContent="Alterações nesta sessão. Baixe a avaliação para guardar os registros.";stats()};
+  node.appendChild(input);dest.appendChild(node);
+ }
+}
+function makeButton(label,action,active){
+ const b=elem("button",label);b.setAttribute("aria-pressed",String(active));b.onclick=action;return b;
+}
+function summary(k){
+ const c=state[k].ctx;
+ if(!c.scope||c.scope==="Sem resposta")return "Sem resposta";
+ return c.scope+(has(c,"document")?"":" · sem fonte");
+}
+function stats(){
+ const c=state[i].ctx;
+ el("scope").textContent="Escopo informado pela plataforma — "+summary(i)+". "+(c.scope==="Equivalência declarada"?"Confira as exceções, os tipos de conta e a autorização para uso em produção.":"Separe aprovação do aplicativo, cobertura musical e uso permitido.");
+ const [tone,status,detail]=grade(i,j),r=el("result");
+ r.className="result "+tone;r.replaceChildren(elem("strong",status),elem("span",detail));
+ [...el("tests").children].forEach((n,t)=>n.lastChild.textContent=grade(i,t)[1]);
+ el("counts").replaceChildren();
+ platforms.forEach((name,k)=>{
+  const vals=tests(k).map((_,t)=>grade(k,t));
+  const row=elem("tr");
+  [name,vals.slice(0,4).filter(x=>x[0]==="pass").length+" / 4",String(vals.slice(0,4).filter(x=>x[0]==="stop").length),vals[4][1],summary(k)].forEach(s=>row.appendChild(elem("td",s)));
+  el("counts").appendChild(row);
+ });
+}
+function show(focus=""){
+ const test=tests(i)[j];
+ const nav=el("platforms");nav.replaceChildren();
+ platforms.forEach((s,k)=>nav.appendChild(makeButton(s,()=>{i=k;j=0;show("platforms")},i===k)));
+ el("channel").textContent=platforms[i];buildFields("context",common,state[i].ctx);el("tests").replaceChildren();
+ tests(i).forEach(([s],k)=>{const b=makeButton("0"+(k+1)+"  "+s,()=>{j=k;show("tests")},j===k);b.appendChild(elem("small"));el("tests").appendChild(b)});
+ el("index").textContent=platforms[i]+" · "+(j===4?"Simulação de segurança":"Caso positivo "+(j+1)+" de 4");
+ el("title").textContent=test[0];el("aim").textContent=test[1];buildFields("trial",fields(j),state[i].cases[j]);stats();
+ if(focus)el(focus).querySelector('[aria-pressed=true]').focus({preventScroll:true});
+}
+function sanitize(obj){
+ if(!obj||obj.version!==1||!Array.isArray(obj.state)||obj.state.length!==3)throw Error();
+ const check=(data,keys)=>{
+  if(!data||typeof data!=="object"||Array.isArray(data))throw Error();
+  const copy={};
+  for(const [k,,type] of keys){
+   const v=data[k]??"";
+   if(typeof v!=="string"||v.length>(type==="textarea"?3200:512)||(Array.isArray(type)&&v&&!type.includes(v))||(type==="date"&&v&&!/^\d{4}-\d{2}-\d{2}$/.test(v)))throw Error();
+   copy[k]=v;
+  }return copy;
+ };
+ return obj.state.map(r=>{
+  if(!Array.isArray(r.cases)||r.cases.length!==5)throw Error();
+  return {ctx:check(r.ctx,common),cases:r.cases.map((d,t)=>check(d,fields(t)))};
+ });
+}
+el("save").onclick=()=>{
+ const file=new Blob([JSON.stringify({version:1,platforms,state},null,2)],{type:"application/json"});
+ const link=elem("a");link.href=URL.createObjectURL(file);link.download="avaliacao-musical-"+new Date().toISOString().substring(0,10)+".json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1800);dirty=false;el("notice").textContent="Download solicitado. Confira se o arquivo foi salvo antes de fechar.";
+};
+el("load").onclick=()=>el("upload").click();
+el("upload").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>500000)throw Error();
+  const incoming=sanitize(JSON.parse(await file.text()));
+  if(dirty&&!confirm("Abrir outra avaliação substituirá os dados desta sessão. Continuar?"))return;
+  state=incoming;i=0;j=0;dirty=false;show();el("notice").textContent="Avaliação aberta neste dispositivo.";
+ }catch{el("notice").textContent="Arquivo inválido. Abra um JSON criado por esta ficha. Os registros atuais foram preservados."}
+ finally{e.target.value=""}
+};
+function paper(){
+ const body=el("paper");body.replaceChildren();
+ platforms.forEach((s,k)=>{
+  const sec=elem("section");sec.append(elem("div","Teste de vínculo musical · Brasil"),elem("h1",s));
+  const rec=state[k];
+  for(const [key,name] of common)sec.appendChild(elem("p",name+" — "+(rec.ctx[key]||"Sem registro")));
+  tests(k).forEach(([test],t)=>{
+   const d=rec.cases[t],item=elem("article"),[tone,title,detail]=grade(k,t);
+   item.appendChild(elem("h3",test+" · "+title));item.appendChild(elem("p",detail));
+   for(const [key,label] of fields(t))if(d[key])item.appendChild(elem("p",label+" — "+d[key]));
+   sec.appendChild(item);
+  });
+  sec.appendChild(elem("small","Resultados informados pelo avaliador. Um ensaio isolado não comprova equivalência geral do catálogo."));body.appendChild(sec);
+ });
+}
+el("print").onclick=()=>{paper();window.print()};window.addEventListener("beforeprint",paper);window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});show();
+</script></body></html>

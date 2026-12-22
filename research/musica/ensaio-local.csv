@@ -1,0 +1,12 @@
+corte,título,início histórico em ms,erro do inteiro mais próximo em ms,consulta simulada alcançada,resultado histórico,controle com nova entrada inteira sintética
+020837-thor-15s,PASSO BEM SOLTO,"923,2000","-0,2000",não,parou na precisão,encontrou candidato fictício
+020145-borda,Montagem Mysterious Game,"24003,3000","-0,3000",não,parou na precisão,encontrou candidato fictício
+023011-gladiator-15s,Montagem Conquest (Slowed),"972,2000","-0,2000",não,parou na precisão,encontrou candidato fictício
+021408-feast,ECLIPSER (Super Slowed),"15283,2000","-0,2000",não,parou na precisão,encontrou candidato fictício
+030534-feast,ECLIPSER (Super Slowed),"15283,2000","-0,2000",não,parou na precisão,encontrou candidato fictício
+023752-monge-15s,TOMA! (SLOWED),"4190,4000","-0,4000",não,parou na precisão,encontrou candidato fictício
+024454-vertice-15s,Montagem Aura (Super Slowed),"34942,9000","0,1000",não,parou na precisão,encontrou candidato fictício
+013915-efeitos,MONTAGEM COMA,"11025,3000","-0,3000",não,parou na precisão,encontrou candidato fictício
+030958-eco-15s,MONTAGEM DAUNTLESS (Slowed),"15304,3000","-0,3000",não,parou na precisão,encontrou candidato fictício
+025232-canguru-15s,LEGENDS,"23250,2000","-0,2000",não,parou na precisão,encontrou candidato fictício
+025942-sopa,SAHARA,"2422,0000","0,0000",sim,encontrou candidato fictício,encontrou candidato fictício

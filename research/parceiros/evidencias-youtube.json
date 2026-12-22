@@ -1,0 +1,415 @@
+{
+  "ytdev": {
+    "title": "YouTube  |  Google for Developers",
+    "final": "https://developers.google.com/youtube",
+    "hash": "f0c6377afcde22772142c079eaed5707b0c2b1daa807271a4386c8082d272376",
+    "updated": [
+      "Last updated 2026-12-18 UTC"
+    ],
+    "accessed": "2026-12-21T06:01:43.198509+00:00"
+  },
+  "support": {
+    "title": "YouTube Data API  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/data",
+    "hash": "0b407d18273705442fb9e98b0dc60ce1a78ad97b4b1e574a142e993d379d6249",
+    "updated": [
+      "Last updated 2026-12-09 UTC"
+    ],
+    "accessed": "2026-12-21T06:01:43.768745+00:00",
+    "Request a feature": "https://issuetracker.google.com/issues/new?component=186600&template=874803"
+  },
+  "issue-root": {
+    "title": "Google Issue Tracker  |  Google for Developers",
+    "final": "https://developers.google.com/issue-tracker",
+    "hash": "671e06e4d5eff75c96330ecec11bddc6faea1b5f99a8667b53ccfa95c73ac26d",
+    "updated": [
+      "Last updated 2025-08-01 UTC"
+    ],
+    "accessed": "2026-12-21T06:04:07.627135+00:00"
+  },
+  "issue-how": {
+    "title": "Create an Issue  |  Google Issue Tracker  |  Google for Developers",
+    "final": "https://developers.google.com/issue-tracker/guides/create-issue-ui",
+    "hash": "475c5a71f1a4ff84c3758d2b97eaa053682dee21a5e31bee3faae96cfb32bbd2",
+    "updated": [
+      "Last updated 2025-09-08 UTC"
+    ],
+    "accessed": "2026-12-21T06:05:05.204409+00:00",
+    "trechos": [
+      "Creating an issue in Google Issue Tracker requires being signed in to a Google Account and having the necessary permissions for the component.",
+      "To create an issue, you must be signed in to a Google Account. You also must"
+    ]
+  },
+  "issue-access": {
+    "title": "Access Issue Tracker  |  Google Issue Tracker  |  Google for Developers",
+    "final": "https://developers.google.com/issue-tracker/guides/access-ui",
+    "hash": "385d3b4f5e38a3a3bb9d77677cc63189e18708b12313f24322546d3b55ff0748",
+    "updated": [
+      "Last updated 2025-03-21 UTC"
+    ],
+    "accessed": "2026-12-21T06:04:43.675323+00:00",
+    "trechos": [
+      "have been specifically onboarded for work with Google."
+    ]
+  },
+  "issue-partners": {
+    "title": "Partner Access  |  Google Issue Tracker  |  Google for Developers",
+    "final": "https://developers.google.com/issue-tracker/guides/partner-access",
+    "hash": "42a1add1dd747bd31833fad0b46778a5e90b68d5ba98c6935a7a2eb26f6f024c",
+    "updated": [
+      "Last updated 2025-02-20 UTC"
+    ],
+    "accessed": "2026-12-21T06:04:43.674604+00:00"
+  },
+  "ytissue": {
+    "title": "Google Issue Tracker",
+    "final": "https://issuetracker.google.com/issues?q=componentid:186600",
+    "hash": "42a113aaff92b352209bef5b909652f422e6ef63791f44c591c09e05b79fd678",
+    "updated": [],
+    "accessed": "2026-12-21T06:02:15.458637+00:00"
+  },
+  "ypp": {
+    "title": "YouTube Partner Program overview & eligibility - Computer - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/72851?hl=en",
+    "hash": "0d49e9afcad050e3b2ebb85bd9e3a61f234df5f3c8ea7557d8d23cb952d459a8",
+    "updated": [],
+    "accessed": "2026-12-21T06:03:27.482396+00:00"
+  },
+  "yppmanagerpt": {
+    "title": "Visão geral do Programa de Gerência de Parcerias do YouTube - Ajuda do YouTube",
+    "final": "https://support.google.com/youtube/answer/6361049?hl=pt-BR",
+    "hash": "2493423462f808b9b080dcf82f770090aa3f86938d015dbe48ee57922ac22408",
+    "updated": [],
+    "accessed": "2026-12-21T06:04:45.070420+00:00",
+    "trechos": [
+      "Acesso antecipado a novos programas e ofertas para criadores de conteúdo: seja uma das primeiras pessoas a saber sobre as novidades, como novos recursos do YouTube e programas para criadores de conteúdo. Além disso, você pode participar de programas de testes-piloto.",
+      "No momento, só é possível participar do programa com convite.",
+      "Brasil"
+    ]
+  },
+  "helpchannel": {
+    "title": "Get help as a YouTube Creator - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/6249136?hl=en",
+    "hash": "6db73559b937615063d78bcab3649409173519edaf1c9b7d933b2c82463321f6",
+    "updated": [],
+    "accessed": "2026-12-21T06:01:44.254116+00:00"
+  },
+  "creatorpart": {
+    "title": "Get started with YouTube Creator Partnerships - United States - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/9385307?hl=en",
+    "hash": "a0eabcceb07df043edf75e9b27a14723c5e16b18ff7a34e198cd315edec886e9",
+    "updated": [],
+    "accessed": "2026-12-21T06:04:07.929613+00:00"
+  },
+  "youtube-partner-directory": {
+    "title": "YouTube Services Directory",
+    "final": "https://servicesdirectory.withyoutube.com/",
+    "hash": "3b86fb16b3ecdc9a4b3ae3e01ddf7715501e6c3597a999524abfa0660791fd95",
+    "updated": [],
+    "accessed": "2026-12-21T06:02:14.956967+00:00",
+    "trechos": [
+      "Have physical presence and local language support for every country / region the service operates in",
+      "If you are interested in the full criteria, please contact your partner manager"
+    ]
+  },
+  "ads-partners": {
+    "title": "How to become a Google Partner or Premier Partner - Google Ads Help",
+    "final": "https://support.google.com/google-ads/answer/9702452?hl=en",
+    "hash": "dd2b390fd344dd67e4abcdcf86b28f0c21763a5aa1e25401d12c9ec446ddad2e",
+    "updated": [],
+    "accessed": "2026-12-21T06:04:44.601937+00:00"
+  },
+  "dev-mentors": {
+    "title": "Google Developer Experts - Google for Developers",
+    "final": "https://developers.google.com/community/experts",
+    "hash": "04cba3b73915e86c2704ffb1ea1422fb6a695804d0d466b019e0b0d6dee96b60",
+    "updated": [],
+    "accessed": "2026-12-21T06:04:44.649536+00:00"
+  },
+  "accelerator": {
+    "title": "Google for Startups Accelerator: Brazil",
+    "final": "https://startup.google.com/programs/accelerator/brazil/",
+    "hash": "8c33d4ac0254242263de533198d9bb94449eaf7fd9dfb331c6baa7445e09cbf6",
+    "updated": [],
+    "accessed": "2026-12-21T06:03:27.324400+00:00",
+    "trechos": [
+      "Applications are now closed",
+      "Dedicated mentoring from Google teams."
+    ]
+  },
+  "posts": {
+    "title": "REST Resource: posts  |  YouTube Data API  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/data/reference/rest/v3/posts",
+    "hash": "12077ee0c1f1d784fe0ffa5ffc1f9ed865fe0828a0a06e3f6fc43e10de4c258d",
+    "updated": [
+      "Last updated 2026-12-11 UTC"
+    ],
+    "accessed": "2026-12-21T06:04:08.281124+00:00",
+    "trechos": [
+      "The posts resource and its methods are in a pilot phase with access limited to select launch partners (approved Google Cloud projects). Broader public API access is planned for General Availability in 2027."
+    ]
+  },
+  "cid": {
+    "title": "What is the YouTube Content ID API?  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/partner",
+    "hash": "0e474f0422af6cc200133d4bb8b72d5e55af6e1a1b0384a9d121143efe9858e7",
+    "updated": [
+      "Last updated 2026-11-12 UTC"
+    ],
+    "accessed": "2026-12-21T06:04:08.721702+00:00",
+    "trechos": [
+      "The YouTube Content ID API is intended for use by YouTube content partners and is not accessible to all developers or to all YouTube users. Access requires a YouTube Content Manager account, and the API appears in the Google Cloud console only when you sign in with a Google Account that is an active Content Manager user (allow 1 to 2 days after accepting an invitation for access to sync). If you still don't see the Y"
+    ]
+  },
+  "ytpolicytoken": {
+    "title": "Additional policies for derived metrics and data storage  |  YouTube  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/terms/derived-metrics-policy",
+    "hash": "4e76569f3482379f82ab51f747008321536995cb12f05be52b3f3e1be0b71789",
+    "updated": [
+      "Last updated 2026-09-14 UTC"
+    ],
+    "accessed": "2026-12-21T06:03:28.778439+00:00"
+  },
+  "policies": {
+    "title": "YouTube API Services - Developer Policies  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/terms/developer-policies",
+    "hash": "84c6f3f31bce519fa114d756f1cfc79e698b28e2a7c8e8f0b7a1bbbc67099edd",
+    "updated": [
+      "Last updated 2026-11-06 UTC"
+    ],
+    "accessed": "2026-12-21T03:52:08.913090+00:00",
+    "trechos": [
+      "You must not use undocumented APIs without express permission. You must access data from YouTube API services only according to the means stipulated in the authorized documentation of that YouTube API service.",
+      "actions without the user's prior specific and express consent;",
+      "separate, isolate, or modify the audio or video components of any YouTube",
+      "offer an API service that allows users to access any data or functionality"
+    ]
+  },
+  "terms": {
+    "title": "YouTube API Services Terms of Service  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/terms/api-services-terms-of-service",
+    "hash": "d073ed7a7c8db6d521349281d369a6115d84bd2e677db1138b472f8e01fb2221",
+    "updated": [
+      "Last updated 2026-11-06 UTC"
+    ],
+    "accessed": "2026-12-21T03:52:09.231338+00:00",
+    "trechos": [
+      "25.5 Requesting Agreement Modifications. You may grant approvals, permissions and consents to YouTube by email, but any modifications requested by you to the Agreement must be made in writing (not including email) and signed by both YouTube and your authorized representative who has the authority to bind you (and only if YouTube agrees to such modification).",
+      "25.8 Relationship of the Parties. You are not YouTube’s legal partner or agent; the parties are independent contractors.",
+      "25.10 YouTube Approvals. YouTube may deny or grant any consents, approvals, or permissions that are expressly contemplated under the Agreement or otherwise requested by you at our discretion."
+    ]
+  },
+  "history": {
+    "title": "Revision History  |  YouTube Data API  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/data/revision_history",
+    "hash": "a1d0f667bc28f2d327be4eae101693f46eb4a79461ad912e53522199acb2ec44",
+    "updated": [
+      "Last updated 2026-12-15 UTC"
+    ],
+    "accessed": "2026-12-21T03:52:08.192340+00:00"
+  },
+  "audit": {
+    "title": "Quota and Compliance Audits  |  YouTube Data API  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/data/guides/quota_and_compliance_audits",
+    "hash": "2ce2429b4cf7793a862c1a6298c37987ab2e478c4f6719e88bfcc91cc5cd5891",
+    "updated": [
+      "Last updated 2026-11-23 UTC"
+    ],
+    "accessed": "2026-12-21T03:52:07.936054+00:00"
+  },
+  "yt-audit-form": {
+    "title": "",
+    "final": "https://support.google.com/youtube/contact/yt_api_form?hl=en",
+    "hash": "425fac93b583309c17c15db1d1fbadd9f82cdc701a6baec65e75559e6dd5d1f7",
+    "updated": [],
+    "accessed": "2026-12-21T03:52:57.725171+00:00",
+    "trechos": [
+      "Complete a compliance audit to request for additional quota",
+      "Complete a compliance audit to keep current quota (requested to complete re-audit)",
+      "Startup (fewer than 10 employees)",
+      "Primary Business Contact",
+      "Do you currently have a designated Google Partner Manager or YouTube Partner Manager? *",
+      "Yes, I have a YouTube Partner Manager",
+      "Select oneGoogle Developer DocumentationRecommended by Google Partner or RepresentativeOnline Search (Google, Stack Overflow, etc.)Developer Community or ForumConference or Developer EventReferral from Another DeveloperYouTube Creator ResourcesAcademic or Research PublicationOther (please specify)",
+      "Tools for Creators",
+      "Tools for Creators",
+      "Tools for Creators",
+      "Tools for Creators",
+      "Tools for Creators",
+      "Tools for Creators",
+      "Tools for Creators"
+    ]
+  },
+  "videos": {
+    "title": "REST Resource: videos  |  YouTube Data API  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/data/reference/rest/v3/videos",
+    "hash": "bbf965cf2c37f783d1e7270f8fb59d1437e0dec62fb49672e2ec4debc5a14e9e",
+    "updated": [
+      "Last updated 2026-12-03 UTC"
+    ],
+    "accessed": "2026-12-21T03:52:07.825641+00:00"
+  },
+  "insert": {
+    "title": "Method: videos.insert  |  YouTube Data API  |  Google for Developers",
+    "final": "https://developers.google.com/youtube/data/reference/rest/v3/videos/insert",
+    "hash": "511a5c253a80cae64f3eff01731e0a84c8bad0293e2f31f490c62340e54ddde5",
+    "updated": [
+      "Last updated 2026-12-03 UTC"
+    ],
+    "accessed": "2026-12-21T03:52:08.470128+00:00"
+  },
+  "audio-assist": {
+    "title": "Enhance your Shorts - Android phone & tablet - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/16215842?hl=en",
+    "hash": "5bf0d2f73b972d0a30e5f36113f7e8470f63e73fd709adc9552b7fdb5530d98c",
+    "updated": [],
+    "accessed": "2026-12-21T04:17:24.388325+00:00",
+    "trechos": [
+      "Accompany your Shorts with a song or other audio clip. The music and sounds found in our library are free of charge to use, but only for personal, non-commercial use, unless you have the appropriate licenses."
+    ]
+  },
+  "shorts-music-remix": {
+    "title": "Create YouTube Shorts with remixed content - Android phone & tablet - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/10623810?hl=en",
+    "hash": "729bdc0b1e03ead748aae569cea87602ad6de2e51f959528b45b73d93253f626",
+    "updated": [],
+    "accessed": "2026-12-21T03:52:56.572537+00:00"
+  },
+  "owner-shorts": {
+    "title": "Manage Shorts as a rights holder - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/13053317?hl=en",
+    "hash": "3ed7dafe80dc4c6c37f949826daa1eaed8c91d3c616cda0e652bb7a0425ba0e2",
+    "updated": [],
+    "accessed": "2026-12-21T04:17:24.583017+00:00",
+    "trechos": [
+      "If a creator adds a song to their Short without using the Shorts creation tools, then these usages are eligible for standard copyright claims.",
+      "Click the filter bar Origin In-product (Shorts) APPLY."
+    ]
+  },
+  "yt-first-party-en": {
+    "title": "Best practices for music partners on first-party Shorts claiming - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/16904461?hl=en",
+    "hash": "2cb85bd34dc906b6ea5e14e71f9cb426c504dd4d4a1f0975ecb377d04d8881b8",
+    "updated": [],
+    "accessed": "2026-12-21T04:20:15.439557+00:00",
+    "trechos": [
+      "Note: This article applies only to music partners who have a Shorts agreement with YouTube."
+    ]
+  },
+  "yt-edit-sound-canonical": {
+    "title": "Add & edit audio - Android phone & tablet - YouTube Help",
+    "final": "https://support.google.com/youtube/answer/13521394",
+    "hash": "2c8a165674cbfeb65ad1b94391eec5b1dabd7c17b3958eeab72e3acbdd1f988a",
+    "updated": [],
+    "accessed": "2026-12-21T04:18:56.480306+00:00",
+    "trechos": [
+      "After you’ve created a project, enhance your videos using YouTube Create’s editing tools. Give your videos a soundtrack with music from the YouTube Shorts Audio Library, our royalty-free music options, or add narration with voiceovers and sound effects.",
+      "With YouTube Create, you can add licensed popular music from the Shorts Audio Library or royalty-free music to your videos to enhance your work.",
+      "Note: Music from the Shorts Audio Library will automatically be removed if you export a video that is longer than 15 seconds. Upload directly to YouTube to use longer clips of licensed music up to 60 seconds. Some licensed tracks cannot be split, duplicated, or combined with other personal or AI-generated music in the same project."
+    ]
+  },
+  "discovery": {
+    "url": "https://youtube.googleapis.com/$discovery/rest?version=v3",
+    "revision": "20261218",
+    "sha256": "fc6042e3438d8c593d90d39841338d434f83a085d0522361dd84b891d1736107",
+    "recursos": [
+      "abuseReports",
+      "activities",
+      "captions",
+      "channelBanners",
+      "channelSections",
+      "channels",
+      "commentThreads",
+      "comments",
+      "i18nLanguages",
+      "i18nRegions",
+      "liveBroadcasts",
+      "liveChatBans",
+      "liveChatMessages",
+      "liveChatModerators",
+      "liveStreams",
+      "members",
+      "membershipsLevels",
+      "playlistImages",
+      "playlistItems",
+      "playlists",
+      "search",
+      "subscriptions",
+      "superChatEvents",
+      "tests",
+      "thirdPartyLinks",
+      "thumbnails",
+      "videoAbuseReportReasons",
+      "videoCategories",
+      "videoTrainability",
+      "videos",
+      "watermarks",
+      "youtube"
+    ],
+    "parametros": {
+      "insert": [
+        "autoLevels",
+        "notifySubscribers",
+        "onBehalfOfContentOwner",
+        "onBehalfOfContentOwnerChannel",
+        "part",
+        "stabilize"
+      ],
+      "update": [
+        "onBehalfOfContentOwner",
+        "part"
+      ],
+      "list": [
+        "chart",
+        "hl",
+        "id",
+        "locale",
+        "maxHeight",
+        "maxResults",
+        "maxWidth",
+        "myRating",
+        "onBehalfOfContentOwner",
+        "pageToken",
+        "part",
+        "regionCode",
+        "videoCategoryId"
+      ]
+    },
+    "campos_video": [
+      "ageGating",
+      "brandPartner",
+      "contentDetails",
+      "etag",
+      "fileDetails",
+      "id",
+      "kind",
+      "liveStreamingDetails",
+      "localizations",
+      "monetizationDetails",
+      "paidProductPlacementDetails",
+      "player",
+      "processingDetails",
+      "projectDetails",
+      "recordingDetails",
+      "snippet",
+      "statistics",
+      "status",
+      "suggestions",
+      "topicDetails"
+    ],
+    "campos_de_interesse": [
+      "ThumbnailDetails.shortsAspectRatio",
+      "VideoFileDetails.audioStreams",
+      "VideoSnippet.defaultAudioLanguage"
+    ],
+    "esquemas_de_interesse": [
+      "VideoFileDetailsAudioStream"
+    ],
+    "campos_stream_audio": [
+      "bitrateBps",
+      "channelCount",
+      "codec",
+      "vendor"
+    ]
+  }
+}

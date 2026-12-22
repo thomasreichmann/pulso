@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mapa musical · MCPVP</title>
+<style>
+:root{--ink:#132e39;--teal:#006852;--line:#cfdfdf;--light:#eff7f5;--dim:#415b64}
+*{box-sizing:border-box}body{font:16px/1.5 'OpenAI Sans',system-ui,sans-serif;color:var(--ink);background:#f1f4f3;margin:0}
+main{margin:0 auto;max-width:1120px;padding:24px 28px 65px}
+header,nav,.row,.caption{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--dim);font-weight:700;padding:8px 0 20px}
+header b{color:var(--teal);border-left:6px solid #00a889;padding-left:12px}
+.hero{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(19px,3.6vw,36px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,5vw,48px);letter-spacing:-.04em;line-height:1.07}h2{font-size:24px;letter-spacing:-.035em;line-height:1.2}
+h3{font-size:18px;margin-bottom:5px}.hero p{color:#d7e6e7;max-width:750px;font-size:16px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.stats>div{padding:14px 0 0;border-top:1px solid #48606a}
+.stats span,.stats b{display:block}.stats span{color:#d8e8eb;font-size:13px;letter-spacing:.012em}.stats b{font-size:24px;color:#85ead3}
+nav{margin:24px 0 14px}button,.button{border:1px solid #b7c8c8;background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;border-radius:9px;padding:10px 15px;cursor:pointer}
+button:hover,.button:hover{border-color:var(--teal);color:var(--teal)}button[aria-pressed=true],.button{background:var(--teal);border-color:var(--teal);color:white}.button:hover{background:#00483d;color:white}
+:focus-visible{outline:3px solid #ce7a00;outline-offset:3px}
+nav>div,.in{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+input[type=search]{font:inherit;font-size:15px;border:1px solid #b1c7c6;background:#fff;border-radius:8px;min-width:0;padding:9px 11px;width:254px;max-width:100%}
+a{color:#00624e;font-weight:600;text-underline-offset:3px}
+section>p,.intro,footer{color:var(--dim);font-size:14px}.intro{margin-bottom:15px}
+details,.guide,.file{background:#fff;border:1px solid #dbe4e2;border-radius:13px;overflow:hidden;margin-bottom:9px}
+.file{margin:15px 0 0;padding:15px 19px;gap:8px}
+.file p{font-size:14px;color:var(--dim);margin:0}.file span{font-size:13px;font-weight:650;color:#566e72}
+summary{display:grid;grid-template-columns:1.35fr .8fr 1fr 20px;gap:18px;align-items:center;cursor:pointer;padding:15px 19px;list-style:none}
+summary::-webkit-details-marker{display:none}summary:hover{background:#f8fbfa}
+summary:after{content:'+';font-size:22px;text-align:right;color:var(--teal)}details[open] summary:after{content:'−'}
+summary span{min-width:0;overflow-wrap:anywhere}summary b{font-size:16px}
+small{display:block;color:var(--dim);font-size:13px;line-height:1.38;margin-top:3px}
+.badge{background:#eef2f1;color:var(--dim);align-self:center;justify-self:start;border-radius:6px;font-weight:600;font-size:13px;padding:5px 10px}
+.yes{color:var(--teal);background:#d9f7eb}.warn{color:#744500;background:#fff2d8}.history{color:#623f81;background:#eee8fa}
+.more{border-top:1px solid var(--line);padding:16px 19px 19px;color:var(--dim);font-size:14px}
+.more>p+p,.guide p+p{margin-top:9px}.more p:first-child{color:var(--ink)}.more strong{color:var(--ink)}
+.cuts{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #e2ecec;padding-top:10px;margin-top:12px;justify-content:flex-start}.cuts b{display:block;color:#072e39}
+.hits{margin-top:12px;background:#eef7f3;border-radius:7px;padding:10px;overflow-wrap:anywhere}
+.hits div+div{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}
+.guide{padding:22px}.guide h3{margin-top:18px}.guide p,.guide li{font-size:15px;color:var(--dim)}
+.guide li+li{margin-top:8px}.guide ol{padding-left:1.22em}
+pre,code{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{padding:14px 17px;border-radius:7px;background:#ecf3f1}
+footer{margin-top:20px;padding-top:16px;border-top:1px solid #becfce}footer a{margin-right:10px}
+[hidden]{display:none!important}
+@media(max-width:700px){
+ main{padding:12px 12px 40px}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:20px}header{gap:4px;padding:4px 4px 13px;font-size:10px}
+ summary{grid-template-columns:1fr auto 16px;padding:14px;gap:10px}summary span:first-child{grid-column:1/3}summary:after{grid-column:3;grid-row:1}summary .badge{grid-column:2/4;font-size:12px}
+ input[type=search]{width:100%}nav{gap:10px}button,.button{font-size:13px;padding:10px 12px}
+ .file,.guide,.more{padding:13px}.stats span{font-size:12px}.hero p{font-size:15px}pre{padding:11px}.cuts{gap:10px 15px}
+}
+@media print{main{padding:0}.hero{background:#fff;color:#000}.hero p,.stats b,.stats span{color:#000}.file,nav{display:none}details{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><b>MCPVP &nbsp; / &nbsp; Música</b><span>Brasil &nbsp; · &nbsp; 21 dez 2026</span></header>
+<div class="hero">
+<h1>Quais músicas conseguimos usar?</h1>
+<p>Os 11 cortes têm 10 músicas distintas encontradas pela equipe na biblioteca comercial do TikTok em 15/12. Compare esse histórico com as paradas brasileiras da API. A licença para promover o servidor e o vínculo com o som oficial exigem conferência separada.</p>
+<div class="stats">
+<div><b>10 / 10</b><span>Histórico no catálogo</span></div>
+<div><b id="base">A medir</b><span>Todos · últimos 7 dias</span></div>
+<div><b id="all">A medir</b><span>Busca ampliada</span></div>
+<div><b id="count">— / 24</b><span>Consultas válidas</span></div>
+</div></div>
+<div class="row file"><div><p id="status" role="status" aria-live="polite">Sem consulta autenticada. Veja o histórico ou abra um relatório da ferramenta local.</p><span>O arquivo fica neste navegador. Não informe senhas ou chaves.</span></div>
+<div class="in"><button id="load" class="button">Abrir resultado JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="reset" hidden>Limpar</button></div></div>
+<div id="paired" class="guide" hidden></div>
+<nav aria-label="Seções"><div><button id="music" aria-pressed="true">10 faixas</button><button id="control" aria-pressed="false">3 controles</button><button id="how" aria-pressed="false">Como medir</button></div>
+<input id="search" type="search" placeholder="Música, artista ou corte" aria-label="Buscar por música, artista ou corte"></nav>
+<div id="list"></div>
+<section id="guide" class="guide" hidden>
+<h2>Compare as paradas com a seleção no aplicativo</h2>
+<ol>
+<li>Use uma integração já autorizada no Brasil. O programa <code>cobertura.py</code> e o arquivo <code>repertorio.json</code> estão juntos no pacote. Os comandos abaixo funcionam com Python 3.10 ou posterior, sem instalar pacotes. Guarde as credenciais só no ambiente local.</li>
+<li>Para cada teste, selecione uma rota. O programa consulta somente listas de música. O primeiro comando mostra o plano, sem usar internet. O segundo usa as credenciais do provedor indicado.</li>
+</ol>
+<pre>python3 cobertura.py
+python3 cobertura.py --fonte uploadpost --saida medicao.json</pre>
+<p><b>Upload-Post</b> usa <code>UPLOAD_POST_API_KEY</code> e <code>UPLOAD_POST_USER</code>. A rota <code>business</code> usa <code>TT_BUSINESS_TOKEN</code> e <code>TT_BUSINESS_ID</code>. A rota <code>developers</code> usa <code>TT_CLIENT_TOKEN</code> com escopo aprovado. Com arquivos de resposta já obtidos, use <code>--pasta dados</code> em lugar de <code>--fonte uploadpost</code>.</p>
+<h3>Comparar com a busca de hoje</h3>
+<p>Para o Upload-Post, faça a comparação antes de consultar as paradas isoladas. A opção abaixo usa até 74 consultas GET. Mede dez buscas de título antes de carregar os gêneros, 24 paradas e dez buscas em cada um dos quatro períodos. O painel separa o resultado por título da comparação de listas. Uma rodada pode alterar o cache do serviço.</p>
+<pre>python3 comparar.py --consultar --saida comparacao.json</pre>
+<h3>Como interpretar</h3>
+<p>Abra <code>medicao.json</code> acima. O diagnóstico compara seis filtros em quatro períodos. A primeira referência é a parada geral dos últimos sete dias. A busca por texto do provedor pode incluir outras paradas já carregadas. Esta comparação mede a diferença entre conjuntos de paradas.</p>
+<p><b>Candidata</b> significa que título e artista coincidem após normalização, há ID de trecho e a duração declarada comporta o corte se o áudio partir da mesma origem. Confira os homônimos, a versão e a batida na prévia autorizada. Nenhuma identificação automática serve de licença.</p>
+<p>Uma resposta vazia ou parcial não prova ausência no catálogo. Confira o mesmo título e a versão em <a href="https://ads.tiktok.com/business/creativecenter/music/pc/en" target="_blank" rel="noopener noreferrer">Commercial Music Library</a>, com Brasil e posicionamento corretos. Quando a opção existir só no editor, termine no app. Para usar uma gravação externa já liberada, envie a mixagem final, sem depender de atribuição ao catálogo.</p>
+<h3>Como testar o YouTube</h3>
+<p>Escolha uma gravação com direitos adequados em um corte novo. Para vínculo nativo, selecione a música no editor, envie diretamente como privado e confirme o ID. O serviço pode solicitar permissão para agendar esse mesmo vídeo. Depois da publicação, toque no som e confirme se abre a página correta. Crédito na descrição é outra evidência.</p>
+<div id="failures"></div>
+</section>
+<footer>Referências &nbsp; <a href="https://developers.tiktok.com/docs/en/content-posting-api-reference-get-popular-tracks" target="_blank" rel="noopener noreferrer">Paradas</a>
+<a href="https://business-api.tiktok.com/portal/docs/publish-a-public-video-post-to-an-owned-account/v1.3" target="_blank" rel="noopener noreferrer">Publicação empresarial</a>
+<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer">Uso musical</a>
+<a href="https://support.google.com/youtube/answer/16215842?hl=en" target="_blank" rel="noopener noreferrer">Shorts e licenças</a>
+<a href="https://support.google.com/youtube/answer/13521602?hl=pt-BR" target="_blank" rel="noopener noreferrer">YouTube Create</a>
+</footer>
+</main>
+<script>
+const targets=[{"title": "PASSO BEM SOLTO", "artist": "ATLXS", "reference": "7472558516172933121", "cuts": [{"id": "020837-thor-15s", "start": "0,9232", "drop": "1,8448", "length": "14,767", "volume": 55, "end": "15,6902"}]}, {"title": "Montagem Mysterious Game", "artist": "LXNGVX", "reference": "7299770336702023681", "cuts": [{"id": "020145-borda", "start": "24,0033", "drop": "5,5397", "length": "12,933", "volume": 45, "end": "36,9363"}]}, {"title": "Montagem Conquest (Slowed)", "artist": "Adiel phonk & MC Alexandre Fabuloso & launch13 & rodricci", "reference": "7483412518309726224", "cuts": [{"id": "023011-gladiator-15s", "start": "0,9722", "drop": "3,7998", "length": "14,250", "volume": 55, "end": "15,2222"}]}, {"title": "ECLIPSER (Super Slowed)", "artist": "PINKY SMASH", "reference": "7547406617487591425", "cuts": [{"id": "021408-feast", "start": "15,2832", "drop": "8,3928", "length": "14,683", "volume": 55, "end": "29,9662"}, {"id": "030534-feast", "start": "15,2832", "drop": "8,3928", "length": "14,683", "volume": 55, "end": "29,9662"}]}, {"title": "TOMA! (SLOWED)", "artist": "SLOWYMANE", "reference": "7595890925240469520", "cuts": [{"id": "023752-monge-15s", "start": "4,1904", "drop": "4,1926", "length": "14,667", "volume": 55, "end": "18,8574"}]}, {"title": "Montagem Aura (Super Slowed)", "artist": "Flame Runner & RVNGE", "reference": "7589240776639612945", "cuts": [{"id": "024454-vertice-15s", "start": "34,9429", "drop": "9,4691", "length": "14,733", "volume": 55, "end": "49,6759"}]}, {"title": "MONTAGEM COMA", "artist": "ANDROMEDA & elysian.", "reference": "7507772951459432464", "cuts": [{"id": "013915-efeitos", "start": "11,0253", "drop": "2,0007", "length": "15,000", "volume": 55, "end": "26,0253"}]}, {"title": "MONTAGEM DAUNTLESS (Slowed)", "artist": "MarJan & Mxnvra", "reference": "7637140256254298129", "cuts": [{"id": "030958-eco-15s", "start": "15,3043", "drop": "8,7627", "length": "14,233", "volume": 55, "end": "29,5373"}]}, {"title": "LEGENDS", "artist": "MXRPHEUS", "reference": "7615359125115717649", "cuts": [{"id": "025232-canguru-15s", "start": "23,2502", "drop": "6,4378", "length": "14,717", "volume": 55, "end": "37,9672"}]}, {"title": "SAHARA", "artist": "Nølaps & lenuci.", "reference": "7639080715473422337", "cuts": [{"id": "025942-sopa", "start": "2,4220", "drop": "4,7980", "length": "12,000", "volume": 55, "end": "14,4220"}]}, {"title": "Aura", "artist": "Ogryzek", "reference": "", "cuts": []}, {"title": "Doot Doot (6 7)", "artist": "Skrilla", "reference": "", "cuts": []}, {"title": "Murder In My Mind", "artist": "Kordhell", "reference": "", "cuts": []}];
+const $=id=>document.getElementById(id), node=(tag,txt,css)=>{let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(css)e.className=css;return e};
+const original=$('status').textContent;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ø','o');
+const names=['Thor','Borda','Gladiator','Feast · 2 versões','Monge','Vértice','Efeitos','Eco','Canguru','Sopa'];
+const done=[1,3,6,7,9];
+const posts={1:['7719913540525526280','jmnQIzWcRYs'],3:['7719978739177704722','YYaIDNy98k0'],9:['7720058730661842194','gh1EMGopvvI']};
+const tips=['Há várias versões. A consulta ao selo deve especificar a original de ATLXS, sem sufixo. O raio está em 1,8448 s.','Publicado. O ajuste do YouTube foi de 24,003 s para 23,989 s. A diferença caiu de 650 para 22 amostras na prévia. A régua varia por editor.','Verifique todos os artistas e o sufixo Slowed.','A versão 030534 já saiu. O editor do TikTok exigiu correção de sincronismo. Havia mais de uma versão da gravação. Não reutilize a autorização em outra edição.','Confirme a versão Slowed.','O projeto marcou a trilha do jogo para revisão. A variante com som de outra partida é uma edição distinta.','Publicado. Use somente como referência.','Publicado. Use somente como referência.','Confirme o artista para distinguir de outras faixas com o mesmo título.','Publicado. A referência de cerca de 59 s começa em 2,4220 s. O editor do YouTube usou 32,408 s na versão longa. Confira a origem da faixa, mesmo quando o título coincide.'];
+let view='music',report=null;
+function draw(){
+ const box=$('list');box.replaceChildren();
+ for(const k of ['music','control','how'])$(k).setAttribute('aria-pressed',String(view===k));
+ $('guide').hidden=view!=='how';$('search').hidden=view==='how';
+ if(view==='how')return;
+ box.append(node('p',view==='control'?'Não apareceram na busca da equipe em 15/12. Verifique se surgem agora. Estes títulos ficam fora das dez faixas medidas.':'Abra uma faixa para conferir os tempos da edição e os IDs. As marcações de publicação vêm dos registros do projeto.','intro'));
+ let number=0;
+ for(const [i,t] of targets.entries()){
+   const phrase=[t.title,t.artist,names[i]||'',...t.cuts.map(x=>x.id)].join(' ');
+   if((i>=10)!==(view==='control')||!norm(phrase).includes(norm($('search').value.trim())))continue;
+   number++;
+   const f=report?.faixas[i],d=node('details'),s=node('summary'),h=node('span'),j=node('span'),r=node('div',undefined,'more');
+   h.append(node('b',t.title),node('small',t.artist));
+   j.append(node('b',names[i]||'Controle'),node('small',done.includes(i)?'Publicado · não reenviar':(i>=10?'Sem corte associado':'Referência de edição')));
+   const ok=f?.ampliada||f?.resultados.some(x=>x.estado==='controle localizado');
+   const state=!report?.validas?'API a medir':ok?(f.base?'Na referência':i>=10?'Controle localizado':report.base===null?'Candidata':'Na busca ampliada'):f?.resultados.length?'Conferir versão':report.validas<24?'Sem sinal · parcial':'Fora da amostra';
+   s.append(h,j,node('span',state,'badge '+(ok?'yes':report?.validas?'warn':'')));
+   r.append(node('p',tips[i]||'A busca por título pode trazer um homônimo. Compare os artistas. A presença na API nunca substitui a autorização para o uso pretendido.'));
+   if(t.cuts.length){
+     const decimal=t.cuts.some(v=>!v.start.endsWith('0'));
+     r.append(node('p',decimal?'Ensaio local · A entrada histórica é fracionária em milissegundos. O código parou antes da busca.':'Ensaio local · A entrada é inteira em milissegundos. O código alcançou a pesquisa simulada.'));
+   }
+   if(t.reference)r.append(node('p','ID histórico do link no TikTok · '+t.reference+' · Verifique o ID do trecho antes de publicar.'));
+   if(posts[i]){
+     const refs=node('p','Links do projeto para conferência · ');
+     for(const [label,href] of [['TikTok','https://www.tiktok.com/@mcpvpremastered/video/'+posts[i][0]],['YouTube','https://www.youtube.com/shorts/'+posts[i][1]]]){
+       const a=node('a',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';refs.append(a,'  ');
+     }
+     r.append(refs);
+   }
+   for(const c of t.cuts){
+     const row=node('div',undefined,'cuts');
+     for(const [label,v] of [['Corte',c.id],['Entrada',c.start+' s'],['Fim estimado',c.end+' s'],['Batida no vídeo',c.drop+' s'],['Jogo / música','100% / '+c.volume+'%']]){
+       const span=node('span',label);span.append(node('b',v));row.append(span);
+     }
+     r.append(row);
+   }
+   if(f?.resultados.length){
+     const hits=node('div',undefined,'hits');
+     for(const v of f.resultados.slice(0,80)){
+        const item=node('div');item.append(node('strong',v.titulo+' · '+v.artista+' · '+v.estado));
+        item.append(node('p',v.tipo+' · ID do trecho '+(v.trecho||'indisponível')+' · '+(v.segundos?v.segundos+' s':'duração desconhecida')));
+        item.append(node('small','Catálogo '+(v.catalogo||'sem ID')+' · '+v.filtros.join(' / ')));hits.append(item);
+     }
+     if(f.resultados.length>80)hits.append(node('small','Exibindo os primeiros 80 resultados. Veja os demais no JSON.'));
+     r.append(hits);
+   }
+   d.append(s,r);box.append(d);
+ }
+ if(!number)box.append(node('p','Nenhum resultado para o filtro.','intro'))
+}
+function refresh(){
+ $('status').textContent=report?(report.rota||'Sem rota identificada')+' · '+(report.origem==='consulta'?'Consulta':'Arquivos locais')+' · '+new Date(report.gerado).toLocaleString('pt-BR')+(report.validas<24?' · Medição parcial. Veja Como medir.':' · Triagem de metadados.'):original;
+ for(const [id,value] of [['base',report?.base],['all',report?.ampliada]])$(id).textContent=value==null?'A medir':value+' / 10';
+ $('count').textContent=(report?.validas??'—')+' / 24';$('reset').hidden=!report;
+ const cmp=report?.comparacao, both=$('paired');both.hidden=!cmp;both.replaceChildren();
+ if(cmp){
+   both.append(node('h2','Busca por título no Upload-Post'));
+   if(cmp.incompleta)both.append(node('p','Comparação interrompida. Confira as chamadas em Como medir.'));
+   else{
+    both.append(node('p','Candidatas entre dez faixas. Antes de carregar os gêneros, '+cmp.inicial+'. Depois, '+cmp.apos7+' nos mesmos sete dias e '+cmp.apos4janelas+' na união dos quatro períodos.'));
+    both.append(node('p','Apareceram na janela de 7 dias · '+(cmp.novas7.join(', ')||'nenhuma')));
+    both.append(node('p','Deixaram de aparecer em 7 dias · '+(cmp.perdidas7.join(', ')||'nenhuma')));
+    both.append(node('p','Novas na união dos períodos · '+(cmp.novas4janelas.join(', ')||'nenhuma')));
+   }
+ }
+ $('failures').replaceChildren();if(report?.validas<24){
+   $('failures').append(node('h3','Consultas sem confirmação'));
+   for(const r of report.paradas.filter(x=>x.estado!=='ok'))$('failures').append(node('p',r.filtro+' · '+r.estado));
+   if(report.paradas.length<24)$('failures').append(node('p',(24-report.paradas.length)+' consultas não executadas.'));
+ }
+ draw();
+}
+for(const id of ['music','control','how'])$(id).onclick=()=>{view=id;$('search').value='';draw()};
+$('search').oninput=draw;$('reset').onclick=()=>{report=null;refresh()};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+   if(file.size>14000000)throw Error();
+   const r=JSON.parse(await file.text());
+   if(r.versao!==1||r.pais!=='BR'||r.planejadas!==24||r.faixas?.length!==13||!Array.isArray(r.paradas)||r.paradas.length>24||r.validas!==r.paradas.filter(x=>x.estado==='ok').length||!['business','developers','uploadpost',null].includes(r.rota))throw Error();
+   if(!r.faixas.every((f,i)=>f.titulo===targets[i].title&&f.artista===targets[i].artist&&Array.isArray(f.resultados)&&f.resultados.every(h=>Array.isArray(h.filtros))))throw Error();
+   if(![r.base,r.ampliada].every(n=>n===null||Number.isInteger(n)&&n>=0&&n<=10))throw Error();
+   report=r;refresh();
+ }catch{report=null;refresh();$('status').textContent='Arquivo incompatível. Selecione o JSON gerado por cobertura.py para este repertório.'}
+ finally{e.target.value=''}
+};
+refresh();
+</script></body></html>

@@ -1,0 +1,16 @@
+rede,etapa isolada,caso fictício,observado,esperado pela leitura do código
+youtube,android_run._job,campo native_id na tarefa usual,ausente,ausente
+instagram,android_run._job,campo native_id na tarefa usual,ausente,ausente
+tiktok,android_run._job,campo native_id na tarefa usual,ausente,ausente
+youtube,_music_row e _check_id,esperado 123 · visível 123,prossegue,prossegue
+instagram,_result_row,esperado 123 · visível 123,prossegue,prossegue
+youtube,_music_row e _check_id,esperado 123 · visível 456,interrompe,interrompe
+instagram,_result_row,esperado 123 · visível 456,interrompe,interrompe
+youtube,_music_row e _check_id,esperado 123 · sem ID visível,prossegue,prossegue
+instagram,_result_row,esperado 123 · sem ID visível,prossegue,prossegue
+youtube,_music_row e _check_id,sem ID esperado · visível 456,prossegue,prossegue
+instagram,_result_row,sem ID esperado · visível 456,prossegue,prossegue
+tiktok,_select em Favoritos,links distintos para título e artista iguais,mesmos gestos simulados,mesmos gestos simulados
+youtube,_music_row,dois resultados iguais,interrompe,interrompe
+instagram,_result_row,dois resultados iguais,interrompe,interrompe
+tiktok,_pair,dois resultados iguais,interrompe,interrompe
