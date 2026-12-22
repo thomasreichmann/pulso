@@ -1,0 +1,19 @@
+"""Gera a versão independente, usando apenas a biblioteca padrão do Python."""
+from base64 import b64encode
+from pathlib import Path
+import json
+root=Path(__file__).resolve().parent
+src=root/'src';assets=root/'assets';dest=root/'dist';dest.mkdir(exist_ok=True)
+def read(p):return p.read_text(encoding='utf-8')
+def pack(p):return b64encode(p.read_bytes()).decode('ascii')
+def media():
+ return [f for f in sorted(assets.glob('*')) if f.suffix in ('.mp3','.mp4','.jpg') and (not f.stem.startswith('p') or f.stem[1:] in '202 206 215 219 221 224 231 238 244 250'.split())]
+def write():
+ resources={f.name:pack(f) for f in media()}
+ styles='\n'.join(read(p) for p in sorted(src.glob('*.css'),key=lambda p:(p.name=='responsive.css',p.name))).replace('@@INTER',pack(assets/'inter.woff2')).replace('@@MANROPE',pack(assets/'manrope.woff2'))
+ js='\n'.join(read(src/(n+'.js')) for n in 'core studio player sheets pages actions'.split() if (src/(n+'.js')).exists())
+ licenses='\n\n'.join(read(f) for f in sorted(assets.glob('*.txt')))
+ html=read(src/'index.html').replace('/*STYLES*/',styles).replace('/*MEDIA*/',json.dumps(resources,separators=(',',':'))).replace('/*PROGRAM*/',js).replace('/*ICONS*/',read(src/'icons.json')).replace('/*WAVES*/',read(src/'waves.json')).replace('<!--LICENSES-->','<!--\n'+licenses.replace('--','—')+'\n-->')
+ (dest/'Pulso.html').write_text(html,encoding='utf-8')
+ print('Pulso.html',len(html)//1024,'KiB')
+if __name__=='__main__':write()
