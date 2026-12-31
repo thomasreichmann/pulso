@@ -6,7 +6,7 @@ The Markdown reports are the source. Bundled HTML and PDF copies were removed an
 
 | Topic | Start here | Details |
 | --- | --- | --- |
-| Feasibility | [YouTube](youtube.md) · [Instagram](instagram.md) | [Audio](audio.md) · [Alternatives](alternativas.md) · [Matrix](matriz.xlsx) · [Sources](fontes.csv) |
+| Feasibility | | [YouTube](youtube.md) · [Instagram](instagram.md) · [Audio](audio.md) · [Alternatives](alternativas.md) · [Matrix](matriz.xlsx) · [Sources](fontes.csv) |
 | Developer terms | [termos.md](termos.md) | [YouTube](termos-youtube.md) · [Instagram](termos-instagram.md) · [TikTok](termos-tiktok.md). Read on 22 December 2026. Links to `local/` only open on the author's machine |
 | Native music | [musica.md](musica/musica.md) | [Catalogs](musica/catalogos.md) · [Coverage](musica/cobertura.md) · [Editors](musica/editores.md) · [Licensing](musica/licencas.md) · [YouTube link](musica/youtube-vinculo.md) · [Dashboard](musica/painel.html) |
 | Parity with the native editors | [paridade.md](paridade/paridade.md) | [Reproduction](paridade/LEIA-ME.md) · [Results](paridade/identidade.csv) |
